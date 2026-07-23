@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ใบสั่งเตรียมตัว — Ecommerce x AI</title>
+<meta name="description" content="เช็กลิสต์และกำหนดการเตรียมตัวก่อนเรียนคอร์ส Ecommerce x AI">
+<style>
+  /* ---------- Tokens ---------- */
+  :root{
+    --bg:#EEF0EA;
+    --surface:#FFFFFF;
+    --surface-2:#F7F8F3;
+    --ink:#16231D;
+    --ink-soft:#4B5650;
+    --ink-faint:#8B948A;
+    --accent:#0E8F5F;
+    --accent-strong:#0A7049;
+    --accent-soft:#DCEFE3;
+    --accent-2:#D9531E;
+    --accent-2-soft:#FBE6DA;
+    --line:#D7DACE;
+    --line-strong:#BCC1B1;
+    --shadow:0 24px 48px -28px rgba(20,30,24,.4);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1310; --surface:#161E19; --surface-2:#1B241E;
+      --ink:#E9EDE6; --ink-soft:#A7B0A3; --ink-faint:#69736A;
+      --accent:#33D890; --accent-strong:#2BC080; --accent-soft:#1C3A2C;
+      --accent-2:#FF8B5E; --accent-2-soft:#3A2A1F;
+      --line:#2A332C; --line-strong:#3A453C;
+      --shadow:0 24px 55px -20px rgba(0,0,0,.65);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0D1310; --surface:#161E19; --surface-2:#1B241E;
+    --ink:#E9EDE6; --ink-soft:#A7B0A3; --ink-faint:#69736A;
+    --accent:#33D890; --accent-strong:#2BC080; --accent-soft:#1C3A2C;
+    --accent-2:#FF8B5E; --accent-2-soft:#3A2A1F;
+    --line:#2A332C; --line-strong:#3A453C;
+    --shadow:0 24px 55px -20px rgba(0,0,0,.65);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --bg:#EEF0EA; --surface:#FFFFFF; --surface-2:#F7F8F3;
+    --ink:#16231D; --ink-soft:#4B5650; --ink-faint:#8B948A;
+    --accent:#0E8F5F; --accent-strong:#0A7049; --accent-soft:#DCEFE3;
+    --accent-2:#D9531E; --accent-2-soft:#FBE6DA;
+    --line:#D7DACE; --line-strong:#BCC1B1;
+    --shadow:0 24px 48px -28px rgba(20,30,24,.4);
+    color-scheme: light;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans Thai","Leelawadee UI","Thonburi","Ayuthaya",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.7;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{
+    font-family:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Consolas,"Roboto Mono",monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  h1,h2,h3{ text-wrap:balance; margin:0; }
+  p{ margin:0; }
+  a{ color:inherit; }
+  button{ font-family:inherit; }
+  ::selection{ background:var(--accent-soft); color:var(--ink); }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  /* ---------- Table of contents tabs ---------- */
+  .toc-bar{
+    position:sticky; top:0; z-index:60;
+    background:var(--bg);
+    border-bottom:1px solid var(--line-strong);
+  }
+  .toc-bar__scroll{
+    overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .toc-bar__scroll::-webkit-scrollbar{ display:none; }
+  .toc-bar__track{
+    display:flex; align-items:flex-end; gap:8px;
+    padding:10px clamp(14px,4vw,24px) 0;
+    max-width:640px; margin:0 auto; width:max-content; min-width:100%;
+    box-sizing:border-box;
+  }
+  .toc-tab{
+    appearance:none; cursor:pointer; font-family:inherit; white-space:nowrap;
+    display:inline-flex; align-items:baseline; gap:7px;
+    padding:9px 16px; font-weight:700; font-size:.82rem;
+    background:var(--surface-2); color:var(--ink-faint);
+    border:1px solid var(--line-strong); border-top:3px solid var(--line-strong);
+    clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px);
+  }
+  .toc-tab__num{ font-weight:800; }
+  .toc-tab[aria-selected="true"]{
+    background:var(--surface); color:var(--ink); border-top-color:var(--accent-strong);
+  }
+  .toc-tab[aria-selected="true"] .toc-tab__num{ color:var(--accent-strong); }
+
+  /* ---------- Sticky readiness bar ---------- */
+  .status-bar{
+    position:sticky; top:52px; z-index:50;
+    display:flex; align-items:center; gap:14px;
+    padding:10px clamp(16px,4vw,28px);
+    background:color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transform:translateY(-100%);
+    transition:transform .35s ease;
+  }
+  .status-bar.is-visible{ transform:translateY(0); }
+  .status-bar__label{ font-size:.78rem; color:var(--ink-soft); white-space:nowrap; }
+  .status-bar__track{
+    flex:1; height:6px; background:var(--surface-2);
+    border:1px solid var(--line); position:relative; overflow:hidden;
+  }
+  .status-bar__fill{
+    position:absolute; inset:0 auto 0 0; width:0%;
+    background:var(--accent); transition:width .4s ease;
+  }
+  .status-bar__count{ font-size:.82rem; font-weight:700; white-space:nowrap; }
+
+  /* ---------- Page shell ---------- */
+  .stage{
+    min-height:100vh;
+    padding:clamp(28px,6vw,64px) clamp(14px,4vw,24px) 80px;
+    display:flex; justify-content:center;
+  }
+  .cutline{
+    max-width:640px; width:100%; margin:0 auto 0;
+    display:flex; align-items:center; gap:10px;
+    color:var(--ink-faint); font-size:.78rem;
+    padding-bottom:10px;
+  }
+  .cutline::after{
+    content:""; flex:1; height:0;
+    border-top:1px dashed var(--line-strong);
+  }
+
+  .receipt{
+    max-width:640px; width:100%;
+    background:var(--surface);
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .receipt-edge{
+    height:14px;
+    background-image: radial-gradient(circle at 12px 0, var(--bg) 8px, var(--surface) 8.5px);
+    background-size:24px 14px;
+    background-repeat:repeat-x;
+  }
+  .receipt-edge.bottom{ transform:scaleY(-1); }
+
+  .receipt-body{ padding:clamp(24px,6vw,52px); }
+  section + section{ margin-top:clamp(40px,7vw,64px); }
+
+  /* ---------- Letterhead ---------- */
+  .letterhead{
+    display:flex; align-items:center; gap:12px;
+    padding-bottom:20px; margin-bottom:24px;
+    border-bottom:1px dashed var(--line-strong);
+  }
+  .letterhead__logo{ width:46px; height:46px; object-fit:cover; border:1px solid var(--line-strong); flex:none; }
+  .letterhead__name{ font-weight:800; font-size:.95rem; margin:0; }
+  .letterhead__tag{ font-size:.72rem; color:var(--ink-faint); margin:2px 0 0; }
+
+  /* ---------- Hero ---------- */
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.78rem; letter-spacing:.08em; color:var(--accent-strong);
+    font-weight:700; text-transform:uppercase;
+  }
+  .eyebrow::before{ content:"●"; font-size:.6em; }
+  .hero-title{
+    margin-top:14px;
+    font-size:clamp(2.4rem,9vw,3.6rem);
+    font-weight:800;
+    letter-spacing:-.02em;
+    line-height:1.05;
+    color:var(--ink);
+  }
+  .hero-title span{ color:var(--accent-strong); }
+  .hero-scan{
+    height:3px; margin:18px 0 20px; width:100%;
+    background:linear-gradient(90deg, var(--accent) 0%, var(--accent) 50%, transparent 50%, transparent 100%);
+    background-size:200% 100%;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .hero-scan{ animation:scan 2.6s linear infinite; }
+  }
+  @keyframes scan{ to{ background-position:-200% 0; } }
+  .hero-sub{ font-size:1.05rem; color:var(--ink-soft); max-width:52ch; }
+
+  .order-meta{
+    margin-top:28px; padding:16px 18px;
+    background:var(--surface-2); border:1px dashed var(--line-strong);
+    display:grid; grid-template-columns:1fr 1fr; gap:10px 18px;
+    font-size:.85rem;
+  }
+  .order-meta dt{ color:var(--ink-faint); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; }
+  .order-meta dd{ margin:2px 0 0; font-weight:700; }
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:2px 8px; background:var(--accent-soft); color:var(--accent-strong);
+    font-weight:700; font-size:.78rem; width:fit-content;
+  }
+  .badge::before{ content:"●"; font-size:.55em; }
+
+  .hero-actions{ margin-top:30px; display:flex; flex-wrap:wrap; gap:12px; }
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    padding:13px 22px; font-weight:700; font-size:.92rem;
+    display:inline-flex; align-items:center; gap:8px;
+    text-decoration:none;
+  }
+  .btn-primary{
+    background:var(--accent-strong); color:#fff;
+    clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px));
+  }
+  .btn-ghost{
+    background:transparent; color:var(--ink); border:1px solid var(--line-strong);
+  }
+  .btn:hover{ filter:brightness(1.08); }
+
+  /* ---------- Line items ---------- */
+  .kicker{
+    font-size:.78rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-faint); font-weight:700; margin-bottom:6px;
+  }
+  h2.section-title{ font-size:clamp(1.35rem,4vw,1.7rem); font-weight:800; }
+  .section-desc{ margin-top:8px; color:var(--ink-soft); max-width:56ch; font-size:.96rem; }
+
+  .lineitems{ margin-top:24px; display:flex; flex-direction:column; }
+  .lineitem{
+    display:flex; align-items:baseline; gap:8px;
+    padding:12px 0; border-bottom:1px dashed var(--line);
+  }
+  .lineitem__name{ font-weight:600; }
+  .lineitem__leader{ flex:1; border-bottom:1px dotted var(--line-strong); height:0; margin-bottom:5px; }
+  .lineitem__tag{ font-size:.78rem; color:var(--accent-strong); font-weight:700; white-space:nowrap; }
+
+  /* ---------- Setup steps ---------- */
+  .step{ padding:24px 0; border-bottom:1px dashed var(--line); }
+  section#tools > .step:first-of-type{ padding-top:22px; }
+  .step:last-of-type{ border-bottom:none; padding-bottom:4px; }
+  .step__head{ display:flex; align-items:baseline; gap:12px; }
+  .step__num{ font-size:1.05rem; font-weight:800; color:var(--accent-strong); }
+  .step__title{ font-weight:800; font-size:1.02rem; }
+  .step__desc{ margin-top:8px; color:var(--ink-soft); font-size:.92rem; max-width:56ch; }
+  .step__mini{ margin:14px 0 0; padding:0; list-style:none; counter-reset:mini; }
+  .step__mini li{
+    counter-increment:mini; padding:5px 0 5px 26px; position:relative;
+    font-size:.9rem; color:var(--ink-soft);
+  }
+  .step__mini li::before{
+    content:counter(mini) "."; position:absolute; left:0; font-weight:800; color:var(--ink-faint);
+    font-family:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Consolas,"Roboto Mono",monospace;
+  }
+  .prompt-chip{
+    margin:10px 0 0; padding:10px 12px; background:var(--surface-2);
+    border:1px dashed var(--line-strong); font-size:.85rem; color:var(--ink);
+  }
+  .prompt-chip::before{ content:"› "; color:var(--accent-strong); font-weight:800; }
+  .step__actions{ margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
+  .btn-sm{ padding:10px 16px; font-size:.85rem; }
+  .step__hint{ margin-top:10px; color:var(--ink-faint); font-size:.82rem; max-width:58ch; }
+  .step__hint a{ color:var(--accent-strong); text-decoration:underline; text-underline-offset:2px; }
+  .note-box{
+    margin-top:14px; padding:12px 14px; background:var(--surface-2);
+    border-left:3px solid var(--accent-strong); font-size:.85rem; color:var(--ink-soft);
+  }
+  .note-box a{ color:var(--accent-strong); text-decoration:underline; }
+  .note-box.warn{ border-left-color:var(--accent-2); background:var(--accent-2-soft); color:var(--ink); }
+
+  /* ---------- Checklist ---------- */
+  .stage-group{ margin-top:26px; }
+  .stage-group:first-child{ margin-top:22px; }
+  .stage-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:12px;
+  }
+  .stage-head__label{ font-weight:800; font-size:.95rem; }
+  .stage-head__when{
+    font-size:.72rem; color:var(--ink-faint); background:var(--surface-2);
+    border:1px solid var(--line); padding:2px 8px;
+  }
+  .stage-head::after{ content:""; flex:1; border-top:1px solid var(--line); }
+
+  .check-row{
+    display:flex; align-items:flex-start; gap:12px;
+    padding:11px 0; border-bottom:1px solid var(--line);
+  }
+  .check-row input[type="checkbox"]{
+    appearance:none; width:19px; height:19px; margin-top:2px; flex:none;
+    border:1.5px solid var(--line-strong); background:var(--surface);
+    cursor:pointer; position:relative;
+  }
+  .check-row input[type="checkbox"]:checked{
+    background:var(--accent-strong); border-color:var(--accent-strong);
+  }
+  .check-row input[type="checkbox"]:checked::after{
+    content:""; position:absolute; left:5px; top:1px;
+    width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0;
+    transform:rotate(40deg);
+  }
+  .check-row label{ cursor:pointer; font-size:.95rem; }
+  .check-row:has(input:checked) label{ color:var(--ink-faint); text-decoration:line-through; text-decoration-color:var(--line-strong); }
+
+  /* ---------- Barcode divider ---------- */
+  .barcode-wrap{ margin-top:44px; text-align:center; }
+  .barcode{
+    height:46px;
+    background-image:repeating-linear-gradient(90deg,
+      var(--ink) 0 2px, transparent 2px 5px,
+      var(--ink) 5px 6px, transparent 6px 12px,
+      var(--ink) 12px 15px, transparent 15px 20px,
+      var(--ink) 20px 21px, transparent 21px 26px);
+    opacity:.85;
+  }
+  .barcode-code{ margin-top:6px; font-size:.78rem; letter-spacing:.12em; color:var(--ink-faint); }
+
+  /* ---------- Timeline readiness total ---------- */
+  .total-row{
+    margin-top:24px; padding-top:16px; border-top:2px solid var(--ink);
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .total-row__label{ font-weight:800; }
+  .total-row__value{ font-size:1.3rem; font-weight:800; color:var(--accent-strong); }
+
+  /* ---------- FAQ ---------- */
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-item summary{
+    list-style:none; cursor:pointer;
+    padding:16px 0; display:flex; justify-content:space-between; gap:12px;
+    font-weight:700; font-size:.98rem;
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{
+    content:"+"; color:var(--accent-strong); font-size:1.3rem; font-weight:400; flex:none;
+  }
+  .faq-item[open] summary::after{ content:"–"; }
+  .faq-item p{ padding:0 0 18px; color:var(--ink-soft); font-size:.94rem; max-width:58ch; }
+
+  /* ---------- Footer ---------- */
+  .foot-brand{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:44px; font-size:.85rem; color:var(--ink-soft); font-weight:700;
+  }
+  .foot-brand__logo{ width:26px; height:26px; object-fit:cover; border:1px solid var(--line-strong); flex:none; }
+  .foot-scissors{ text-align:center; color:var(--ink-faint); font-size:.85rem; margin-top:20px; }
+  .foot-thanks{ text-align:center; margin-top:18px; font-weight:700; font-size:1.05rem; }
+  .foot-note{ text-align:center; margin-top:10px; color:var(--ink-faint); font-size:.78rem; max-width:44ch; margin-left:auto; margin-right:auto; }
+  .foot-actions{ display:flex; justify-content:center; margin-top:22px; }
+
+  @media print{
+    .toc-bar, .status-bar, .hero-actions, .foot-actions{ display:none !important; }
+    body{ background:#fff; }
+    .receipt{ box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toc-bar" id="tocBar">
+    <div class="toc-bar__scroll">
+      <div class="toc-bar__track" role="tablist" aria-label="สารบัญเอกสาร">
+        <button type="button" class="toc-tab" role="tab" aria-selected="true" aria-controls="panel-00" data-tab="00">
+          <span class="toc-tab__num mono">00</span><span>เตรียมตัวก่อนเข้าเรียน</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-bar" id="statusBar">
+    <span class="status-bar__label mono">ECOM-AI-PREP</span>
+    <div class="status-bar__track"><div class="status-bar__fill" id="statusFill"></div></div>
+    <span class="status-bar__count mono" id="statusCount">0/10 พร้อม</span>
+  </div>
+
+  <div class="stage">
+    <div class="tab-panel" data-tab-panel="00" id="panel-00" role="tabpanel" style="width:100%;max-width:640px;margin:0 auto;">
+
+      <p class="cutline">✂ ตัดตามรอยประ</p>
+
+      <div class="receipt">
+        <div class="receipt-edge"></div>
+        <div class="receipt-body">
+
+          <div class="letterhead">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="letterhead__logo">
+            <div>
+              <p class="letterhead__name">การตลาดไม่มโน</p>
+              <p class="letterhead__tag mono">ผู้จัดทำใบสั่งเตรียมตัวนี้</p>
+            </div>
+          </div>
+
+          <!-- HERO -->
+          <section id="hero">
+            <span class="eyebrow">ใบสั่งเตรียมตัว · Prep Slip</span>
+            <h1 class="hero-title">Ecommerce <span>x</span> AI</h1>
+            <div class="hero-scan" aria-hidden="true"></div>
+            <p class="hero-sub">คอร์สที่พาไปสร้างธุรกิจอีคอมเมิร์ซให้ทำงานเร็วขึ้นด้วย AI — ตั้งแต่คิดคอนเทนต์ ตอบแชทลูกค้า ไปจนถึงอ่านตัวเลขยอดขาย ก่อนเริ่มคลาส เตรียมตัวตามรายการนี้ให้ครบเพื่อให้ไม่พลาดจังหวะ</p>
+
+            <dl class="order-meta">
+              <div><dt>เลขที่คำสั่ง</dt><dd class="mono">#ECOM-AI-2026</dd></div>
+              <div><dt>ออกใบเมื่อ</dt><dd class="mono">22 ก.ค. 2569</dd></div>
+              <div><dt>รูปแบบ</dt><dd>ออนไลน์ผ่านลิงก์ห้องเรียน</dd></div>
+              <div><dt>สถานะ</dt><dd><span class="badge">กำลังเตรียมตัว</span></dd></div>
+            </dl>
+
+            <div class="hero-actions">
+              <a href="#tools" class="btn btn-primary">เริ่มเตรียมเครื่องมือ</a>
+              <a href="#inside" class="btn btn-ghost">ในคอร์สมีอะไรบ้าง</a>
+            </div>
+          </section>
+
+          <!-- WHAT'S INSIDE -->
+          <section id="inside">
+            <p class="kicker">รายการในใบสั่ง</p>
+            <h2 class="section-title">ในคอร์สนี้คุณจะได้ฝึก</h2>
+            <p class="section-desc">เนื้อหาเรียงจากใช้งานง่ายไปถึงวางระบบอัตโนมัติ ฝึกกับข้อมูลร้านจริงของคุณได้ทันที</p>
+            <div class="lineitems">
+              <div class="lineitem"><span class="lineitem__name">คิดคอนเทนต์ขายของด้วย AI</span><span class="lineitem__leader"></span><span class="lineitem__tag">เริ่มต้น</span></div>
+              <div class="lineitem"><span class="lineitem__name">เขียนแคปชั่น & บทพูดสำหรับไลฟ์/วิดีโอสั้น</span><span class="lineitem__leader"></span><span class="lineitem__tag">เริ่มต้น–กลาง</span></div>
+              <div class="lineitem"><span class="lineitem__name">ตั้งบอทตอบแชทลูกค้าอัตโนมัติ</span><span class="lineitem__leader"></span><span class="lineitem__tag">กลาง</span></div>
+              <div class="lineitem"><span class="lineitem__name">อ่านยอดขายและพฤติกรรมลูกค้าด้วย AI</span><span class="lineitem__leader"></span><span class="lineitem__tag">กลาง</span></div>
+              <div class="lineitem"><span class="lineitem__name">วางระบบให้ AI ทำงานซ้ำๆ แทนหลังบ้าน</span><span class="lineitem__leader"></span><span class="lineitem__tag">กลาง–สูง</span></div>
+            </div>
+          </section>
+
+          <!-- TOOL SETUP -->
+          <section id="tools">
+            <p class="kicker">ขั้นตอนติดตั้ง</p>
+            <h2 class="section-title">เตรียมเครื่องมือก่อนเรียน</h2>
+            <p class="section-desc">กรุณาเตรียมคอมพิวเตอร์และสมัครเครื่องมือต่อไปนี้ให้เรียบร้อยก่อนวันเรียน แนะนำให้ใช้บัญชีอีเมลเดียวกันทุกเครื่องมือ เพื่อให้เข้าสู่ระบบได้ง่าย</p>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">01</span><span class="step__title">ติดตั้ง Google Chrome</span></div>
+              <p class="step__desc">เราจะใช้ Chrome สำหรับทำ Workshop และติดตั้ง Claude in Chrome</p>
+              <div class="step__actions">
+                <a class="btn btn-primary btn-sm" href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">ดาวน์โหลด Google Chrome</a>
+              </div>
+              <p class="step__hint">หลังติดตั้งเสร็จ ให้เปิด Chrome และเข้าสู่ระบบด้วยบัญชี Google ของคุณ</p>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">02</span><span class="step__title">สมัครและทดลองใช้ ChatGPT</span></div>
+              <ol class="step__mini">
+                <li>กดปุ่มด้านล่าง</li>
+                <li>สมัครหรือเข้าสู่ระบบ</li>
+                <li>ทดลองพิมพ์คำสั่งว่า</li>
+                <li>ตรวจสอบว่าสามารถรับคำตอบได้ตามปกติ</li>
+              </ol>
+              <p class="prompt-chip mono">ช่วยคิดชื่อร้านขายสินค้าออนไลน์จำนวน 10 ชื่อ</p>
+              <div class="step__actions">
+                <a class="btn btn-primary btn-sm" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">เปิด ChatGPT บนเว็บไซต์</a>
+                <a class="btn btn-ghost btn-sm" href="https://chatgpt.com/download/" target="_blank" rel="noopener noreferrer">ดาวน์โหลดสำหรับคอมพิวเตอร์</a>
+              </div>
+              <p class="step__hint">ใช้ผ่านเว็บไซต์ก็เพียงพอสำหรับการเรียน ไม่จำเป็นต้องดาวน์โหลดแอป (<a href="https://chatgpt.com/download/" target="_blank" rel="noopener noreferrer">ข้อมูลการดาวน์โหลดจาก OpenAI</a>)</p>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">03</span><span class="step__title">สมัครและทดลองใช้ Google Gemini</span></div>
+              <ol class="step__mini">
+                <li>กดปุ่มด้านล่าง</li>
+                <li>เข้าสู่ระบบด้วยบัญชี Google</li>
+                <li>ทดลองพิมพ์คำสั่งว่า</li>
+                <li>ตรวจสอบว่าสามารถรับคำตอบได้ตามปกติ</li>
+              </ol>
+              <p class="prompt-chip mono">ช่วยวิเคราะห์กลุ่มลูกค้าสำหรับร้านขายสินค้าออนไลน์</p>
+              <div class="step__actions">
+                <a class="btn btn-primary btn-sm" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">เปิด Google Gemini</a>
+                <a class="btn btn-ghost btn-sm" href="https://gemini.google.com/app/download" target="_blank" rel="noopener noreferrer">ดาวน์โหลดสำหรับมือถือ</a>
+              </div>
+              <p class="step__hint">การใช้งานบนคอมพิวเตอร์เปิดผ่านเว็บไซต์ได้โดยตรง รองรับ Chrome และเว็บเบราว์เซอร์หลัก (<a href="https://support.google.com/gemini/answer/13275745" target="_blank" rel="noopener noreferrer">คู่มือ Gemini</a>)</p>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">04</span><span class="step__title">สมัครและทดลองใช้ Claude</span></div>
+              <ol class="step__mini">
+                <li>กดปุ่มด้านล่าง</li>
+                <li>สมัครหรือเข้าสู่ระบบ</li>
+                <li>ทดลองพิมพ์คำสั่งว่า</li>
+                <li>ตรวจสอบว่าสามารถรับคำตอบได้ตามปกติ</li>
+              </ol>
+              <p class="prompt-chip mono">ช่วยเขียนรายละเอียดสินค้าสำหรับร้าน Ecommerce</p>
+              <div class="step__actions">
+                <a class="btn btn-primary btn-sm" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">เปิด Claude บนเว็บไซต์</a>
+                <a class="btn btn-ghost btn-sm" href="https://claude.com/download" target="_blank" rel="noopener noreferrer">ดาวน์โหลดสำหรับคอมพิวเตอร์</a>
+              </div>
+              <p class="step__hint">สำหรับคลาสนี้ใช้งานผ่านเว็บไซต์ได้เลย แต่ถ้าต้องการใช้งานร่วมกับ Chrome แนะนำให้ติดตั้งแอปและส่วนขยายตามขั้นตอนถัดไป (<a href="https://support.claude.com/en/articles/8114491-get-started-with-claude" target="_blank" rel="noopener noreferrer">คู่มือเริ่มใช้ Claude</a>)</p>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">05</span><span class="step__title">ติดตั้ง Claude in Chrome</span></div>
+              <p class="step__desc">ส่วนขยายที่ช่วยให้ Claude อ่านหน้าเว็บไซต์ กดปุ่ม กรอกข้อมูล และทำงานหลายขั้นตอนภายใน Chrome ได้</p>
+              <ol class="step__mini">
+                <li>เปิดลิงก์ด้านล่างด้วย Google Chrome</li>
+                <li>กด Add to Chrome</li>
+                <li>กด Add extension เพื่อยืนยัน</li>
+                <li>เข้าสู่ระบบด้วยบัญชี Claude</li>
+                <li>เปิดแถบ Claude ด้านข้าง Chrome</li>
+                <li>อนุญาตเฉพาะเว็บไซต์ที่จำเป็นต่อการฝึกเท่านั้น</li>
+              </ol>
+              <div class="step__actions">
+                <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener noreferrer">ติดตั้ง Claude in Chrome</a>
+              </div>
+              <div class="note-box">ข้อควรรู้ — ปัจจุบัน Claude in Chrome ต้องใช้บัญชี Claude แบบชำระเงิน และรองรับเฉพาะ Google Chrome บนคอมพิวเตอร์ ยังไม่รองรับมือถือหรือเบราว์เซอร์ Chromium อื่น กรุณาตรวจสอบแพ็กเกจก่อนวันเรียน (<a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener noreferrer">หน้าส่วนขยายทางการ</a>)</div>
+              <div class="note-box warn">ไม่ควรอนุญาตให้ส่วนขยายเข้าถึงเว็บไซต์ธนาคาร ข้อมูลบัตรเครดิต รหัสผ่าน หรือข้อมูลลูกค้าที่เป็นความลับ</div>
+            </div>
+          </section>
+
+          <!-- CHECKLIST -->
+          <section id="checklist">
+            <p class="kicker">รายการเตรียมตัว</p>
+            <h2 class="section-title">Checklist ก่อนมาเรียน</h2>
+            <p class="section-desc">ติ๊กแต่ละรายการเมื่อเตรียมเสร็จ ระบบจะจำสถานะไว้ในเครื่องนี้ให้อัตโนมัติ</p>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">อุปกรณ์และการเชื่อมต่อ</span><span class="stage-head__when mono">3 อย่าง</span></div>
+              <div class="check-row"><input type="checkbox" id="c1"><label for="c1">เตรียมคอมพิวเตอร์และที่ชาร์จ</label></div>
+              <div class="check-row"><input type="checkbox" id="c2"><label for="c2">เตรียม Gmail ที่สามารถเข้าสู่ระบบได้</label></div>
+              <div class="check-row"><input type="checkbox" id="c3"><label for="c3">ตรวจสอบว่าสามารถเชื่อมต่อ Wi-Fi ได้</label></div>
+            </div>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">เครื่องมือ AI ที่ต้องสมัคร/ติดตั้ง</span><span class="stage-head__when mono">5 อย่าง</span></div>
+              <div class="check-row"><input type="checkbox" id="c4"><label for="c4">ติดตั้ง Google Chrome</label></div>
+              <div class="check-row"><input type="checkbox" id="c5"><label for="c5">สมัครและทดลองใช้ ChatGPT</label></div>
+              <div class="check-row"><input type="checkbox" id="c6"><label for="c6">สมัครและทดลองใช้ Gemini</label></div>
+              <div class="check-row"><input type="checkbox" id="c7"><label for="c7">สมัครและทดลองใช้ Claude</label></div>
+              <div class="check-row"><input type="checkbox" id="c8"><label for="c8">ติดตั้ง Claude in Chrome</label></div>
+            </div>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">ข้อมูลธุรกิจสำหรับฝึกจริง</span><span class="stage-head__when mono">2 อย่าง</span></div>
+              <div class="check-row"><input type="checkbox" id="c9"><label for="c9">เตรียมข้อมูลสินค้าหรือธุรกิจอย่างน้อย 1 รายการ</label></div>
+              <div class="check-row"><input type="checkbox" id="c10"><label for="c10">เตรียมภาพสินค้าอย่างน้อย 3 ภาพ</label></div>
+            </div>
+
+            <div class="total-row">
+              <span class="total-row__label">ยอดความพร้อม</span>
+              <span class="total-row__value mono" id="totalValue">0%</span>
+            </div>
+          </section>
+
+          <div class="barcode-wrap">
+            <div class="barcode" aria-hidden="true"></div>
+            <p class="barcode-code mono">SKU ECOM-AI-PREP-2026</p>
+          </div>
+
+          <!-- FAQ -->
+          <section id="faq" style="margin-top:44px;">
+            <p class="kicker">หมายเหตุท้ายใบ</p>
+            <h2 class="section-title">คำถามที่พบบ่อย</h2>
+            <div style="margin-top:16px;">
+              <details class="faq-item">
+                <summary>ต้องมีพื้นฐานเขียนโค้ดหรือทำธุรกิจออนไลน์มาก่อนไหม?</summary>
+                <p>ไม่จำเป็น คอร์สออกแบบให้เริ่มจากศูนย์ได้ ขอแค่เตรียมบัญชีและอุปกรณ์ตามรายการด้านบน</p>
+              </details>
+              <details class="faq-item">
+                <summary>ถ้ายังไม่มีร้านค้าออนไลน์ เรียนได้ไหม?</summary>
+                <p>ได้ ทีมงานเตรียมเคสตัวอย่างไว้ให้ฝึกคู่ขนาน หากมีข้อมูลร้านจริงก็นำมาใช้ฝึกได้ทันที</p>
+              </details>
+              <details class="faq-item">
+                <summary>ต้องเสียเงินสมัคร AI เวอร์ชันเสียเงินไหม?</summary>
+                <p>ไม่ต้อง ใช้เวอร์ชันฟรีของ Claude หรือ ChatGPT ระหว่างเรียนได้ ส่วนการอัปเกรดค่อยพิจารณาไว้ทีหลัง</p>
+              </details>
+              <details class="faq-item">
+                <summary>เตรียมตัวไม่ทันตามรายการ จะเรียนไม่ทันเพื่อนไหม?</summary>
+                <p>ไม่ต้องกังวล รายการนี้ช่วยให้ราบรื่นขึ้นแต่ไม่ใช่เงื่อนไขบังคับ ทีมงานพร้อมช่วยระหว่างคลาส</p>
+              </details>
+            </div>
+          </section>
+
+          <div class="foot-brand">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="foot-brand__logo">
+            <span>จัดทำโดย การตลาดไม่มโน</span>
+          </div>
+
+          <p class="foot-scissors">✂ - - - - - - - - - - - - - - - - - - - - - - - - - - - -</p>
+          <p class="foot-thanks">ขอบคุณที่เตรียมตัวมาอย่างดี แล้วพบกันในคลาส 🙌</p>
+          <p class="foot-note">ใบนี้ใช้สำหรับเตรียมตัวก่อนเรียนเท่านั้น ไม่ใช่เอกสารทางการเงิน — ติดต่อทีมงานผ่านช่องทางที่แจ้งไว้ในกลุ่มเรียนได้ตลอด</p>
+          <div class="foot-actions">
+            <button class="btn btn-ghost" onclick="window.print()">พิมพ์ใบนี้ไว้เตรียมตัว</button>
+          </div>
+
+        </div>
+        <div class="receipt-edge bottom"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  (function(){
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.check-row input[type="checkbox"]'));
+    var STORE_KEY = 'ecom-ai-prep-checklist';
+    var fill = document.getElementById('statusFill');
+    var count = document.getElementById('statusCount');
+    var total = document.getElementById('totalValue');
+
+    function loadState(){
+      try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; }
+    }
+    function saveState(state){
+      try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+    }
+    function update(){
+      var state = {};
+      var checked = 0;
+      boxes.forEach(function(b){ state[b.id] = b.checked; if(b.checked) checked++; });
+      saveState(state);
+      var pct = Math.round((checked / boxes.length) * 100);
+      fill.style.width = pct + '%';
+      count.textContent = checked + '/' + boxes.length + ' พร้อม';
+      total.textContent = pct + '%';
+    }
+
+    var saved = loadState();
+    boxes.forEach(function(b){
+      if(saved[b.id]) b.checked = true;
+      b.addEventListener('change', update);
+    });
+    update();
+
+    var hero = document.getElementById('hero');
+    var statusBar = document.getElementById('statusBar');
+    var activeTab = '00';
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          statusBar.classList.toggle('is-visible', !entry.isIntersecting && activeTab === '00');
+        });
+      }, { threshold: 0 });
+      io.observe(hero);
+    }
+
+    var tocTabs = Array.prototype.slice.call(document.querySelectorAll('.toc-tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-tab-panel]'));
+    tocTabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        activeTab = tab.getAttribute('data-tab');
+        tocTabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+        panels.forEach(function(p){
+          p.style.display = (p.getAttribute('data-tab-panel') === activeTab) ? '' : 'none';
+        });
+        statusBar.classList.toggle('is-visible', false);
+        window.scrollTo(0, 0);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

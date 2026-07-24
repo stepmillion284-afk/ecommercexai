@@ -248,8 +248,100 @@
   .prompt-chip{
     margin:10px 0 0; padding:10px 12px; background:var(--surface-2);
     border:1px dashed var(--line-strong); font-size:.85rem; color:var(--ink);
+    min-height:1.4em; white-space:pre-line;
   }
   .prompt-chip::before{ content:"› "; color:var(--accent-strong); font-weight:800; }
+  .prompt-toggle{ margin-top:14px; }
+  .prompt-toggle summary{
+    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+    font-size:.85rem; font-weight:700; color:var(--accent-strong);
+  }
+  .prompt-toggle summary::-webkit-details-marker{ display:none; }
+  .prompt-toggle summary::before{ content:"▸"; font-size:.75em; }
+  .prompt-toggle[open] summary::before{ content:"▾"; }
+  .prompt-toggle .prompt-chip{ margin-top:8px; }
+
+  /* ---------- Bonus prompt block (high-visibility, module 01 step 5) ---------- */
+  .bonus-block{
+    margin-top:24px; padding:16px; background:var(--accent-2-soft);
+    border:1px dashed var(--accent-2);
+  }
+  .bonus-block__label{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--accent-2);
+  }
+  .bonus-block__label::before{ content:"★"; }
+  .bonus-block__desc{ margin-top:8px; color:var(--ink-soft); font-size:.92rem; }
+  .bonus-block .prompt-toggle{ margin-top:14px; }
+  .bonus-block .prompt-toggle summary{
+    padding:11px 18px; background:var(--surface); border:1px solid var(--accent-2);
+    color:var(--ink); font-weight:800; font-size:.9rem;
+  }
+  .bonus-block .prompt-toggle summary::before{ color:var(--accent-2); }
+  .bonus-block .prompt-toggle[open] summary{ background:var(--accent-2); color:#fff; }
+  .bonus-block .prompt-toggle[open] summary::before{ color:#fff; }
+
+  /* ---------- Bullet info list (choices, requirements) ---------- */
+  .step__list{ margin:14px 0 0; padding:0; list-style:none; }
+  .step__list li{
+    padding:5px 0 5px 18px; position:relative;
+    font-size:.9rem; color:var(--ink-soft);
+  }
+  .step__list li::before{ content:"•"; position:absolute; left:0; color:var(--accent-strong); font-weight:800; }
+  .step__list li b{ color:var(--ink); font-weight:700; }
+
+  /* ---------- Workflow overview strip ---------- */
+  .workflow-list{
+    margin:16px 0 0; padding:0; list-style:none;
+    border:1px dashed var(--line-strong); background:var(--surface-2);
+  }
+  .workflow-list li{
+    display:flex; align-items:center; gap:12px;
+    padding:12px 14px; border-bottom:1px dashed var(--line-strong);
+    font-size:.9rem; font-weight:700; color:var(--ink);
+  }
+  .workflow-list li:last-child{ border-bottom:none; }
+  .workflow-list__num{ flex:none; width:20px; color:var(--accent-strong); font-weight:800; font-size:.82rem; }
+
+  /* ---------- Standalone checklist rows (not wired to page-00 counter) ---------- */
+  .prep-row{
+    display:flex; align-items:flex-start; gap:12px;
+    padding:11px 0; border-bottom:1px solid var(--line);
+  }
+  .prep-row input[type="checkbox"]{
+    appearance:none; width:19px; height:19px; margin-top:2px; flex:none;
+    border:1.5px solid var(--line-strong); background:var(--surface);
+    cursor:pointer; position:relative;
+  }
+  .prep-row input[type="checkbox"]:checked{
+    background:var(--accent-strong); border-color:var(--accent-strong);
+  }
+  .prep-row input[type="checkbox"]:checked::after{
+    content:""; position:absolute; left:5px; top:1px;
+    width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0;
+    transform:rotate(40deg);
+  }
+  .prep-row label{ cursor:pointer; font-size:.95rem; }
+  .prep-row:has(input:checked) label{ color:var(--ink-faint); text-decoration:line-through; text-decoration-color:var(--line-strong); }
+
+  /* ---------- Step number label (bigger, scoped to module 01 steps) ---------- */
+  .step-kicker{
+    font-size:1.05rem; font-weight:800; color:var(--accent-strong);
+    letter-spacing:.01em; margin-bottom:6px;
+  }
+
+  /* ---------- Keyword example box ---------- */
+  .keyword-example{ margin-top:18px; }
+  .keyword-example__group{ margin-top:14px; }
+  .keyword-example__group:first-child{ margin-top:0; }
+  .keyword-example__title{ font-weight:800; font-size:.88rem; margin-bottom:6px; }
+  .keyword-example__box{
+    padding:10px 12px; background:var(--surface-2); border:1px dashed var(--line-strong);
+    font-size:.85rem; color:var(--ink); line-height:1.9;
+  }
+  .keyword-example__box span{ display:block; }
+  .keyword-example__caption{ margin-top:14px; font-size:.82rem; color:var(--ink-faint); }
   .step__actions{ margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
   .btn-sm{ padding:10px 16px; font-size:.85rem; }
   .step__hint{ margin-top:10px; color:var(--ink-faint); font-size:.82rem; max-width:58ch; }
@@ -340,6 +432,215 @@
   .foot-note{ text-align:center; margin-top:10px; color:var(--ink-faint); font-size:.78rem; max-width:44ch; margin-left:auto; margin-right:auto; }
   .foot-actions{ display:flex; justify-content:center; margin-top:22px; }
 
+  /* ---------- Page 02 readability boost (scoped — doesn't touch page 00/01) ---------- */
+  #panel-02 .kicker{
+    font-size:1.05rem; font-weight:800; color:var(--accent-strong);
+    letter-spacing:.01em; text-transform:none;
+  }
+  #panel-02 .section-desc{ font-size:1.05rem; }
+  #panel-02 .step__title{ font-size:1.12rem; }
+  #panel-02 .step__desc{ font-size:1.02rem; }
+  #panel-02 .step__list li{ font-size:1rem; }
+  #panel-02 .note-box{ font-size:.95rem; }
+  #panel-02 .note-box strong{ font-size:1.02rem; }
+
+  /* ---------- Page 03 readability boost (scoped — doesn't touch page 00/01/02) ---------- */
+  #panel-03 .kicker{
+    font-size:1.05rem; font-weight:800; color:var(--accent-strong);
+    letter-spacing:.01em; text-transform:none;
+  }
+  #panel-03 .section-desc{ font-size:1.05rem; }
+  #panel-03 .step__title{ font-size:1.12rem; }
+  #panel-03 .step__desc{ font-size:1.02rem; }
+  #panel-03 .step__list li{ font-size:1rem; }
+  #panel-03 .note-box{ font-size:.95rem; }
+  #panel-03 .note-box strong{ font-size:1.02rem; }
+
+  /* ---------- Icon button (copy-link on platform / pricing cards) ---------- */
+  .btn-icon{ padding:9px; flex:none; }
+  .btn:disabled{ opacity:.55; cursor:not-allowed; filter:none; }
+
+  /* ---------- Step overview (page 03) ---------- */
+  .pricing-overview{ margin-top:18px; border:1px dashed var(--line-strong); background:var(--surface-2); }
+  .pricing-overview__item{ display:flex; gap:14px; padding:16px; }
+  .pricing-overview__num{
+    flex:none; font-weight:800; font-size:1.3rem; color:var(--accent-strong); line-height:1.3;
+  }
+  .pricing-overview__title{ font-weight:800; font-size:1.02rem; }
+  .pricing-overview__desc{ margin-top:4px; color:var(--ink-soft); font-size:.92rem; }
+  .pricing-overview__connector{
+    text-align:center; padding:6px 0; border-top:1px dashed var(--line-strong); border-bottom:1px dashed var(--line-strong);
+    font-size:.78rem; color:var(--accent-strong); font-weight:700;
+  }
+
+  /* ---------- Platform cards ---------- */
+  .platform-grid{ margin-top:20px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:680px){
+    .platform-grid{ grid-template-columns:1fr; }
+  }
+  .platform-card{
+    padding:18px; background:var(--surface-2); border:1px dashed var(--line-strong);
+    display:flex; flex-direction:column;
+  }
+  .platform-card .step__title{ margin-top:10px; }
+  .platform-card .step__desc{ flex:1; }
+  .platform-card .step__actions{ margin-top:14px; }
+
+  /* ---------- Pricing table card (big card, STEP 2) ---------- */
+  .pricing-table-card{ margin-top:20px; padding:24px; background:var(--surface-2); border:1px dashed var(--line-strong); }
+  .pricing-table-card__icon{
+    width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+    background:var(--accent-soft); color:var(--accent-strong); flex:none;
+  }
+  .pricing-table-card__title{ margin-top:16px; font-weight:800; font-size:1.15rem; }
+  .pricing-table-card__desc{ margin-top:8px; color:var(--ink-soft); font-size:.95rem; }
+  .pricing-table-card__badges{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%,12px);
+    background:var(--ink); color:var(--bg); padding:11px 20px;
+    font-size:.85rem; font-weight:700; box-shadow:var(--shadow);
+    opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+    z-index:100; max-width:calc(100vw - 32px); text-align:center;
+  }
+  .toast.is-visible{ opacity:1; transform:translate(-50%,0); }
+
+  /* ---------- Page 04 readability boost (scoped — doesn't touch page 00/01/02/03) ---------- */
+  #panel-04 .kicker{
+    font-size:1.05rem; font-weight:800; color:var(--accent-strong);
+    letter-spacing:.01em; text-transform:none;
+  }
+  #panel-04 .section-desc{ font-size:1.05rem; }
+  #panel-04 .step__title{ font-size:1.12rem; }
+  #panel-04 .step__desc{ font-size:1.02rem; }
+  #panel-04 .step__list li{ font-size:1rem; }
+  #panel-04 .note-box{ font-size:.95rem; }
+  #panel-04 .note-box strong{ font-size:1.02rem; }
+
+  /* ---------- Two-column card grid (comparison cards, gem placeholders) ---------- */
+  .card-grid-2{ margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:560px){
+    .card-grid-2{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- Comparison card ---------- */
+  .compare-card{ padding:18px; background:var(--surface-2); border:1px dashed var(--line-strong); }
+  .compare-card__eyebrow{
+    font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);
+  }
+  .compare-card .step__title{ margin-top:8px; }
+  .compare-card__highlight{ margin-top:10px; font-weight:800; font-size:1.05rem; color:var(--accent-strong); }
+
+  /* ---------- In-page sub tabs (page 04: รูปแบบที่ 1/2) ---------- */
+  .subtab-bar{ display:flex; gap:8px; margin-top:18px; flex-wrap:wrap; }
+  .subtab{
+    appearance:none; cursor:pointer; font-family:inherit;
+    padding:10px 16px; font-weight:700; font-size:.88rem;
+    background:var(--surface-2); color:var(--ink-faint);
+    border:1px solid var(--line-strong); border-bottom:3px solid var(--line-strong);
+  }
+  .subtab[aria-selected="true"]{
+    background:var(--surface); color:var(--ink); border-bottom-color:var(--accent-strong);
+  }
+  .subtab-panel{ margin-top:20px; }
+
+  /* ---------- Flow strip (search question -> answer -> demo -> result -> CTA) ---------- */
+  .flow-strip{
+    margin-top:14px; padding:12px 14px; background:var(--surface-2); border:1px dashed var(--line-strong);
+    font-size:.85rem; color:var(--ink); text-align:center; line-height:1.8;
+  }
+
+  /* ---------- Page 05 readability boost (scoped — doesn't touch page 00/01/02/03/04) ---------- */
+  #panel-05 .kicker{
+    font-size:1.05rem; font-weight:800; color:var(--accent-strong);
+    letter-spacing:.01em; text-transform:none;
+  }
+  #panel-05 .section-desc{ font-size:1.05rem; }
+  #panel-05 .step__title{ font-size:1.12rem; }
+  #panel-05 .step__desc{ font-size:1.02rem; }
+  #panel-05 .step__list li{ font-size:1rem; }
+  #panel-05 .note-box{ font-size:.95rem; }
+  #panel-05 .note-box strong{ font-size:1.02rem; }
+
+  /* ---------- GPT recommendation card ---------- */
+  .gpt-card{ margin-top:16px; padding:20px; background:var(--surface-2); border:1px dashed var(--line-strong); }
+  .gpt-card:first-of-type{ margin-top:18px; }
+
+  /* ---------- Decision list (need -> recommended GPT) ---------- */
+  .decision-list{ margin-top:16px; border:1px dashed var(--line-strong); background:var(--surface-2); }
+  .decision-list__row{ padding:14px 16px; border-bottom:1px dashed var(--line-strong); }
+  .decision-list__row:last-child{ border-bottom:none; }
+  .decision-list__need{ font-size:.95rem; color:var(--ink-soft); }
+  .decision-list__answer{ margin-top:4px; font-weight:800; color:var(--accent-strong); font-size:1rem; }
+
+  /* ---------- Page 06 readability boost (scoped — doesn't touch page 00/01/02/03/04/05) ---------- */
+  #panel-06 .kicker{
+    font-size:1.05rem; font-weight:800; color:var(--accent-strong);
+    letter-spacing:.01em; text-transform:none;
+  }
+  #panel-06 .section-desc{ font-size:1.05rem; }
+  #panel-06 .step__title{ font-size:1.12rem; }
+  #panel-06 .step__desc{ font-size:1.02rem; }
+  #panel-06 .step__list li{ font-size:1rem; }
+  #panel-06 .note-box{ font-size:.95rem; }
+  #panel-06 .note-box strong{ font-size:1.02rem; }
+
+  /* ---------- Clickable workflow nav (jump to step detail) ---------- */
+  .workflow-nav{
+    margin:16px 0 0; padding:0; list-style:none;
+    border:1px dashed var(--line-strong); background:var(--surface-2);
+  }
+  .workflow-nav li{ border-bottom:1px dashed var(--line-strong); }
+  .workflow-nav li:last-child{ border-bottom:none; }
+  .workflow-nav a{
+    display:flex; align-items:center; gap:12px; padding:12px 14px;
+    color:inherit; text-decoration:none; font-size:.9rem; font-weight:700;
+  }
+  .workflow-nav a:hover{ background:var(--surface); }
+  .workflow-nav__num{ flex:none; width:20px; color:var(--accent-strong); font-weight:800; font-size:.82rem; }
+
+  /* ---------- Page 07 readability boost (scoped — doesn't touch page 00/01/02/03/04/05/06) ---------- */
+  #panel-07 .kicker{
+    font-size:1.05rem; font-weight:800; color:var(--accent-strong);
+    letter-spacing:.01em; text-transform:none;
+  }
+  #panel-07 .section-desc{ font-size:1.05rem; }
+  #panel-07 .step__title{ font-size:1.12rem; }
+  #panel-07 .step__desc{ font-size:1.02rem; }
+  #panel-07 .step__list li{ font-size:1rem; }
+  #panel-07 .note-box{ font-size:.95rem; }
+  #panel-07 .note-box strong{ font-size:1.02rem; }
+
+  /* ---------- Alt badge (Claude Cowork, distinct from ChatGPT's green badge) ---------- */
+  .badge-alt{ background:var(--accent-2-soft); color:var(--accent-2); }
+
+  /* ---------- Data table (shot list example) — scrolls horizontally on mobile ---------- */
+  .data-table-wrap{ margin-top:16px; overflow-x:auto; border:1px dashed var(--line-strong); }
+  .data-table{ width:100%; border-collapse:collapse; font-size:.82rem; white-space:nowrap; }
+  .data-table th, .data-table td{ padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); }
+  .data-table thead th{
+    background:var(--surface-2); font-weight:800; color:var(--ink-faint);
+    font-size:.72rem; text-transform:uppercase; letter-spacing:.04em;
+  }
+  .data-table tbody tr:last-child td{ border-bottom:none; }
+
+  /* ---------- Page 08 readability boost (scoped — doesn't touch page 00/01/02/03/04/05/06/07) ---------- */
+  #panel-08 .kicker{
+    font-size:1.05rem; font-weight:800; color:var(--accent-strong);
+    letter-spacing:.01em; text-transform:none;
+  }
+  #panel-08 .section-desc{ font-size:1.05rem; }
+  #panel-08 .step__title{ font-size:1.12rem; }
+  #panel-08 .step__desc{ font-size:1.02rem; }
+  #panel-08 .step__list li{ font-size:1rem; }
+  #panel-08 .note-box{ font-size:.95rem; }
+  #panel-08 .note-box strong{ font-size:1.02rem; }
+
+  /* ---------- Warn variant of comparison card (ข้อควรระวัง cards) ---------- */
+  .compare-card.warn{ background:var(--accent-2-soft); border-color:var(--accent-2); }
+  .compare-card.warn .compare-card__eyebrow{ color:var(--accent-2); }
+
   @media print{
     .toc-bar, .status-bar, .hero-actions, .foot-actions{ display:none !important; }
     body{ background:#fff; }
@@ -352,8 +653,32 @@
   <div class="toc-bar" id="tocBar">
     <div class="toc-bar__scroll">
       <div class="toc-bar__track" role="tablist" aria-label="สารบัญเอกสาร">
-        <button type="button" class="toc-tab" role="tab" aria-selected="true" aria-controls="panel-00" data-tab="00">
+        <button type="button" class="toc-tab" role="tab" aria-selected="false" aria-controls="panel-00" data-tab="00">
           <span class="toc-tab__num mono">00</span><span>เตรียมตัวก่อนเข้าเรียน</span>
+        </button>
+        <button type="button" class="toc-tab" role="tab" aria-selected="false" aria-controls="panel-01" data-tab="01">
+          <span class="toc-tab__num mono">01</span><span>ค้นหาสินค้าขายดี</span>
+        </button>
+        <button type="button" class="toc-tab" role="tab" aria-selected="true" aria-controls="panel-02" data-tab="02">
+          <span class="toc-tab__num mono">02</span><span>ส่องคู่แข่งและช่องว่างตลาด</span>
+        </button>
+        <button type="button" class="toc-tab" role="tab" aria-selected="false" aria-controls="panel-03" data-tab="03">
+          <span class="toc-tab__num mono">03</span><span>ตั้งราคาไม่ให้ขาดทุน</span>
+        </button>
+        <button type="button" class="toc-tab" role="tab" aria-selected="false" aria-controls="panel-04" data-tab="04">
+          <span class="toc-tab__num mono">04</span><span>ลงสินค้าและโพสต์คลิปให้ค้นหาเจอ</span>
+        </button>
+        <button type="button" class="toc-tab" role="tab" aria-selected="false" aria-controls="panel-05" data-tab="05">
+          <span class="toc-tab__num mono">05</span><span>คิดไอเดียคอนเทนต์ด้วย GPTs</span>
+        </button>
+        <button type="button" class="toc-tab" role="tab" aria-selected="false" aria-controls="panel-06" data-tab="06">
+          <span class="toc-tab__num mono">06</span><span>ทำรูปสินค้าด้วย AI แบบขายได้จริง</span>
+        </button>
+        <button type="button" class="toc-tab" role="tab" aria-selected="false" aria-controls="panel-07" data-tab="07">
+          <span class="toc-tab__num mono">07</span><span>ทำคลิปและตัดต่อด้วย AI</span>
+        </button>
+        <button type="button" class="toc-tab" role="tab" aria-selected="false" aria-controls="panel-08" data-tab="08">
+          <span class="toc-tab__num mono">08</span><span>AI ช่วยตั้งค่าโฆษณา Facebook</span>
         </button>
       </div>
     </div>
@@ -366,7 +691,7 @@
   </div>
 
   <div class="stage">
-    <div class="tab-panel" data-tab-panel="00" id="panel-00" role="tabpanel" style="width:100%;max-width:640px;margin:0 auto;">
+    <div class="tab-panel" data-tab-panel="00" id="panel-00" role="tabpanel" style="display:none;width:100%;max-width:640px;margin:0 auto;">
 
       <div class="receipt">
         <div class="receipt-edge"></div>
@@ -515,10 +840,6 @@
             </div>
           </section>
 
-          <div class="barcode-wrap">
-            <div class="barcode" aria-hidden="true"></div>
-            <p class="barcode-code mono">SKU ECOM-AI-PREP-2026</p>
-          </div>
 
           <!-- FAQ -->
           <section id="faq" style="margin-top:44px;">
@@ -559,7 +880,2116 @@
         <div class="receipt-edge bottom"></div>
       </div>
     </div>
+
+    <div class="tab-panel" data-tab-panel="01" id="panel-01" role="tabpanel" style="display:none;width:100%;max-width:640px;margin:0 auto;">
+      <div class="receipt">
+        <div class="receipt-edge"></div>
+        <div class="receipt-body">
+
+          <div class="letterhead">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="letterhead__logo">
+            <div>
+              <p class="letterhead__name">การตลาดไม่มโน</p>
+              <p class="letterhead__tag mono">บทที่ 01 ของคอร์ส</p>
+            </div>
+          </div>
+
+          <!-- HERO -->
+          <section id="hero-01">
+            <span class="eyebrow">บทที่ 01 · Product Research</span>
+            <h1 class="hero-title">หาสินค้าน่าสนใจจากโฆษณาที่<span>กำลังขาย</span></h1>
+            <div class="hero-scan" aria-hidden="true"></div>
+            <p class="hero-sub">ใช้ ChatGPT ช่วยแตก Keyword แล้วนำไปค้นต่อด้วย Claude in Chrome บน Meta Ad Library เพื่อรวบรวมสินค้าน่าสนใจ 15 รายการ พร้อมลิงก์โพสต์สำหรับนำไปวิเคราะห์ต่อ</p>
+            <div class="hero-actions">
+              <a href="#workflow-01" class="btn btn-primary">ดูภาพรวม Workflow</a>
+            </div>
+          </section>
+
+          <!-- WORKFLOW OVERVIEW -->
+          <section id="workflow-01">
+            <p class="kicker">ภาพรวม Workflow</p>
+            <h2 class="section-title">5 ขั้นตอนหาสินค้าน่าสนใจ</h2>
+            <ol class="workflow-list">
+              <li><span class="workflow-list__num mono">01</span><span>กำหนดสิ่งที่ต้องการค้นหา</span></li>
+              <li><span class="workflow-list__num mono">02</span><span>ให้ ChatGPT แตก Keyword</span></li>
+              <li><span class="workflow-list__num mono">03</span><span>เปิด Meta Ad Library และตั้งค่าการค้นหา</span></li>
+              <li><span class="workflow-list__num mono">04</span><span>ใช้ Claude in Chrome ค้นและรวบรวมสินค้า</span></li>
+              <li><span class="workflow-list__num mono">05</span><span>ตรวจสอบรายการสินค้า 15 รายการ</span></li>
+            </ol>
+          </section>
+
+          <!-- STEP 1: กำหนดสิ่งที่ต้องการค้นหา -->
+          <section id="step-01">
+            <p class="step-kicker">ขั้นตอนที่ 1</p>
+            <h2 class="section-title">กำหนดสิ่งที่ต้องการค้นหา</h2>
+            <p class="section-desc">เริ่มต้นจากข้อมูลอย่างใดอย่างหนึ่งต่อไปนี้ (เลือกแค่ 1 อย่าง)</p>
+            <span class="badge" style="margin-top:10px;">เลือกเพียงอย่างเดียว</span>
+
+            <ul class="step__list">
+              <li><b>ชื่อสินค้า</b> เช่น แก้วล้างเท้าสุนัข</li>
+              <li><b>หมวดหมู่สินค้า</b> เช่น ของใช้สุนัข</li>
+              <li><b>ปัญหาของลูกค้า</b> เช่น สุนัขเท้าเปื้อน</li>
+              <li><b>คำโปรโมชันหรือคำโฆษณา</b> เช่น ของมันต้องมี, ซื้อ 1 แถม 1, ส่งฟรี</li>
+            </ul>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">เตรียมข้อมูลก่อนเริ่ม</span><span class="stage-head__when mono">4 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="p1"><label for="p1">สิ่งที่ต้องการค้นหา</label></div>
+              <div class="prep-row"><input type="checkbox" id="p2"><label for="p2">กลุ่มลูกค้า</label></div>
+              <div class="prep-row"><input type="checkbox" id="p3"><label for="p3">ประเทศที่ต้องการดู</label></div>
+              <div class="prep-row"><input type="checkbox" id="p4"><label for="p4">เป้าหมายของการค้นหา</label></div>
+            </div>
+
+          </section>
+
+          <!-- STEP 2: ใช้ ChatGPT แตก Keyword -->
+          <section id="step-02">
+            <p class="step-kicker">ขั้นตอนที่ 2</p>
+            <h2 class="section-title">ใช้ ChatGPT แตก Keyword</h2>
+            <p class="section-desc">นำชื่อสินค้า หมวดหมู่ ปัญหา หรือคำโปรโมชันที่กำหนดไว้ ไปให้ ChatGPT ช่วยแตกเป็นคำค้นหลายมุม เช่น</p>
+
+            <ul class="step__list">
+              <li>Keyword ตรง</li>
+              <li>Keyword จากปัญหา</li>
+              <li>Keyword จากกลุ่มลูกค้า</li>
+              <li>Keyword จากสถานการณ์ใช้งาน</li>
+              <li>Keyword เชิงโปรโมชัน</li>
+              <li>คำที่ร้านค้ามักใช้ในโฆษณา</li>
+            </ul>
+
+            <div class="keyword-example">
+              <p class="kicker">ตัวอย่างผลลัพธ์ (จากสินค้า "แก้วล้างเท้าสุนัข")</p>
+
+              <div class="keyword-example__group">
+                <p class="keyword-example__title">1. คำค้นหาตรงตัว</p>
+                <div class="keyword-example__box mono">
+                  <span>แก้วล้างเท้าสุนัข</span>
+                  <span>ที่ล้างเท้าสุนัข</span>
+                  <span>แก้วล้างเท้าสัตว์เลี้ยง</span>
+                </div>
+              </div>
+
+              <div class="keyword-example__group">
+                <p class="keyword-example__title">2. คำค้นจากปัญหาลูกค้า</p>
+                <div class="keyword-example__box mono">
+                  <span>สุนัขเท้าเปื้อน</span>
+                  <span>สุนัขเดินโคลนแล้วสกปรก</span>
+                  <span>ทำความสะอาดเท้าสุนัขหลังเดินเล่น</span>
+                </div>
+              </div>
+
+              <div class="keyword-example__group">
+                <p class="keyword-example__title">3. คำค้นเชิงโปรโมชัน</p>
+                <div class="keyword-example__box mono">
+                  <span>ของมันต้องมี</span>
+                  <span>ซื้อ 1 แถม 1</span>
+                  <span>ส่งฟรี</span>
+                </div>
+              </div>
+
+              <p class="keyword-example__caption">ตัวอย่างนี้แสดงรูปแบบผลลัพธ์เท่านั้น — เมื่อทำจริง ให้ใช้สินค้าและคำค้นของตัวเองแทน</p>
+            </div>
+
+            <details class="prompt-toggle">
+              <summary>เปิดดู Prompt แตก Keyword</summary>
+              <p class="prompt-chip mono">ฉันต้องการสร้าง Keyword สำหรับค้นหาสินค้าที่กำลังทำการตลาดใน Meta Ad Library ประเทศไทย
+
+ให้เลือกใช้ข้อความเริ่มต้นเพียง 1 ข้อ:
+
+1. ฉันไม่มีไอเดียสินค้า
+2. ฉันสนใจหมวดหมู่: [ใส่ชื่อหมวดหมู่]
+3. ฉันสนใจสินค้า: [ใส่ชื่อสินค้า]
+
+ข้อมูลของฉัน:
+[วางข้อความที่เลือกไว้ตรงนี้]
+
+ช่วยสร้าง Search Keywords จำนวน 15 คำ โดยปรับวิธีคิดตามข้อมูลเริ่มต้นของฉันดังนี้
+
+กรณีที่ 1: ฉันไม่มีไอเดียสินค้า
+
+ให้สร้าง Keyword จากภาษาที่มักปรากฏในโฆษณาขายสินค้า เพื่อใช้กวาดหาสินค้าจากหลายหมวด ได้แก่:
+- คำป้ายยาและรีวิว
+- คำที่แสดงว่าซื้อซ้ำหรือใช้แล้วชอบ
+- คำโปรโมชันและข้อเสนอ
+- คำสร้างความเร่งด่วน
+- คำพาไปสั่งซื้อใน Shopee หรือ Marketplace
+
+ตัวอย่างลักษณะคำ:
+- ใช้ดีบอกต่อ
+- ของมันต้องมี
+- ซื้อซ้ำ
+- ต้องมีติดบ้าน
+- ซื้อ 1 แถม 1
+- เก็บเงินปลายทาง
+- พิกัด Shopee
+
+ข้อกำหนด:
+- ไม่ต้องระบุชื่อสินค้า
+- แต่ละ Keyword ต้องช่วยค้นพบสินค้าหลายหมวด
+- กระจายเจตนาการค้นหา อย่าสร้างคำที่มีความหมายซ้ำกันทั้งหมด
+
+กรณีที่ 2: ฉันสนใจหมวดหมู่
+
+ให้แตกหมวดหมู่นั้นออกเป็นชื่อ Product Types ที่ลูกค้าน่าจะซื้อจริง
+
+วิธีคิด:
+- แบ่งตามการใช้งาน
+- แบ่งตามปัญหาที่สินค้าแก้
+- แบ่งตามกลุ่มผู้ใช้
+- แบ่งตามสถานการณ์ใช้งาน
+- เลือกเฉพาะคำที่เป็นชื่อสินค้าชัดเจนและสามารถค้นต่อใน Shopee ได้
+
+ตัวอย่าง:
+ถ้าหมวดหมู่คือ "ของใช้สุนัข" ควรได้คำลักษณะ:
+- แก้วล้างเท้าสุนัข
+- บันไดสุนัขขึ้นโซฟา
+- ชามอาหารสุนัขกันหก
+- คาร์ซีทสุนัข
+- ที่นอนสุนัขถอดซักได้
+
+ข้อกำหนด:
+- ห้ามตอบเป็นคำหมวดหมู่กว้าง ๆ
+- ห้ามตอบเป็นปัญหาอย่างเดียว
+- ทุก Keyword ต้องระบุได้ว่าเป็นสินค้าชนิดใด
+- ไม่ต้องใส่คำโปรโมชัน เว้นแต่จำเป็นต่อการค้นหาสินค้านั้น
+
+กรณีที่ 3: ฉันสนใจสินค้า
+
+ให้แตกชื่อสินค้านั้นออกเป็น Search Keywords หลายมุม ได้แก่:
+- ชื่อเรียกหลัก
+- ชื่อเรียกอื่นหรือคำที่ตลาดนิยมใช้
+- รูปแบบหรือรุ่นของสินค้า
+- คุณสมบัติที่ลูกค้าให้ความสำคัญ
+- กลุ่มลูกค้า
+- สถานการณ์ใช้งาน
+- ปัญหาที่สินค้าแก้
+- สินค้าใกล้เคียงหรือสินค้าทดแทน
+
+ตัวอย่าง:
+ถ้าสินค้าคือ "ที่นอนสุนัข" ควรได้คำลักษณะ:
+- ที่นอนสุนัข
+- เบาะนอนสุนัข
+- ที่นอนสุนัขถอดซักได้
+- ที่นอนสุนัขระบายอากาศ
+- ที่นอนสุนัขพันธุ์เล็ก
+- ที่นอนสุนัขสูงอายุ
+- ที่นอนสุนัขกันน้ำ
+
+ข้อกำหนด:
+- อย่าเปลี่ยนไปเสนอสินค้าอื่นที่ไม่เกี่ยวข้อง
+- Keyword ต้องช่วยให้ค้นพบคู่แข่งหรือรูปแบบสินค้าที่แตกต่างกัน
+- ห้ามสร้างคำซ้ำที่ต่างกันเพียงเล็กน้อย
+- ไม่ต้องใส่คำโปรโมชันทั่วไปที่ไม่ช่วยแยกประเภทสินค้า
+
+ข้อกำหนดร่วมทุกกรณี:
+- Keyword ต้องเหมาะสำหรับค้นใน Meta Ad Library ประเทศไทย
+- ใช้คำที่มีโอกาสปรากฏในข้อความโฆษณาจริง
+- ใช้ภาษาไทยเป็นหลัก
+- แต่ละคำควรมีความยาวประมาณ 2–6 คำ
+- ห้ามใส่ชื่อแบรนด์ เว้นแต่ฉันระบุชื่อแบรนด์มาตั้งแต่ต้น
+- หลีกเลี่ยงคำที่พาไปเจอบริการ คลินิก โรงพยาบาล คอร์ส ที่พัก หรือคอนเทนต์บันเทิง
+- ไม่รวมสินค้าจำกัดอายุหรือสินค้าที่ผิดกฎหมาย
+- ห้ามอธิบายยาวก่อนแสดงผลลัพธ์
+
+แสดงผลเป็นตาราง:
+1. ลำดับ
+2. Keyword
+3. ประเภท Keyword
+4. คาดว่าจะค้นพบอะไร
+5. เหตุผลที่ควรใช้
+6. ความเสี่ยงเจอผลลัพธ์ไม่เกี่ยวข้อง: ต่ำ/กลาง/สูง
+
+จากนั้นเลือก 5 Keyword ที่ควรนำไปค้นก่อน โดยพิจารณาจาก:
+- มีโอกาสพบโฆษณาขายสินค้าจริง
+- ไม่ซ้ำกัน
+- ครอบคลุมการค้นหาหลายมุม
+- มีความเสี่ยงเจอข้อมูลไม่เกี่ยวข้องต่ำ
+
+ท้ายสุดแสดงเฉพาะ 5 Keyword แนะนำใน Code Block เพื่อคัดลอกไปใช้กับ Claude in Chrome</p>
+            </details>
+          </section>
+
+          <!-- STEP 3: เปิด Meta Ad Library -->
+          <section id="step-03">
+            <p class="step-kicker">ขั้นตอนที่ 3</p>
+            <h2 class="section-title">เปิด Meta Ad Library</h2>
+            <p class="section-desc">ตั้งค่าการค้นหาตามนี้ก่อนเริ่ม</p>
+
+            <ul class="step__list">
+              <li><b>ประเทศ</b> ประเทศไทย</li>
+              <li><b>หมวดหมู่โฆษณา</b> โฆษณาทั้งหมด</li>
+              <li><b>สถานะโฆษณา</b> กำลังใช้งาน</li>
+              <li>นำ Keyword จากขั้นตอนที่ 2 ไปค้นทีละคำ</li>
+              <li>สังเกตโฆษณาที่พบซ้ำ หลายเพจใช้ขาย หรือเปิดใช้งานต่อเนื่อง</li>
+            </ul>
+
+            <div class="step__actions">
+              <a class="btn btn-primary btn-sm" href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener noreferrer">เปิด Meta Ad Library</a>
+            </div>
+
+          </section>
+
+          <!-- STEP 4: ใช้ Claude in Chrome ค้นหาสินค้า -->
+          <section id="step-04">
+            <p class="step-kicker">ขั้นตอนที่ 4</p>
+            <h2 class="section-title">ใช้ Claude in Chrome ค้นหาสินค้า</h2>
+            <p class="section-desc">เมื่อเปิดหน้าผลการค้นหาใน Meta Ad Library แล้ว ให้ใช้ Claude in Chrome ช่วยเลื่อนดู วิเคราะห์ และรวบรวมรายการที่น่าสนใจ ผลลัพธ์ที่ต้องการคือสินค้าน่าสนใจไม่เกิน 15 รายการ โดยแต่ละรายการควรมี</p>
+
+            <ul class="step__list">
+              <li>ลำดับ</li>
+              <li>ชื่อสินค้าหรือประเภทสินค้า</li>
+              <li>ชื่อเพจหรือผู้ลงโฆษณา</li>
+              <li>จุดที่ทำให้น่าสนใจ</li>
+              <li>รูปแบบข้อเสนอหรือโปรโมชัน</li>
+              <li>ลิงก์โพสต์หรือลิงก์โฆษณา</li>
+              <li>หมายเหตุ</li>
+            </ul>
+
+            <div class="note-box">ขั้นตอนนี้ยังไม่ใช่การวิเคราะห์คู่แข่งเชิงลึก แต่เป็นการรวบรวมรายการสินค้าและลิงก์ที่น่าสนใจ เพื่อให้เลือกไปวิเคราะห์ต่อในหน้า 02</div>
+
+            <details class="prompt-toggle">
+              <summary>เปิดดู Prompt ที่ 1 — ค้นและวิเคราะห์โฆษณาใน Meta Ad Library</summary>
+              <p class="prompt-chip mono">ใน Meta Ad Library ให้ค้นหาคำว่า:
+
+[คำที่ต้องการค้นหา]
+
+เก็บตัวอย่างโฆษณาที่กำลัง Active อย่างน้อย 30 ชิ้น แล้ววิเคราะห์:
+- แบรนด์หรือร้าน
+- สินค้าที่ขาย
+- วันที่เริ่มรัน
+- จำนวนครีเอทีฟที่แบรนด์ทำ
+- Hook
+- Offer
+- ราคา
+- ปัญหาที่ใช้เปิดการขาย
+- รูปแบบภาพหรือวิดีโอ
+- จุดที่หลายแบรนด์สื่อสารซ้ำกัน
+
+สรุปภาพรวม:
+1. สินค้าที่มีหลายแบรนด์กำลังยิงแอด
+2. โฆษณาที่เปิดรันมานาน ซึ่งอาจสะท้อนว่ามีแนวโน้มทำผลลัพธ์ได้
+3. ช่องว่างที่คู่แข่งยังสื่อสารไม่ดี
+4. สินค้าที่แข่งขันรุนแรงเกินไปและควรหลีกเลี่ยง
+
+อย่าสรุปยอดขายหรือ ROAS เพราะ Meta Ad Library ไม่ได้แสดงข้อมูลเหล่านั้น</p>
+            </details>
+
+            <details class="prompt-toggle">
+              <summary>เปิดดู Prompt ที่ 2 — จัดกลุ่มและให้คะแนนสินค้า</summary>
+              <p class="prompt-chip mono">แล้วสั่งรอบสอง:
+จาก 15 สินค้าที่พบ ให้แบ่งเป็น:
+
+1. Rising - มีโฆษณาใหม่จากหลายเพจใน 30 วันล่าสุด
+2. Proven - มีหลายเพจและมีโฆษณาที่รันต่อเนื่องมานาน
+3. Saturated - คู่แข่งจำนวนมาก ข้อเสนอและครีเอทีฟคล้ายกัน
+4. Opportunity - มีความต้องการชัด แต่ยังมีช่องว่างด้านสินค้า ราคา หรือคอนเทนต์
+
+ให้คะแนนแต่ละสินค้าจาก:
+- จำนวนผู้ลงโฆษณาคนละเจ้า 30 คะแนน
+- ความต่อเนื่องของโฆษณา 20 คะแนน
+- การเกิดโฆษณาใหม่ 15 คะแนน
+- ความหลากหลายของครีเอทีฟ 10 คะแนน
+- ความชัดเจนของปัญหาที่แก้ 10 คะแนน
+- โอกาสซื้อซ้ำ 10 คะแนน
+- ความง่ายในการจัดหาหรือผลิต 5 คะแนน
+
+สรุปว่าควรนำสินค้าใดไปตรวจยอดขายต่อใน Shopee และ TikTok Shop</p>
+            </details>
+          </section>
+
+          <!-- STEP 5: ตรวจสอบผลลัพธ์ 15 รายการ -->
+          <section id="step-05">
+            <p class="step-kicker">ขั้นตอนที่ 5</p>
+            <h2 class="section-title">ตรวจสอบผลลัพธ์ 15 รายการ</h2>
+            <p class="section-desc">ติ๊กตรวจงานก่อนไปต่อ</p>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">Checklist ตรวจงาน</span><span class="stage-head__when mono">6 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="p5"><label for="p5">มีสินค้าไม่เกิน 15 รายการ</label></div>
+              <div class="prep-row"><input type="checkbox" id="p6"><label for="p6">แต่ละรายการมีลิงก์โพสต์หรือโฆษณา</label></div>
+              <div class="prep-row"><input type="checkbox" id="p7"><label for="p7">ไม่มีรายการซ้ำกัน</label></div>
+              <div class="prep-row"><input type="checkbox" id="p8"><label for="p8">เป็นโฆษณาที่พบจาก Meta Ad Library จริง</label></div>
+              <div class="prep-row"><input type="checkbox" id="p9"><label for="p9">มีเหตุผลสั้น ๆ ว่าทำไมสินค้านั้นจึงน่าสนใจ</label></div>
+              <div class="prep-row"><input type="checkbox" id="p10"><label for="p10">สามารถเลือกสินค้าไปวิเคราะห์คู่แข่งต่อได้</label></div>
+            </div>
+
+            <div class="note-box"><strong>สิ่งที่ต้องได้เมื่อจบบทนี้</strong><br>ไฟล์สรุปสินค้าน่าสนใจ 15 รายการ พร้อมลิงก์โพสต์หรือโฆษณา เพื่อเลือกสินค้าไปวิเคราะห์คู่แข่งและหาจุดขายในหน้า 02</div>
+
+            <div class="bonus-block">
+              <span class="bonus-block__label">Prompt เสริม · ไม่บังคับ</span>
+              <p class="bonus-block__desc">อยากต่อยอดก่อนไปโมดูล 02? ลองใช้ Prompt นี้วิเคราะห์ Content Gap จากคอนเทนต์คู่แข่งที่เจอระหว่างขั้นตอนที่ 4</p>
+
+              <details class="prompt-toggle">
+                <summary>เปิดดู Prompt — วิเคราะห์ Content Gap จากคู่แข่ง</summary>
+              <p class="prompt-chip mono">จากคอนเทนต์ของแบรนด์คู่แข่งทั้งหมด ช่วยหา Content Gap โดยวิเคราะห์ว่า
+1. ปัญหาใดของลูกค้าที่คู่แข่งพูดซ้ำมาก
+2. ปัญหาใดที่คู่แข่งยังไม่พูดถึง
+3. กลุ่มลูกค้าใดที่คู่แข่งยังไม่ได้สื่อสารตรง ๆ
+4. คำถามหรือข้อกังวลใดที่ยังไม่มีคอนเทนต์ตอบ
+5. คู่แข่งใช้หลักฐานแบบใดมากที่สุด
+6. หลักฐานแบบใดที่ยังขาด
+7. Content Angle ใดถูกใช้มากจนเริ่มคล้ายกัน
+8. Content Angle ใดที่ยังมีคู่แข่งใช้น้อย
+9. Offer และ CTA ส่วนใหญ่เหมือนกันตรงไหน
+10. เราสามารถสร้างคอนเทนต์ที่แตกต่างโดยไม่คัดลอกคู่แข่งได้อย่างไร
+
+สรุปเป็น
+- Content Gap
+- เหตุผลหรือหลักฐาน
+- โอกาสของแบรนด์เรา
+- แนวคิดคอนเทนต์ใหม่
+- Hook ใหม่
+- รูปแบบคอนเทนต์
+- Funnel Stage
+- ระดับความสำคัญ: สูง/กลาง/ต่ำ
+
+สร้าง 15 Content Opportunities
+ทุกแนวคิดต้องเป็นงานใหม่ ห้ามคัดลอกข้อความ ภาพ หรือคอนเซปต์เฉพาะของคู่แข่ง</p>
+              </details>
+            </div>
+
+            <div class="step__actions" style="margin-top:28px;">
+              <a href="#" class="btn btn-primary" data-goto-tab="02">ไปโมดูล 02: ส่องคู่แข่ง →</a>
+            </div>
+          </section>
+
+          <div class="foot-brand">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="foot-brand__logo">
+            <span>จัดทำโดย การตลาดไม่มโน</span>
+          </div>
+          <p class="foot-note">ส่วนหนึ่งของคอร์ส Ecommerce x AI — ทำตามขั้นตอนนี้กับสินค้าที่คุณสนใจจริงเพื่อผลลัพธ์ที่ใช้งานได้ทันที</p>
+
+        </div>
+        <div class="receipt-edge bottom"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="02" id="panel-02" role="tabpanel" style="width:100%;max-width:640px;margin:0 auto;">
+      <div class="receipt">
+        <div class="receipt-edge"></div>
+        <div class="receipt-body">
+
+          <div class="letterhead">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="letterhead__logo">
+            <div>
+              <p class="letterhead__name">การตลาดไม่มโน</p>
+              <p class="letterhead__tag mono">บทที่ 02 ของคอร์ส</p>
+            </div>
+          </div>
+
+          <!-- HERO -->
+          <section id="hero-02">
+            <span class="eyebrow">COMPETITOR INSIGHT • หา PAIN POINT และ USP</span>
+            <h1 class="hero-title">เปลี่ยนรีวิวคู่แข่ง<br>เป็น<span>จุดขายของเรา</span></h1>
+            <div class="hero-scan" aria-hidden="true"></div>
+            <p class="hero-sub">ค้นหาว่าสินค้าในตลาดยังมีปัญหาอะไร ลูกค้าบ่นเรื่องไหนซ้ำ ๆ และมีคุณสมบัติใดที่ลูกค้ายอมจ่ายเพิ่ม เพื่อนำข้อมูลไปพัฒนาสินค้าและสร้างจุดขายที่แตกต่าง</p>
+
+            <div class="note-box" style="margin-top:24px;">
+              <strong>สิ่งที่ต้องได้จากขั้นตอนนี้</strong>
+              <ul class="step__list" style="margin-top:8px;">
+                <li>USP ที่ลูกค้ายอมจ่ายเพิ่ม 3 ข้อ</li>
+                <li>ปัญหาที่พบซ้ำในรีวิวสินค้า</li>
+                <li>แนวทางพัฒนาสินค้า</li>
+                <li>จุดขายที่มีหลักฐานรองรับ</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- METHOD 1: Gemini Deep Research -->
+          <section id="method-01">
+            <p class="kicker">วิธีที่ 1</p>
+            <h2 class="section-title">ค้นหา USP และช่องว่างของตลาดด้วย Gemini</h2>
+            <p class="section-desc">เหมาะสำหรับวิเคราะห์ภาพรวมของสินค้า เปรียบเทียบสินค้าที่มีอยู่ในตลาด และค้นหาคุณสมบัติที่ลูกค้าให้คุณค่าหรือยอมจ่ายเพิ่ม</p>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">01</span><span class="step__title">เตรียมรูปสินค้าที่สนใจ</span></div>
+              <p class="step__desc">ใช้รูปที่เห็นประเภทสินค้าและคุณสมบัติสำคัญได้ชัดเจน</p>
+            </div>
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">02</span><span class="step__title">เปิด Gemini และเลือก Deep Research</span></div>
+              <p class="step__desc">อัปโหลดรูปสินค้า พร้อมระบุชื่อสินค้า หมวดหมู่ และตลาดที่ต้องการศึกษา</p>
+            </div>
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">03</span><span class="step__title">เปิด Prompt ด้านล่างแล้วกดคัดลอก</span></div>
+              <p class="step__desc">นำ Prompt ไปใช้พร้อมกับรูปสินค้า</p>
+            </div>
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">04</span><span class="step__title">ตรวจสอบแหล่งอ้างอิง</span></div>
+              <p class="step__desc">เปิดดูเว็บไซต์และหลักฐานที่ Gemini ใช้ก่อนนำผลไปตัดสินใจ</p>
+            </div>
+
+            <div class="step__actions">
+              <a class="btn btn-primary btn-sm" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">เปิด Gemini</a>
+            </div>
+
+            <details class="prompt-toggle">
+              <summary>Prompt: หา USP ที่ลูกค้ายอมจ่ายเพิ่ม</summary>
+              <p class="prompt-chip mono" id="prompt-gemini-usp">ฉันกำลังสนใจสินค้าในภาพที่แนบมา
+ข้อมูลเพิ่มเติม:
+- ชื่อสินค้าหรือประเภทสินค้า: [กรอกข้อมูล]
+- กลุ่มลูกค้าเป้าหมาย: [กรอกข้อมูล]
+- ประเทศหรือตลาดที่ต้องการศึกษา: ประเทศไทย
+- ช่วงราคาที่สนใจ: [กรอกข้อมูล หรือระบุว่าไม่จำกัด]
+
+ใช้ Deep Research เพื่อวิเคราะห์สินค้าประเภทนี้จากข้อมูลในตลาดปัจจุบัน โดยค้นจากหลายแหล่ง เช่น เว็บไซต์แบรนด์ ร้านค้าออนไลน์ บทความเปรียบเทียบสินค้า กระทู้ผู้ใช้งาน และรีวิวจากลูกค้าจริง
+เป้าหมายคือค้นหาว่า ลูกค้ามีปัญหาอะไรกับสินค้าที่มีอยู่ในตลาด และมีคุณสมบัติใดที่ลูกค้าให้คุณค่าหรือมีแนวโน้มยอมจ่ายเพิ่ม
+
+สรุปผลลัพธ์ดังนี้:
+1. อธิบายว่าสินค้าในภาพคืออะไร หากไม่สามารถระบุได้อย่างมั่นใจ ให้แจ้งข้อจำกัดและใช้ข้อมูลประเภทสินค้าที่ฉันระบุแทน
+2. สรุปกลุ่มลูกค้าหลักและสถานการณ์ที่ลูกค้านำสินค้าไปใช้
+3. รวบรวมปัญหาและรีวิวเชิงลบที่เกี่ยวข้องกับตัวสินค้า โดยแยกออกจากปัญหาที่เกิดจากการขนส่ง ร้านค้า หรือบริการหลังการขาย
+4. จัดกลุ่มปัญหาที่มีความหมายเหมือนกันเข้าด้วยกัน และเรียงลำดับตามความถี่หรือความสำคัญจากหลักฐานที่พบ
+5. เสนอ USP จำนวน 3 ข้อที่ลูกค้ามีแนวโน้มยอมจ่ายเพิ่ม โดยแต่ละข้อระบุ:
+- ปัญหาของลูกค้าที่ USP นี้แก้ได้
+- คุณสมบัติสินค้าที่ควรพัฒนา
+- เหตุผลที่ลูกค้าน่าจะให้คุณค่า
+- หลักฐานหรือข้อมูลที่สนับสนุน
+- แหล่งอ้างอิง
+- ระดับความมั่นใจ: สูง / กลาง / ต่ำ
+6. เสนอแนวทางพัฒนาสินค้าเพิ่มเติม โดยแบ่งเป็น:
+- สิ่งที่ควรมี
+- สิ่งที่ควรปรับปรุง
+- สิ่งที่ไม่จำเป็นต้องเพิ่ม
+- สิ่งที่อาจทำให้ต้นทุนสูงขึ้นแต่ลูกค้าไม่ได้ให้คุณค่า
+7. สรุปเป็นตาราง:
+Pain Point | หลักฐานที่พบ | แนวทางพัฒนาสินค้า | USP ที่นำไปใช้ได้ | ลูกค้ายอมจ่ายเพิ่มเพราะอะไร
+
+ข้อกำหนด:
+- ใช้เฉพาะข้อมูลที่มีแหล่งอ้างอิงตรวจสอบได้
+- ห้ามสร้างรีวิว จำนวนรีวิว ตัวเลข หรือพฤติกรรมลูกค้าขึ้นเอง
+- แยก "ข้อมูลที่พบจริง" ออกจาก "ข้อเสนอแนะหรือการตีความ"
+- หากหลักฐานไม่เพียงพอ ให้ระบุว่า "หลักฐานยังไม่เพียงพอ"
+- ใส่ลิงก์แหล่งอ้างอิงไว้ใกล้กับข้อมูลที่เกี่ยวข้อง
+- ไม่ต้องเขียนข้อความโฆษณาในขั้นตอนนี้</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-gemini-usp">คัดลอก Prompt</button>
+              </div>
+            </details>
+          </section>
+
+          <!-- METHOD 2: Claude in Chrome + Shopee -->
+          <section id="method-02">
+            <p class="kicker">วิธีที่ 2</p>
+            <h2 class="section-title">ค้นหา Pain Point จากรีวิว 1–3 ดาวใน Shopee</h2>
+            <p class="section-desc">เหมาะสำหรับเจาะลึกเสียงของลูกค้าจริง ดูว่าผู้ซื้อผิดหวังเรื่องใด และเปลี่ยนข้อเสียของสินค้าในตลาดให้เป็นแนวทางพัฒนาสินค้าหรือจุดขายของเรา</p>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">01</span><span class="step__title">เปิด Shopee ประเทศไทย</span></div>
+              <p class="step__desc">ค้นหาชื่อหรือประเภทสินค้าที่สนใจ</p>
+            </div>
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">02</span><span class="step__title">เลือกสินค้าที่เกี่ยวข้อง</span></div>
+              <p class="step__desc">เปิดสินค้าใกล้เคียงหรือคู่แข่งประมาณ 5–10 รายการ โดยไม่เลือกสินค้าต่างสีหรือต่างขนาดซ้ำกัน</p>
+            </div>
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">03</span><span class="step__title">เปิด Claude in Chrome</span></div>
+              <p class="step__desc">ให้ Claude ตรวจเฉพาะรีวิวคะแนน 1–3 ดาวของแต่ละสินค้า</p>
+            </div>
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">04</span><span class="step__title">รวบรวม Pain Point</span></div>
+              <p class="step__desc">แยกปัญหาของสินค้าออกจากปัญหาการขนส่ง ร้านค้า และบริการ</p>
+            </div>
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">05</span><span class="step__title">เปลี่ยนปัญหาเป็นโอกาส</span></div>
+              <p class="step__desc">นำปัญหาที่พบซ้ำไปพัฒนาสินค้า สร้าง USP หรือใช้เป็นจุดขาย</p>
+            </div>
+
+            <div class="step__actions">
+              <a class="btn btn-primary btn-sm" href="https://shopee.co.th/" target="_blank" rel="noopener noreferrer">เปิด Shopee ประเทศไทย</a>
+            </div>
+
+            <details class="prompt-toggle">
+              <summary>Prompt: วิเคราะห์รีวิว 1–3 ดาว</summary>
+              <p class="prompt-chip mono" id="prompt-shopee-review">ช่วยวิเคราะห์รีวิวของสินค้าที่ฉันเปิดอยู่บน Shopee ประเทศไทย โดยตรวจเฉพาะข้อมูลที่มองเห็นและเข้าถึงได้จริงจากหน้าสินค้า
+เป้าหมายคือค้นหา Pain Point ของลูกค้า เพื่อนำไปพัฒนาสินค้าและสร้างจุดขายที่แตกต่าง
+
+ขั้นตอนการทำงาน:
+1. ตรวจสอบว่าสินค้าหน้านี้เป็นสินค้าอะไร พร้อมบันทึก:
+- ชื่อสินค้า
+- ชื่อร้าน
+- ราคา
+- คะแนนสินค้า
+- จำนวนรีวิว หากหน้าเว็บแสดงข้อมูล
+- ลิงก์หน้าสินค้า
+2. เปิดส่วนรีวิวและตรวจเฉพาะรีวิวคะแนน 1–3 ดาว
+3. เก็บเฉพาะปัญหาที่เกี่ยวข้องกับตัวสินค้า เช่น:
+- คุณภาพ
+- วัสดุ
+- ขนาด
+- การออกแบบ
+- การใช้งาน
+- ความทนทาน
+- กลิ่น สี รสชาติ หรือเนื้อสัมผัส หากเกี่ยวข้อง
+- คุณสมบัติไม่ตรงกับที่ลูกค้าคาดหวัง
+4. แยกปัญหาต่อไปนี้ออกจาก Pain Point ของสินค้า:
+- ขนส่งล่าช้า
+- กล่องพัสดุเสียหายจากขนส่ง
+- ร้านค้าตอบช้า
+- ส่งผิดรายการ
+- บริการของร้านค้า
+5. รวมรีวิวที่พูดถึงปัญหาเดียวกันเป็นกลุ่มเดียว และสรุปด้วยการถอดความ ไม่ต้องคัดลอกรีวิวยาว ๆ
+6. ระบุจำนวนรีวิวที่ตรวจพบในแต่ละกลุ่มปัญหาเท่าที่ตรวจสอบได้จริง ห้ามคาดเดาหรือประมาณตัวเลข
+7. สรุปผลเป็นตาราง:
+Pain Point | สิ่งที่ลูกค้าพบ | จำนวนครั้งที่พบ | ผลกระทบต่อการใช้งาน | แนวทางพัฒนาสินค้า | จุดขายที่สามารถสร้างได้
+8. เลือก 3 Pain Point ที่สำคัญที่สุด แล้วเสนอ:
+- คุณสมบัติสินค้าที่ควรพัฒนา
+- USP ที่สามารถใช้แข่งขันได้
+- เหตุผลที่ลูกค้าน่าจะให้คุณค่า
+- วิธีพิสูจน์จุดขายก่อนนำไปใช้โฆษณา
+
+ข้อกำหนด:
+- ใช้เฉพาะข้อมูลที่ปรากฏจริงบนหน้าสินค้า
+- ห้ามสร้างรีวิว ตัวเลข หรือข้อมูลที่หน้าเว็บไม่ได้แสดง
+- หากไม่พบรีวิว 1–3 ดาว ให้ระบุว่า "ไม่พบรีวิวตามเงื่อนไข"
+- หากไม่สามารถเปิดหรืออ่านข้อมูลบางส่วนได้ ให้แจ้งข้อจำกัด
+- แยก "ข้อมูลจากรีวิว" ออกจาก "ข้อเสนอแนะของ AI"
+- เก็บลิงก์หน้าสินค้าไว้ทุกครั้ง
+- ยังไม่ต้องเขียนข้อความโฆษณา</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-shopee-review">คัดลอก Prompt</button>
+              </div>
+            </details>
+          </section>
+
+          <!-- FINAL CHECKLIST -->
+          <section id="usp-checklist">
+            <p class="kicker">ก่อนสรุปผล</p>
+            <h2 class="section-title">ก่อนเลือก USP ให้ตรวจสอบอีกครั้ง</h2>
+
+            <div class="stage-group">
+              <div class="prep-row"><input type="checkbox" id="u1"><label for="u1">Pain Point นี้พบจากลูกค้าหลายคน ไม่ใช่เพียงรีวิวเดียว</label></div>
+              <div class="prep-row"><input type="checkbox" id="u2"><label for="u2">ปัญหาเกิดจากตัวสินค้า ไม่ใช่ขนส่งหรือร้านค้า</label></div>
+              <div class="prep-row"><input type="checkbox" id="u3"><label for="u3">เราสามารถพัฒนาหรือพิสูจน์จุดขายนี้ได้จริง</label></div>
+              <div class="prep-row"><input type="checkbox" id="u4"><label for="u4">จุดขายมีผลต่อการตัดสินใจซื้อของลูกค้า</label></div>
+              <div class="prep-row"><input type="checkbox" id="u5"><label for="u5">ไม่ใช้คำโฆษณาเกินจริงหรือข้อมูลที่ไม่มีหลักฐาน</label></div>
+            </div>
+
+            <div class="note-box warn">อย่าเลือก USP เพราะ "ฟังดูน่าสนใจ" ให้เลือกจากปัญหาที่ลูกค้าพบจริง และสิ่งที่สินค้าของเราทำได้ดีกว่าจริง</div>
+          </section>
+
+          <div class="foot-brand">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="foot-brand__logo">
+            <span>จัดทำโดย การตลาดไม่มโน</span>
+          </div>
+          <p class="foot-note">ส่วนหนึ่งของคอร์ส Ecommerce x AI — ใช้ผลลัพธ์จากหน้านี้ไปพัฒนาสินค้าและสร้างจุดขายที่มีหลักฐานรองรับ</p>
+
+        </div>
+        <div class="receipt-edge bottom"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="03" id="panel-03" role="tabpanel" style="display:none;width:100%;max-width:640px;margin:0 auto;">
+      <div class="receipt">
+        <div class="receipt-edge"></div>
+        <div class="receipt-body">
+
+          <div class="letterhead">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="letterhead__logo">
+            <div>
+              <p class="letterhead__name">การตลาดไม่มโน</p>
+              <p class="letterhead__tag mono">บทที่ 03 ของคอร์ส</p>
+            </div>
+          </div>
+
+          <!-- HERO -->
+          <section id="hero-03">
+            <span class="eyebrow">PRICING STRATEGY • ตั้งราคาไม่ให้ขาดทุน</span>
+            <h1 class="hero-title">ตั้งราคา<span>ไม่ให้ขาดทุน</span></h1>
+            <div class="hero-scan" aria-hidden="true"></div>
+            <p class="hero-sub">วางกลยุทธ์ราคาให้เหมาะกับแต่ละแพลตฟอร์ม ก่อนนำข้อมูลไปคำนวณราคาขายจริง เพื่อให้ครอบคลุมต้นทุน ค่าธรรมเนียม และกำไรที่ต้องการ</p>
+          </section>
+
+          <!-- STEP OVERVIEW -->
+          <section id="step-overview-03">
+            <p class="kicker">ภาพรวมขั้นตอน</p>
+            <h2 class="section-title">2 ขั้นตอนตั้งราคาไม่ให้ขาดทุน</h2>
+
+            <div class="pricing-overview">
+              <div class="pricing-overview__item">
+                <span class="pricing-overview__num mono">01</span>
+                <div>
+                  <p class="pricing-overview__title">กำหนดกลยุทธ์ราคาของแต่ละแพลตฟอร์ม</p>
+                  <p class="pricing-overview__desc">เลือกแพลตฟอร์มและวางแผนราคาที่เหมาะกับรูปแบบการขาย โปรโมชัน และค่าใช้จ่ายของแพลตฟอร์มนั้น</p>
+                </div>
+              </div>
+              <div class="pricing-overview__connector">↓ ทำให้เสร็จก่อน แล้วจึงไป STEP 2</div>
+              <div class="pricing-overview__item">
+                <span class="pricing-overview__num mono">02</span>
+                <div>
+                  <p class="pricing-overview__title">คำนวณราคาขายจริง</p>
+                  <p class="pricing-overview__desc">นำข้อมูลต้นทุนและกลยุทธ์ราคาที่กำหนดไว้ ไปกรอกในตารางตั้งราคา เพื่อตรวจสอบจุดคุ้มทุนและกำไร</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 1: กำหนดกลยุทธ์ราคา -->
+          <section id="step1-03">
+            <p class="kicker">STEP 1</p>
+            <h2 class="section-title">กำหนดกลยุทธ์ราคาของแต่ละแพลตฟอร์ม</h2>
+            <p class="section-desc">แต่ละแพลตฟอร์มมีค่าธรรมเนียม โปรโมชัน และรูปแบบการทำตลาดต่างกัน จึงไม่ควรใช้ราคาขายเดียวกันโดยไม่คำนวณ</p>
+
+            <div class="platform-grid">
+              <div class="platform-card">
+                <span class="badge">ทำในขั้นตอนที่ 1</span>
+                <p class="step__title">Shopee</p>
+                <p class="step__desc">วางแผนราคาขาย โปรโมชัน และต้นทุนที่เกี่ยวข้องกับการขายบน Shopee</p>
+                <div class="step__actions">
+                  <a class="btn btn-primary btn-sm" href="https://docs.google.com/spreadsheets/d/1AuTFrePUtnjTT7j_K81M7x52qHF1mcY6YrUAndMxweY/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">เปิดตาราง</a>
+                  <button type="button" class="btn btn-ghost btn-sm btn-icon copy-link-btn" data-copy-link="https://docs.google.com/spreadsheets/d/1AuTFrePUtnjTT7j_K81M7x52qHF1mcY6YrUAndMxweY/edit?gid=0#gid=0" aria-label="คัดลอกลิงก์ตาราง Shopee">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="platform-card">
+                <span class="badge">ทำในขั้นตอนที่ 1</span>
+                <p class="step__title">TikTok Shop</p>
+                <p class="step__desc">วางแผนราคาสำหรับการขายผ่านวิดีโอ ไลฟ์ Affiliate และโปรโมชันของ TikTok Shop</p>
+                <div class="step__actions">
+                  <a class="btn btn-primary btn-sm" href="https://docs.google.com/spreadsheets/d/1eb3acX7D0MxoiFbbRZpm1zOIisBKeu9SV2kSQXvtKvc/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">เปิดตาราง</a>
+                  <button type="button" class="btn btn-ghost btn-sm btn-icon copy-link-btn" data-copy-link="https://docs.google.com/spreadsheets/d/1eb3acX7D0MxoiFbbRZpm1zOIisBKeu9SV2kSQXvtKvc/edit?gid=0#gid=0" aria-label="คัดลอกลิงก์ตาราง TikTok Shop">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="platform-card">
+                <span class="badge">ทำในขั้นตอนที่ 1</span>
+                <p class="step__title">Lazada</p>
+                <p class="step__desc">วางแผนราคาขายและโปรโมชันให้เหมาะกับต้นทุนการขายบน Lazada</p>
+                <div class="step__actions">
+                  <a class="btn btn-primary btn-sm" href="https://docs.google.com/spreadsheets/d/1H2_nNH2tIhHkI0_izkFZ_mj_OGgS-EHMo4QTQ5HuQ9g/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">เปิดตาราง</a>
+                  <button type="button" class="btn btn-ghost btn-sm btn-icon copy-link-btn" data-copy-link="https://docs.google.com/spreadsheets/d/1H2_nNH2tIhHkI0_izkFZ_mj_OGgS-EHMo4QTQ5HuQ9g/edit?gid=0#gid=0" aria-label="คัดลอกลิงก์ตาราง Lazada">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <details class="prompt-toggle" style="margin-top:20px;">
+              <summary>ดูวิธีทำ STEP 1</summary>
+              <ol class="step__mini" style="margin-top:12px;">
+                <li>เลือกแพลตฟอร์มที่ต้องการขาย</li>
+                <li>เปิดตารางกำหนดกลยุทธ์ราคาของแพลตฟอร์มนั้น</li>
+                <li>ทำสำเนาตารางไว้ใน Google Drive ของตัวเองก่อนเริ่มกรอกข้อมูล</li>
+                <li>กรอกเฉพาะช่องข้อมูลที่ตารางกำหนด โดยอ้างอิงต้นทุนและแผนการขายจริง</li>
+                <li>กำหนดราคาสำหรับสถานการณ์ขายที่ต้องการ เช่น ราคาปกติ ราคาโปรโมชัน หรือราคาสำหรับช่องทางการตลาดที่ใช้</li>
+                <li>ตรวจสอบว่าราคาที่กำหนดยังครอบคลุมค่าใช้จ่ายและกำไรที่ต้องการ</li>
+                <li>ทำให้ครบทุกแพลตฟอร์มที่วางแผนจะขาย แล้วจึงไป STEP 2</li>
+              </ol>
+            </details>
+
+            <div class="note-box warn" style="margin-top:16px;">อย่าใช้ราคาเดียวกันทุกแพลตฟอร์มโดยไม่คำนวณ เพราะต้นทุน ค่าธรรมเนียม โปรโมชัน และรูปแบบการขายของแต่ละแพลตฟอร์มไม่เหมือนกัน</div>
+          </section>
+
+          <!-- STEP 2: คำนวณราคาขายจริง -->
+          <section id="step2-03">
+            <p class="kicker">STEP 2</p>
+            <h2 class="section-title">ตั้งราคาขายไม่ให้ขาดทุน</h2>
+            <p class="section-desc">นำต้นทุนสินค้าและผลลัพธ์จากการกำหนดกลยุทธ์ของแต่ละแพลตฟอร์ม มาคำนวณหาราคาขาย จุดคุ้มทุน และกำไรที่ต้องการ</p>
+
+            <div class="pricing-table-card">
+              <div class="pricing-table-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+              </div>
+              <p class="pricing-table-card__title">ตารางคำนวณราคาขาย</p>
+              <p class="pricing-table-card__desc">ใช้คำนวณราคาขายของ Shopee, TikTok Shop และ Lazada ในตารางเดียว</p>
+              <div class="pricing-table-card__badges">
+                <span class="badge">Shopee</span>
+                <span class="badge">TikTok Shop</span>
+                <span class="badge">Lazada</span>
+              </div>
+              <div class="step__actions" style="margin-top:18px;">
+                <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1yglqOMIwhbseLn0afqDm_4Ftblly9JqqoJ_yLVeQqD4/edit?gid=506021202#gid=506021202" target="_blank" rel="noopener noreferrer">เปิดตารางตั้งราคา</a>
+                <button type="button" class="btn btn-ghost copy-link-btn" data-copy-link="https://docs.google.com/spreadsheets/d/1yglqOMIwhbseLn0afqDm_4Ftblly9JqqoJ_yLVeQqD4/edit?gid=506021202#gid=506021202">คัดลอกลิงก์</button>
+              </div>
+            </div>
+
+            <details class="prompt-toggle" style="margin-top:20px;">
+              <summary>ดูวิธีทำ STEP 2</summary>
+              <ol class="step__mini" style="margin-top:12px;">
+                <li>เปิดตารางตั้งราคาและทำสำเนาเก็บไว้ใน Google Drive</li>
+                <li>กรอกข้อมูลต้นทุนสินค้าตามจริง</li>
+                <li>นำข้อมูลจากตารางกำหนดกลยุทธ์ของแต่ละแพลตฟอร์มมากรอก</li>
+                <li>ตรวจสอบราคาขาย จุดคุ้มทุน และกำไรของแต่ละแพลตฟอร์ม</li>
+                <li>ทดลองปรับราคาหรือโปรโมชัน หากกำไรต่ำกว่าเป้าหมาย</li>
+                <li>ตรวจสอบอีกครั้งว่าราคาขายไม่ต่ำกว่าจุดคุ้มทุน</li>
+                <li>บันทึกราคาที่ผ่านการตรวจสอบ เพื่อนำไปใช้ตั้งราคาสินค้าจริง</li>
+              </ol>
+            </details>
+
+            <div class="stage-group" style="margin-top:22px;">
+              <div class="stage-head"><span class="stage-head__label">ก่อนนำราคาไปใช้จริง</span><span class="stage-head__when mono">5 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="v1"><label for="v1">กรอกต้นทุนสินค้าครบแล้ว</label></div>
+              <div class="prep-row"><input type="checkbox" id="v2"><label for="v2">รวมต้นทุนแพ็กสินค้าและค่าใช้จ่ายที่เกี่ยวข้องแล้ว</label></div>
+              <div class="prep-row"><input type="checkbox" id="v3"><label for="v3">เลือกค่าใช้จ่ายให้ตรงกับแพลตฟอร์ม</label></div>
+              <div class="prep-row"><input type="checkbox" id="v4"><label for="v4">ตรวจสอบผลกระทบจากส่วนลดและโปรโมชันแล้ว</label></div>
+              <div class="prep-row"><input type="checkbox" id="v5"><label for="v5">ราคาสุดท้ายไม่ต่ำกว่าจุดคุ้มทุน</label></div>
+            </div>
+
+            <div class="note-box" style="margin-top:16px;"><strong>ผลลัพธ์ที่ควรได้</strong><br>ราคาปกติ ราคาที่ใช้ทำโปรโมชัน ราคาต่ำสุดที่ขายได้ และกำไรที่คาดว่าจะได้รับของแต่ละแพลตฟอร์ม</div>
+          </section>
+
+          <!-- WORKFLOW SUMMARY -->
+          <section id="workflow-summary-03">
+            <p class="kicker">สรุป Workflow</p>
+            <h2 class="section-title">ภาพรวมทั้งหมด</h2>
+            <ol class="workflow-list">
+              <li><span class="workflow-list__num mono">01</span><span>เปิดตารางกลยุทธ์ของแพลตฟอร์ม</span></li>
+              <li><span class="workflow-list__num mono">02</span><span>กำหนดรูปแบบราคาและโปรโมชัน</span></li>
+              <li><span class="workflow-list__num mono">03</span><span>นำข้อมูลไปกรอกตารางตั้งราคา</span></li>
+              <li><span class="workflow-list__num mono">04</span><span>ตรวจสอบจุดคุ้มทุนและกำไร</span></li>
+              <li><span class="workflow-list__num mono">05</span><span>นำราคาที่ผ่านการตรวจสอบไปใช้จริง</span></li>
+            </ol>
+
+            <div class="step__actions" style="margin-top:24px;">
+              <a href="#" class="btn btn-ghost" data-goto-tab="02">← ย้อนกลับหน้า 02</a>
+              <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1AuTFrePUtnjTT7j_K81M7x52qHF1mcY6YrUAndMxweY/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">เริ่มจากตาราง Shopee</a>
+              <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1yglqOMIwhbseLn0afqDm_4Ftblly9JqqoJ_yLVeQqD4/edit?gid=506021202#gid=506021202" target="_blank" rel="noopener noreferrer">เปิดตารางตั้งราคา</a>
+            </div>
+          </section>
+
+          <div class="foot-brand">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="foot-brand__logo">
+            <span>จัดทำโดย การตลาดไม่มโน</span>
+          </div>
+          <p class="foot-note">ส่วนหนึ่งของคอร์ส Ecommerce x AI — ราคาสุดท้ายต้องอ้างอิงจากตารางคำนวณจริงเท่านั้น ไม่ใช่ตัวเลขประมาณการ</p>
+
+        </div>
+        <div class="receipt-edge bottom"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="04" id="panel-04" role="tabpanel" style="display:none;width:100%;max-width:640px;margin:0 auto;">
+      <div class="receipt">
+        <div class="receipt-edge"></div>
+        <div class="receipt-body">
+
+          <div class="letterhead">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="letterhead__logo">
+            <div>
+              <p class="letterhead__name">การตลาดไม่มโน</p>
+              <p class="letterhead__tag mono">บทที่ 04 ของคอร์ส</p>
+            </div>
+          </div>
+
+          <!-- HERO -->
+          <section id="hero-04">
+            <span class="eyebrow">SEO & AEO • ทำให้ค้นหาเจอ</span>
+            <h1 class="hero-title">ลงสินค้าและโพสต์คลิปให้<span>"ค้นหาเจอ"</span></h1>
+            <div class="hero-scan" aria-hidden="true"></div>
+            <p class="hero-sub">ทำให้ข้อมูลสินค้าและคอนเทนต์เข้าใจง่ายทั้งสำหรับลูกค้า ระบบค้นหา และ AI</p>
+          </section>
+
+          <!-- PART 1: SEO/AEO คืออะไร -->
+          <section id="seo-aeo-intro-04">
+            <p class="kicker">ส่วนที่ 1</p>
+            <h2 class="section-title">SEO และ AEO คืออะไร</h2>
+
+            <div class="card-grid-2">
+              <div class="compare-card">
+                <p class="compare-card__eyebrow">การ์ดที่ 1</p>
+                <p class="step__title">SEO — Search Engine Optimization</p>
+                <p class="compare-card__highlight">"ทำให้ลูกค้าค้นหาแล้วเจอเรา"</p>
+                <p class="step__desc">การจัดชื่อสินค้า รายละเอียด คำพูดในคลิป แคปชั่น และ Keyword ให้ตรงกับคำที่ลูกค้าใช้ค้นหาใน Google, Shopee, TikTok Shop และ Lazada</p>
+                <div class="note-box" style="margin-top:12px;"><strong>ตัวอย่าง</strong><br>ลูกค้าค้นหา "พัดลมพกพาแบบหนีบ" แล้วพบสินค้าหรือคลิปของเรา</div>
+              </div>
+              <div class="compare-card">
+                <p class="compare-card__eyebrow">การ์ดที่ 2</p>
+                <p class="step__title">AEO — Answer Engine Optimization</p>
+                <p class="compare-card__highlight">"ทำให้ข้อมูลของเรากลายเป็นคำตอบ"</p>
+                <p class="step__desc">การจัดข้อมูลให้ตอบคำถามได้ชัดเจน เพื่อให้ลูกค้า ระบบค้นหา และ AI เข้าใจว่าสินค้าคืออะไร เหมาะกับใคร ใช้แก้ปัญหาอะไร และแตกต่างอย่างไร</p>
+                <div class="note-box" style="margin-top:12px;"><strong>ตัวอย่าง</strong><br>ลูกค้าถาม "พัดลมแบบไหนเหมาะกับโต๊ะทำงานพื้นที่น้อย?" แล้วข้อมูลหรือคลิปของเราตอบคำถามนั้นได้ตรงที่สุด</div>
+              </div>
+            </div>
+
+            <div class="note-box" style="margin-top:16px;">
+              <strong>สรุปสั้น ๆ</strong>
+              <ul class="step__list" style="margin-top:8px;">
+                <li>SEO = คำที่ลูกค้าใช้ค้นหา</li>
+                <li>AEO = คำถามที่ลูกค้าต้องการคำตอบ</li>
+              </ul>
+            </div>
+
+            <p class="step__hint" style="margin-top:12px;">SEO และ AEO ช่วยเพิ่มโอกาสให้ระบบค้นหาและ AI เข้าใจข้อมูลของเรา แต่ไม่ได้รับประกันอันดับหรือการถูกแนะนำ</p>
+          </section>
+
+          <!-- PART 2: โครงสร้างการทำ SEO+AEO -->
+          <section id="workflow-04">
+            <p class="kicker">ส่วนที่ 2</p>
+            <h2 class="section-title">โครงสร้างการทำ SEO + AEO</h2>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">01</span><span class="step__title">ลูกค้าค้นหาว่าอะไร</span></div>
+              <ul class="step__list">
+                <li>ชื่อสินค้า</li>
+                <li>คุณสมบัติ</li>
+                <li>ปัญหาที่ต้องการแก้</li>
+                <li>สถานการณ์ใช้งาน</li>
+              </ul>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">02</span><span class="step__title">เลือก Keyword หลัก</span></div>
+              <ul class="step__list">
+                <li>เลือกคำหลักหนึ่งคำต่อหน้าสินค้าหรือหนึ่งคลิป</li>
+                <li>เพิ่มคำรองที่เกี่ยวข้องโดยไม่ยัดคำซ้ำ</li>
+              </ul>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">03</span><span class="step__title">วาง Keyword ในจุดสำคัญ</span></div>
+              <ul class="step__list">
+                <li>ชื่อสินค้า</li>
+                <li>ข้อความบนภาพหรือคลิป</li>
+                <li>รายละเอียด</li>
+                <li>คำพูดในคลิป</li>
+                <li>แคปชั่น</li>
+                <li>แฮชแท็ก</li>
+              </ul>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">04</span><span class="step__title">ตอบคำถามให้ชัด</span></div>
+              <ul class="step__list">
+                <li>เหมาะกับใคร</li>
+                <li>ใช้ทำอะไร</li>
+                <li>แก้ปัญหาอะไร</li>
+                <li>แตกต่างจากแบบอื่นอย่างไร</li>
+                <li>มีข้อควรรู้อะไรก่อนซื้อ</li>
+              </ul>
+            </div>
+
+            <div class="note-box" style="margin-top:16px;"><strong>อย่าเริ่มจากว่าเราอยากโพสต์อะไร</strong><br>ให้เริ่มจากว่าลูกค้าจะค้นหาอะไร และต้องการคำตอบเรื่องอะไร</div>
+          </section>
+
+          <!-- PART 3: การนำไปใช้ 2 รูปแบบ -->
+          <section id="usage-04">
+            <p class="kicker">ส่วนที่ 3</p>
+            <h2 class="section-title">การนำไปใช้มี 2 รูปแบบ</h2>
+
+            <div class="subtab-bar" role="tablist" aria-label="รูปแบบการนำไปใช้">
+              <button type="button" class="subtab" role="tab" aria-selected="true" aria-controls="subtab-product-04" data-subtab-group="usage-04" data-subtab-target="product">รูปแบบที่ 1 — ลงสินค้า</button>
+              <button type="button" class="subtab" role="tab" aria-selected="false" aria-controls="subtab-clip-04" data-subtab-group="usage-04" data-subtab-target="clip">รูปแบบที่ 2 — โพสต์คลิป</button>
+            </div>
+
+            <div class="subtab-panel" id="subtab-product-04" role="tabpanel" data-subtab-group="usage-04" data-subtab-id="product">
+              <p class="step__title">ทำให้หน้าสินค้าค้นหาเจอ และช่วยให้ลูกค้าตัดสินใจซื้อ</p>
+              <p class="step__hint">ตัวอย่างสินค้าที่ใช้ในหน้านี้: พัดลมพกพาแบบหนีบ</p>
+
+              <div class="step">
+                <div class="step__head"><span class="step__num mono">01</span><span class="step__title">หา Keyword</span></div>
+                <p class="step__desc">แบ่งเป็น 3 กลุ่ม</p>
+
+                <div class="stage-group">
+                  <div class="stage-head"><span class="stage-head__label">คำเรียกสินค้า</span></div>
+                  <ul class="step__list">
+                    <li>พัดลมพกพา</li>
+                    <li>พัดลมตั้งโต๊ะ</li>
+                  </ul>
+                </div>
+
+                <div class="stage-group">
+                  <div class="stage-head"><span class="stage-head__label">คุณสมบัติ</span></div>
+                  <ul class="step__list">
+                    <li>พัดลมแบบหนีบ</li>
+                    <li>พัดลมไร้สาย</li>
+                    <li>พัดลมชาร์จ USB</li>
+                  </ul>
+                </div>
+
+                <div class="stage-group">
+                  <div class="stage-head"><span class="stage-head__label">ปัญหาและการใช้งาน</span></div>
+                  <ul class="step__list">
+                    <li>พัดลมสำหรับโต๊ะทำงาน</li>
+                    <li>พัดลมใช้ในรถ</li>
+                    <li>พัดลมติดรถเข็นเด็ก</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="step">
+                <div class="step__head"><span class="step__num mono">02</span><span class="step__title">ใส่ SEO ในหน้าสินค้า</span></div>
+
+                <div class="note-box warn" style="margin-top:12px;"><strong>ชื่อที่ไม่ควรใช้</strong><br>"พัดลมรุ่นใหม่ ลมแรง ราคาพิเศษ"</div>
+                <div class="note-box" style="margin-top:10px;"><strong>ชื่อที่ควรใช้</strong><br>"พัดลมพกพาไร้สาย แบบตั้งโต๊ะและหนีบได้ ชาร์จ USB ปรับแรงลมได้"</div>
+
+                <p class="step__desc" style="margin-top:14px;"><b>ข้อความบนภาพ</b></p>
+                <p class="prompt-chip mono">พัดลมพกพา 4 in 1 — ตั้งโต๊ะ • หนีบ • แขวน • ถือ</p>
+
+                <p class="step__desc" style="margin-top:14px;"><b>ตัวอย่างรายละเอียด</b></p>
+                <p class="prompt-chip mono">พัดลมพกพาไร้สายสำหรับใช้ที่บ้าน ระหว่างเดินทาง หรือบนโต๊ะทำงาน สามารถตั้งโต๊ะ หนีบ แขวน และถือใช้งานได้ ชาร์จผ่าน USB และปรับระดับแรงลมได้</p>
+              </div>
+
+              <div class="step">
+                <div class="step__head"><span class="step__num mono">03</span><span class="step__title">เพิ่ม AEO ด้วยคำถาม–คำตอบ</span></div>
+                <p class="step__desc">ตัวอย่างคำถามที่ควรเตรียมคำตอบไว้ในหน้าสินค้า แต่ละข้อกดเปิด-ปิดดูได้</p>
+
+                <div style="margin-top:8px;">
+                  <details class="faq-item">
+                    <summary>พัดลมรุ่นนี้เหมาะกับใคร?</summary>
+                    <p>(ตัวอย่างโครงสร้างคำตอบ) เขียนคำตอบจากคุณสมบัติสินค้าที่ตรวจสอบได้จริงเท่านั้น ห้ามเดาเองหรือกล่าวอ้างเกินจริง</p>
+                  </details>
+                  <details class="faq-item">
+                    <summary>ใช้ในรถได้ไหม?</summary>
+                    <p>(ตัวอย่างโครงสร้างคำตอบ) เขียนคำตอบจากคุณสมบัติสินค้าที่ตรวจสอบได้จริงเท่านั้น ห้ามเดาเองหรือกล่าวอ้างเกินจริง</p>
+                  </details>
+                  <details class="faq-item">
+                    <summary>เหมาะกับโต๊ะทำงานพื้นที่น้อยหรือไม่?</summary>
+                    <p>(ตัวอย่างโครงสร้างคำตอบ) เขียนคำตอบจากคุณสมบัติสินค้าที่ตรวจสอบได้จริงเท่านั้น ห้ามเดาเองหรือกล่าวอ้างเกินจริง</p>
+                  </details>
+                  <details class="faq-item">
+                    <summary>พัดลมตั้งโต๊ะกับพัดลมแบบหนีบต่างกันอย่างไร?</summary>
+                    <p>(ตัวอย่างโครงสร้างคำตอบ) เขียนคำตอบจากคุณสมบัติสินค้าที่ตรวจสอบได้จริงเท่านั้น ห้ามเดาเองหรือกล่าวอ้างเกินจริง</p>
+                  </details>
+                </div>
+              </div>
+
+              <div class="note-box" style="margin-top:16px;">
+                <strong>สรุปผลลัพธ์ที่ควรได้จาก Gem ลงสินค้า</strong>
+                <ul class="step__list" style="margin-top:8px;">
+                  <li>Keyword หลักและ Keyword รอง</li>
+                  <li>ชื่อสินค้าสำหรับ Marketplace</li>
+                  <li>จุดขายบนภาพสินค้า</li>
+                  <li>Bullet Point คุณสมบัติ</li>
+                  <li>รายละเอียดสินค้า</li>
+                  <li>คำถาม–คำตอบสำหรับ AEO</li>
+                  <li>ข้อมูลที่ยังขาดและไม่ควรเดา</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="subtab-panel" id="subtab-clip-04" role="tabpanel" data-subtab-group="usage-04" data-subtab-id="clip" hidden>
+              <p class="step__title">ทำให้คลิปติดการค้นหา และเป็นคำตอบของสิ่งที่ลูกค้ากำลังสงสัย</p>
+
+              <div class="step">
+                <div class="step__head"><span class="step__title">Keyword ควรอยู่ใน 5 จุด</span></div>
+                <ol class="workflow-list" style="margin-top:12px;">
+                  <li><span class="workflow-list__num mono">1</span><span>ประโยคที่พูดในคลิป</span></li>
+                  <li><span class="workflow-list__num mono">2</span><span>ข้อความพาดหัวบนคลิป</span></li>
+                  <li><span class="workflow-list__num mono">3</span><span>ข้อความประกอบภายในคลิป</span></li>
+                  <li><span class="workflow-list__num mono">4</span><span>แคปชั่น</span></li>
+                  <li><span class="workflow-list__num mono">5</span><span>แฮชแท็กที่เกี่ยวข้อง</span></li>
+                </ol>
+                <div class="note-box warn" style="margin-top:14px;">SEO ของคลิปไม่ได้มาจากแฮชแท็กเพียงอย่างเดียว</div>
+              </div>
+
+              <div class="step">
+                <div class="step__head"><span class="step__title">ตัวอย่าง</span></div>
+                <dl class="order-meta" style="margin-top:14px;grid-template-columns:1fr;">
+                  <div><dt>Keyword เป้าหมาย</dt><dd>พัดลมพกพาแบบหนีบ</dd></div>
+                  <div><dt>Hook ที่พูดในคลิป</dt><dd>"ใครกำลังหาพัดลมพกพาแบบหนีบ ที่ใช้ได้ทั้งบนโต๊ะทำงานและในรถ ลองดูรุ่นนี้ค่ะ"</dd></div>
+                  <div><dt>ข้อความพาดหัว</dt><dd>"พัดลมพกพาแบบหนีบ ใช้ได้ 4 แบบ"</dd></div>
+                  <div><dt>แคปชั่น</dt><dd>"รีวิวพัดลมพกพาแบบหนีบที่ตั้งโต๊ะ แขวน และถือได้ในเครื่องเดียว เหมาะสำหรับโต๊ะทำงาน ห้องนอน และใช้ระหว่างเดินทาง"</dd></div>
+                  <div><dt>แฮชแท็ก</dt><dd>#พัดลมพกพา #พัดลมแบบหนีบ #พัดลมตั้งโต๊ะ #ของใช้หน้าร้อน</dd></div>
+                </dl>
+              </div>
+
+              <div class="step">
+                <div class="step__head"><span class="step__title">เปลี่ยนคลิปรีวิวให้เป็นคลิปแบบ AEO</span></div>
+                <div class="note-box warn" style="margin-top:12px;"><strong>ไม่ควรเริ่มว่า</strong><br>"วันนี้จะมารีวิวสินค้า"</div>
+                <p class="step__desc" style="margin-top:14px;">ควรเริ่มจากคำถามหรือปัญหา เช่น</p>
+                <ul class="step__list">
+                  <li>พัดลมพกพาแบบไหนเหมาะกับโต๊ะทำงาน?</li>
+                  <li>พัดลมตั้งโต๊ะกับพัดลมแบบหนีบ เลือกแบบไหนดี?</li>
+                  <li>โต๊ะทำงานไม่มีพื้นที่วางพัดลม แก้อย่างไร?</li>
+                </ul>
+                <p class="step__desc" style="margin-top:14px;"><b>โครงสร้างคลิป</b></p>
+                <div class="flow-strip mono">คำค้นหาหรือคำถาม → คำตอบที่ชัดเจน → สาธิตสินค้า → ผลลัพธ์ → CTA</div>
+              </div>
+
+              <div class="step">
+                <div class="step__head"><span class="step__title">Gem แคปชั่นต้องใช้ Hook ที่พูดในคลิปหรือไม่?</span></div>
+                <p class="step__desc">ควรใส่ โดยเฉพาะเมื่อถ่ายคลิปเรียบร้อยแล้ว เพราะคำพูดเปิดคลิป ข้อความบนจอ และแคปชั่นควรใช้ Keyword ไปในทิศทางเดียวกัน</p>
+
+                <div class="card-grid-2" style="margin-top:14px;">
+                  <div class="compare-card">
+                    <p class="compare-card__eyebrow">ถ่ายคลิปแล้ว</p>
+                    <p class="step__desc" style="margin-top:8px;">นำประโยค Hook ที่พูดจริงใส่ให้ Gem ห้ามให้ Gem เปลี่ยนความหมายหรือเขียนแคปชั่นคนละเรื่องกับคลิป</p>
+                  </div>
+                  <div class="compare-card">
+                    <p class="compare-card__eyebrow">ยังไม่ได้ถ่ายคลิป</p>
+                    <p class="step__desc" style="margin-top:8px;">ให้ Gem ช่วยสร้าง Hook, ข้อความบนจอ, โครงสร้างคลิป และแคปชั่นพร้อมกัน เพื่อให้ Keyword สอดคล้องตั้งแต่ต้น</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="note-box" style="margin-top:16px;">
+                <strong>สรุปผลลัพธ์ที่ควรได้จาก Gem แคปชั่น</strong>
+                <ul class="step__list" style="margin-top:8px;">
+                  <li>Keyword เป้าหมายของคลิป</li>
+                  <li>Hook ที่พูดในคลิป</li>
+                  <li>ข้อความพาดหัวบนจอ</li>
+                  <li>Caption สำหรับแพลตฟอร์ม</li>
+                  <li>Hashtag ที่เกี่ยวข้อง</li>
+                  <li>คำถามที่คลิปนี้กำลังตอบ</li>
+                  <li>CTA ที่สอดคล้องกับเนื้อหา</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- PART 4: พื้นที่สำหรับ Gems -->
+          <section id="gems-04">
+            <p class="kicker">ส่วนที่ 4</p>
+            <h2 class="section-title">พื้นที่สำหรับ Gems</h2>
+
+            <div class="card-grid-2">
+              <div class="platform-card">
+                <span class="badge">พร้อมใช้งาน</span>
+                <p class="step__title">Gem 01 — สร้างข้อมูลลงสินค้า SEO + AEO</p>
+                <p class="step__desc">แนบรูปสินค้าและข้อมูลที่มี เพื่อสร้างชื่อสินค้า จุดขาย รายละเอียด Keyword และคำถาม–คำตอบ</p>
+                <div class="step__actions">
+                  <a class="btn btn-primary" href="https://gemini.google.com/gem/1RK-BAjCVG3mLwec2MfiTIpNDs78ECHTL?usp=sharing" target="_blank" rel="noopener noreferrer">เปิด Gem ลงสินค้า</a>
+                </div>
+              </div>
+              <div class="platform-card">
+                <span class="badge">พร้อมใช้งาน</span>
+                <p class="step__title">Gem 02 — สร้างแคปชั่นคลิป SEO + AEO</p>
+                <p class="step__desc">ใส่ข้อมูลสินค้า แพลตฟอร์ม และ Hook ที่พูดในคลิป เพื่อสร้างพาดหัว แคปชั่น Keyword และ Hashtag ที่สอดคล้องกัน</p>
+                <div class="step__actions">
+                  <a class="btn btn-primary" href="https://gemini.google.com/gem/1nZHLkdm7fMpeAlGvo0VJJAoHnVLOC8_F?usp=sharing" target="_blank" rel="noopener noreferrer">เปิด Gem แคปชั่น</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-box" style="margin-top:16px;"><strong>ตัวอย่างวิธีสั่งงาน Gem 02 เวลาลงคลิปจริง</strong><br>แนบรูปหน้าปก/คลิปได้ (หรือไม่แนบก็ได้) แล้วพิมพ์ส่งให้ Gem 02 แค่นี้เลย</div>
+            <p class="prompt-chip mono">สินค้า: พัดลมตั้งโต๊ะไร้สาย VENTION แบต 5000mAh
+แพลตฟอร์ม: TikTok
+Hook ในคลิป: "ซื้อพัดลมไร้สายตามรีวิวในเน็ต จะรอดหรือจะร่วง? มาดูกัน!"</p>
+          </section>
+
+          <!-- PART 5: Checklist -->
+          <section id="checklist-04">
+            <p class="kicker">ส่วนที่ 5</p>
+            <h2 class="section-title">Checklist ก่อนนำไปใช้</h2>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">สำหรับลงสินค้า</span><span class="stage-head__when mono">6 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="w1"><label for="w1">มี Keyword หลักชัดเจน</label></div>
+              <div class="prep-row"><input type="checkbox" id="w2"><label for="w2">ชื่อสินค้าบอกว่าสินค้าคืออะไร</label></div>
+              <div class="prep-row"><input type="checkbox" id="w3"><label for="w3">รายละเอียดไม่ยัด Keyword ซ้ำ</label></div>
+              <div class="prep-row"><input type="checkbox" id="w4"><label for="w4">มีคุณสมบัติและสถานการณ์ใช้งาน</label></div>
+              <div class="prep-row"><input type="checkbox" id="w5"><label for="w5">มีคำถาม–คำตอบก่อนซื้อ</label></div>
+              <div class="prep-row"><input type="checkbox" id="w6"><label for="w6">ไม่สร้างข้อมูลหรือคุณสมบัติที่ไม่มีหลักฐาน</label></div>
+            </div>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">สำหรับลงคลิป</span><span class="stage-head__when mono">6 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="y1"><label for="y1">Hook มี Keyword หรือปัญหาที่ลูกค้าค้นหา</label></div>
+              <div class="prep-row"><input type="checkbox" id="y2"><label for="y2">คำพูด ข้อความบนจอ และแคปชั่นไปในเรื่องเดียวกัน</label></div>
+              <div class="prep-row"><input type="checkbox" id="y3"><label for="y3">คลิปตอบคำถามหนึ่งเรื่องให้ชัด</label></div>
+              <div class="prep-row"><input type="checkbox" id="y4"><label for="y4">แคปชั่นอธิบายเนื้อหาของคลิปจริง</label></div>
+              <div class="prep-row"><input type="checkbox" id="y5"><label for="y5">ใช้เฉพาะ Hashtag ที่เกี่ยวข้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="y6"><label for="y6">ไม่รับประกันผลลัพธ์หรือกล่าวอ้างเกินจริง</label></div>
+            </div>
+          </section>
+
+          <div class="step__actions" style="margin-top:24px;">
+            <a href="#" class="btn btn-ghost" data-goto-tab="03">← ย้อนกลับหน้า 03</a>
+          </div>
+
+          <div class="foot-brand">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="foot-brand__logo">
+            <span>จัดทำโดย การตลาดไม่มโน</span>
+          </div>
+          <p class="foot-note">ส่วนหนึ่งของคอร์ส Ecommerce x AI — ใช้ SEO และ AEO เพื่อให้ลูกค้า ระบบค้นหา และ AI เข้าใจสินค้าของคุณง่ายขึ้น</p>
+
+        </div>
+        <div class="receipt-edge bottom"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="05" id="panel-05" role="tabpanel" style="display:none;width:100%;max-width:640px;margin:0 auto;">
+      <div class="receipt">
+        <div class="receipt-edge"></div>
+        <div class="receipt-body">
+
+          <div class="letterhead">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="letterhead__logo">
+            <div>
+              <p class="letterhead__name">การตลาดไม่มโน</p>
+              <p class="letterhead__tag mono">บทที่ 05 ของคอร์ส</p>
+            </div>
+          </div>
+
+          <!-- HERO -->
+          <section id="hero-05">
+            <span class="eyebrow">CONTENT IDEAS • คิดไอเดียด้วย GPTs</span>
+            <h1 class="hero-title">คิดไอเดียคอนเทนต์ด้วย <span>GPTs</span></h1>
+            <div class="hero-scan" aria-hidden="true"></div>
+            <p class="hero-sub">ไม่ต้องเริ่มคิดคอนเทนต์จากหน้ากระดาษเปล่า เลือก GPTs ให้ตรงกับงาน แล้วเปลี่ยนข้อมูลสินค้าให้เป็นไอเดีย โฆษณา และสคริปต์พร้อมใช้</p>
+            <p class="step__desc" style="margin-top:14px;">GPTs คือ ChatGPT ที่ถูกตั้งค่าให้เชี่ยวชาญงานเฉพาะด้าน เช่น คิดโฆษณา เขียนแคปชั่น หรือสร้างสคริปต์ UGC เราจึงไม่จำเป็นต้องใช้ GPT ตัวเดียวทำทุกงาน แต่ควรเลือกตัวที่ตรงกับสิ่งที่ต้องการ</p>
+            <div class="note-box" style="margin-top:20px;"><strong>"เลือก GPT ให้ตรงกับงาน ดีกว่าพยายามเขียน Prompt ยาวๆ ให้ AI ตัวเดียวทำทุกอย่าง"</strong></div>
+          </section>
+
+          <!-- SECTION 2: วิธีหา GPTs -->
+          <section id="find-gpts-05">
+            <p class="kicker">ส่วนที่ 2</p>
+            <h2 class="section-title">วิธีหา GPTs ที่เหมาะกับงาน</h2>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">01</span><span class="step__title">เข้าเมนู GPTs</span></div>
+              <p class="step__desc">เปิด ChatGPT แล้วเข้าเมนู "GPTs" หรือ "Explore GPTs"</p>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">02</span><span class="step__title">ค้นหาตามสิ่งที่ต้องการ</span></div>
+              <p class="step__desc">ค้นหาจากประเภทงาน ไม่จำเป็นต้องค้นด้วยชื่อเครื่องมือ เช่น</p>
+              <ul class="step__list">
+                <li>Content Ideas</li>
+                <li>Facebook Ads</li>
+                <li>UGC Script</li>
+                <li>Ad Copywriter</li>
+                <li>TikTok Content</li>
+                <li>Social Media Content</li>
+                <li>Ecommerce Marketing</li>
+              </ul>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">03</span><span class="step__title">เลือกให้ตรงกับชิ้นงาน</span></div>
+              <p class="step__desc">ดูว่าเราต้องการ "ไอเดียคอนเทนต์", "ข้อความโฆษณา" หรือ "สคริปต์วิดีโอ" เพราะ GPT แต่ละตัวมีจุดเด่นต่างกัน</p>
+            </div>
+
+            <div class="step">
+              <div class="step__head"><span class="step__num mono">04</span><span class="step__title">ส่งข้อมูลสินค้าให้ครบ</span></div>
+              <p class="step__desc">แนบรูปหรือลิงก์สินค้า พร้อมบอกกลุ่มลูกค้า จุดขาย แพลตฟอร์ม และเป้าหมายของคอนเทนต์ ยิ่งข้อมูลชัด ผลลัพธ์ยิ่งนำไปใช้ต่อได้ง่าย</p>
+            </div>
+
+            <div class="note-box" style="margin-top:16px;"><strong>Tip</strong><br>ถ้ายังไม่แน่ใจว่าจะใช้ตัวไหน ให้เริ่มจาก GPTs แนะนำ 4 ตัวด้านล่าง</div>
+          </section>
+
+          <!-- SECTION 3: GPTs แนะนำ 4 ตัว -->
+          <section id="gpt-cards-05">
+            <p class="kicker">ส่วนที่ 3</p>
+            <h2 class="section-title">4 GPTs ช่วยคิดคอนเทนต์ที่แนะนำ</h2>
+
+            <div class="gpt-card">
+              <div class="step__head"><span class="step__num mono">01</span><span class="badge">แนะนำสำหรับ Facebook Ads</span></div>
+              <p class="step__title" style="margin-top:10px;">Facebook Ads Expert Assistant</p>
+              <p class="step__desc">ช่วยวางแนวทางโฆษณา Facebook แบบเป็นขั้นตอน ตั้งแต่การคิดมุมขาย ข้อความโฆษณา ไปจนถึงแนวทางปรับโฆษณาสำหรับสินค้า E-commerce</p>
+              <p class="step__desc" style="margin-top:12px;"><b>เหมาะสำหรับ</b></p>
+              <ul class="step__list">
+                <li>คิดไอเดียโฆษณา Facebook</li>
+                <li>หามุมขายหรือ Advertising Angle</li>
+                <li>วางโครงสร้างโฆษณาสินค้า</li>
+                <li>พัฒนาข้อความโฆษณาให้ชัดขึ้น</li>
+              </ul>
+              <div class="note-box" style="margin-top:12px;"><strong>ตัวอย่างผลลัพธ์</strong><br>มุมโฆษณา, Hook, Primary Text, Headline และ CTA</div>
+              <div class="step__actions">
+                <a class="btn btn-primary btn-sm" href="https://chatgpt.com/g/g-676183f0356c8191ba2b679572524f55-facebook-ads-expert-assistant" target="_blank" rel="noopener noreferrer">เปิดใช้งาน GPT</a>
+              </div>
+            </div>
+
+            <div class="gpt-card">
+              <div class="step__head"><span class="step__num mono">02</span><span class="badge">เด่นด้าน Ad Copy หลายแพลตฟอร์ม</span></div>
+              <p class="step__title" style="margin-top:10px;">AdsX — Social Media/PPC/Paid/Search Ads Copywriter</p>
+              <p class="step__desc">ช่วยเขียนข้อความโฆษณาสำหรับหลายช่องทาง เช่น Facebook, Instagram, TikTok, Google, YouTube และ LinkedIn เหมาะกับการสร้าง Copy หลายรูปแบบจากสินค้าตัวเดียว</p>
+              <p class="step__desc" style="margin-top:12px;"><b>เหมาะสำหรับ</b></p>
+              <ul class="step__list">
+                <li>เขียนข้อความโฆษณา</li>
+                <li>คิด Headline และ CTA</li>
+                <li>ทำ Copy หลายเวอร์ชันสำหรับทดสอบ</li>
+                <li>ปรับข้อความให้เหมาะกับแต่ละแพลตฟอร์ม</li>
+              </ul>
+              <div class="note-box" style="margin-top:12px;"><strong>ตัวอย่างผลลัพธ์</strong><br>Ad Copy, Headline, Description, CTA และข้อความหลายเวอร์ชันสำหรับ A/B Test</div>
+              <div class="step__actions">
+                <a class="btn btn-primary btn-sm" href="https://chatgpt.com/g/g-67ac3961996c8191bd047f891b998f36-adsx-social-media-ppc-paid-search-ads-copywriter" target="_blank" rel="noopener noreferrer">เปิดใช้งาน GPT</a>
+              </div>
+            </div>
+
+            <div class="gpt-card">
+              <div class="step__head"><span class="step__num mono">03</span><span class="badge">แนะนำสำหรับคลิป UGC</span></div>
+              <p class="step__title" style="margin-top:10px;">Ecom King UGC Ad Script Maker</p>
+              <p class="step__desc">เปลี่ยนข้อมูลแบรนด์และลิงก์คู่แข่งให้เป็นสคริปต์ UGC โดยช่วยวาง Hook, Pain Point, เนื้อหา และ CTA เหมาะกับการทำคลิปขายสินค้าแบบผู้ใช้จริงหรือคลิปพูดหน้ากล้อง</p>
+              <p class="step__desc" style="margin-top:12px;"><b>เหมาะสำหรับ</b></p>
+              <ul class="step__list">
+                <li>คิดสคริปต์ UGC</li>
+                <li>ทำคลิป TikTok และ Reels</li>
+                <li>คิดประโยคเปิดคลิป</li>
+                <li>สร้างสคริปต์ให้ Creator หรือ AI Avatar</li>
+              </ul>
+              <div class="note-box" style="margin-top:12px;"><strong>ตัวอย่างผลลัพธ์</strong><br>Hook เปิดคลิป, ลำดับฉาก, บทพูด, Pain Point, จุดขาย และ CTA ปิดการขาย</div>
+              <div class="step__actions">
+                <a class="btn btn-primary btn-sm" href="https://chatgpt.com/g/g-67ebdfc604348191b3bd06d68dca71cb-ecom-king-ugc-ad-script-maker" target="_blank" rel="noopener noreferrer">เปิดใช้งาน GPT</a>
+              </div>
+            </div>
+
+            <div class="gpt-card">
+              <div class="step__head"><span class="step__num mono">04</span><span class="badge">ครบหลายช่องทาง</span></div>
+              <p class="step__title" style="margin-top:10px;">Ads Expert — Instagram / Facebook / Google / Meta</p>
+              <p class="step__desc">รองรับทั้งการคิดสคริปต์ UGC และข้อความโฆษณาสำหรับ Meta, Facebook, Instagram, Google, TikTok และ YouTube เหมาะกับผู้ที่ต้องการแตกคอนเทนต์หนึ่งสินค้าไปใช้หลายช่องทาง</p>
+              <p class="step__desc" style="margin-top:12px;"><b>เหมาะสำหรับ</b></p>
+              <ul class="step__list">
+                <li>วางไอเดียโฆษณาหลายแพลตฟอร์ม</li>
+                <li>เขียนสคริปต์วิดีโอขายสินค้า</li>
+                <li>ทำโฆษณา E-commerce</li>
+                <li>แตกคอนเทนต์เดียวเป็นหลายรูปแบบ</li>
+              </ul>
+              <div class="note-box" style="margin-top:12px;"><strong>ตัวอย่างผลลัพธ์</strong><br>UGC Script, Video Ad Copy, Social Ad Copy, Headline และ CTA</div>
+              <div class="step__actions">
+                <a class="btn btn-primary btn-sm" href="https://chatgpt.com/g/g-67e5b3bb30908191a6fd0a8a8c6e2f75-ads-expert-roinstagram-rofacebook-rogoogle-rometa?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">เปิดใช้งาน GPT</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: เลือกตัวไหนดี -->
+          <section id="decision-05">
+            <p class="kicker">ส่วนที่ 4</p>
+            <h2 class="section-title">เลือก GPT ให้ตรงกับงาน</h2>
+
+            <div class="decision-list">
+              <div class="decision-list__row">
+                <p class="decision-list__need">ต้องการคิดโฆษณา Facebook แบบเป็นขั้นตอน</p>
+                <p class="decision-list__answer">→ Facebook Ads Expert Assistant</p>
+              </div>
+              <div class="decision-list__row">
+                <p class="decision-list__need">ต้องการข้อความโฆษณาหลายแพลตฟอร์ม</p>
+                <p class="decision-list__answer">→ AdsX</p>
+              </div>
+              <div class="decision-list__row">
+                <p class="decision-list__need">ต้องการสคริปต์คลิป UGC โดยเฉพาะ</p>
+                <p class="decision-list__answer">→ Ecom King UGC Ad Script Maker</p>
+              </div>
+              <div class="decision-list__row">
+                <p class="decision-list__need">ต้องการทั้ง UGC และโฆษณาหลายช่องทาง</p>
+                <p class="decision-list__answer">→ Ads Expert</p>
+              </div>
+            </div>
+
+            <p class="step__hint" style="margin-top:12px;">ไม่จำเป็นต้องเลือกใช้เพียงตัวเดียว เราสามารถใช้ตัวหนึ่งคิดไอเดีย แล้วนำผลลัพธ์ไปให้อีกตัวช่วยเขียนสคริปต์หรือปรับข้อความต่อได้</p>
+          </section>
+
+          <!-- SECTION 5: เตรียมข้อมูลก่อนเริ่มใช้ -->
+          <section id="prep-05">
+            <p class="kicker">ส่วนที่ 5</p>
+            <h2 class="section-title">ข้อมูลที่ควรส่งให้ GPTs</h2>
+
+            <div class="stage-group">
+              <div class="prep-row"><input type="checkbox" id="z1"><label for="z1">รูปสินค้า หรือลิงก์หน้าสินค้า</label></div>
+              <div class="prep-row"><input type="checkbox" id="z2"><label for="z2">ชื่อสินค้าและประเภทสินค้า</label></div>
+              <div class="prep-row"><input type="checkbox" id="z3"><label for="z3">กลุ่มลูกค้าเป้าหมาย</label></div>
+              <div class="prep-row"><input type="checkbox" id="z4"><label for="z4">ปัญหาที่สินค้าช่วยแก้</label></div>
+              <div class="prep-row"><input type="checkbox" id="z5"><label for="z5">จุดขายหรือ USP</label></div>
+              <div class="prep-row"><input type="checkbox" id="z6"><label for="z6">ราคาและโปรโมชัน</label></div>
+              <div class="prep-row"><input type="checkbox" id="z7"><label for="z7">แพลตฟอร์มที่จะนำไปโพสต์</label></div>
+              <div class="prep-row"><input type="checkbox" id="z8"><label for="z8">เป้าหมาย เช่น เพิ่มยอดขาย เพิ่มการรับรู้ หรือเพิ่มการมีส่วนร่วม</label></div>
+              <div class="prep-row"><input type="checkbox" id="z9"><label for="z9">รูปแบบที่ต้องการ เช่น คลิปพูด รีวิว สาธิต หรือเปรียบเทียบ</label></div>
+              <div class="prep-row"><input type="checkbox" id="z10"><label for="z10">ความยาวคลิปหรือจำนวนคอนเทนต์ที่ต้องการ</label></div>
+            </div>
+
+            <div class="note-box warn" style="margin-top:16px;">AI จะให้ผลลัพธ์ได้ดีตามข้อมูลที่เราใส่ อย่าส่งแค่รูปสินค้าแล้วสั่งว่า "ช่วยคิดคอนเทนต์" แต่ควรบอกด้วยว่าจะขายใคร ขายที่ไหน และต้องการผลลัพธ์อะไร</div>
+          </section>
+
+          <!-- SECTION 6: ตัวอย่างคำสั่งเริ่มต้น -->
+          <section id="starter-prompt-05">
+            <p class="kicker">ส่วนที่ 6</p>
+            <h2 class="section-title">ตัวอย่างคำสั่งเริ่มต้น</h2>
+
+            <details class="prompt-toggle">
+              <summary>Prompt สำหรับเริ่มคิดไอเดียคอนเทนต์</summary>
+              <p class="prompt-chip mono" id="prompt-content-ideas-05">ฉันต้องการสร้างคอนเทนต์สำหรับสินค้านี้
+
+ข้อมูลสินค้า:
+- ชื่อสินค้า: [ระบุ]
+- กลุ่มลูกค้า: [ระบุ]
+- ปัญหาที่สินค้าแก้: [ระบุ]
+- จุดขายสำคัญ: [ระบุ]
+- ราคา/โปรโมชัน: [ระบุ]
+- แพลตฟอร์ม: [TikTok / Facebook / Instagram / Shopee]
+- เป้าหมาย: [เพิ่มยอดขาย / เพิ่มการรับรู้ / เพิ่มการมีส่วนร่วม]
+
+ช่วยคิดไอเดียคอนเทนต์จำนวน 10 ไอเดีย โดยแต่ละไอเดียประกอบด้วย:
+1. ชื่อไอเดีย
+2. Hook เปิดคลิป
+3. ประเด็นหลักที่ต้องสื่อ
+4. รูปแบบการถ่าย
+5. CTA
+6. เหตุผลที่ไอเดียนี้น่าจะดึงดูดกลุ่มเป้าหมาย
+
+ห้ามให้ไอเดียกว้างๆ ที่ใช้ได้กับสินค้าทุกประเภท
+ทุกไอเดียต้องเชื่อมกับปัญหา จุดขาย หรือสถานการณ์ใช้งานจริงของสินค้านี้</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-content-ideas-05">คัดลอก Prompt</button>
+              </div>
+            </details>
+          </section>
+
+          <div class="step__actions" style="margin-top:24px;">
+            <a href="#" class="btn btn-ghost" data-goto-tab="04">← ย้อนกลับ: 04</a>
+            <button type="button" class="btn btn-primary" disabled>ถัดไป: 06 — เร็ว ๆ นี้</button>
+          </div>
+
+          <div class="foot-brand">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="foot-brand__logo">
+            <span>จัดทำโดย การตลาดไม่มโน</span>
+          </div>
+          <p class="foot-note">ส่วนหนึ่งของคอร์ส Ecommerce x AI — เลือก GPTs ให้ตรงกับงาน แล้วนำผลลัพธ์ไปปรับต่อให้เข้ากับแบรนด์ของคุณ</p>
+
+        </div>
+        <div class="receipt-edge bottom"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="06" id="panel-06" role="tabpanel" style="display:none;width:100%;max-width:640px;margin:0 auto;">
+      <div class="receipt">
+        <div class="receipt-edge"></div>
+        <div class="receipt-body">
+
+          <div class="letterhead">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="letterhead__logo">
+            <div>
+              <p class="letterhead__name">การตลาดไม่มโน</p>
+              <p class="letterhead__tag mono">บทที่ 06 ของคอร์ส</p>
+            </div>
+          </div>
+
+          <!-- HERO -->
+          <section id="hero-06">
+            <span class="eyebrow">PRODUCT IMAGE • ทำรูปสินค้าด้วย AI</span>
+            <h1 class="hero-title">การทำรูปสินค้าด้วย AI แบบ<span>ขายได้จริง</span></h1>
+            <div class="hero-scan" aria-hidden="true"></div>
+            <p class="hero-sub">เปลี่ยนภาพโฆษณาที่ชอบให้กลายเป็นต้นแบบสำหรับสร้างภาพสินค้า ด้วย Workflow ที่นำกลับมาใช้กับสินค้าได้ทุกชิ้น</p>
+          </section>
+
+          <!-- WORKFLOW OVERVIEW -->
+          <section id="workflow-06">
+            <p class="kicker">ภาพรวม Workflow</p>
+            <h2 class="section-title">5 ขั้นตอนทำรูปสินค้าด้วย AI</h2>
+            <p class="section-desc">กดที่ขั้นตอนไหนก็ได้เพื่อเลื่อนไปดูรายละเอียด</p>
+
+            <ol class="workflow-nav">
+              <li><a href="#step1-06"><span class="workflow-nav__num mono">01</span><span>หา Reference จาก Meta Ad Library</span></a></li>
+              <li><a href="#step2-06"><span class="workflow-nav__num mono">02</span><span>ให้ ChatGPT ถอดโครงสร้างภาพเป็น Prompt</span></a></li>
+              <li><a href="#step3-06"><span class="workflow-nav__num mono">03</span><span>นำ Prompt ต้นแบบไปสร้าง Gem</span></a></li>
+              <li><a href="#step4-06"><span class="workflow-nav__num mono">04</span><span>แนบรูปสินค้าให้ Gem ช่วยเขียน Prompt</span></a></li>
+              <li><a href="#step5-06"><span class="workflow-nav__num mono">05</span><span>นำ Prompt ไปสร้างภาพใน ChatGPT</span></a></li>
+            </ol>
+          </section>
+
+          <!-- STEP 1 -->
+          <section id="step1-06">
+            <p class="kicker">STEP 1</p>
+            <h2 class="section-title">หา Reference ที่ "ขายสินค้าแบบที่เราอยากได้"</h2>
+            <p class="section-desc">เข้า Meta Ad Library แล้วค้นหาโฆษณาในหมวดสินค้าเดียวกันหรือใกล้เคียง เลือกภาพที่ชอบจากองค์ประกอบ เช่น การจัดวางสินค้า ฉากหลัง แสง สี จุดขาย และตำแหน่งข้อความ</p>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">เช็คก่อนเลือก Reference</span><span class="stage-head__when mono">5 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="r1"><label for="r1">สินค้าโดดเด่นและมองเห็นชัด</label></div>
+              <div class="prep-row"><input type="checkbox" id="r2"><label for="r2">เข้าใจจุดขายของภาพได้ภายในไม่กี่วินาที</label></div>
+              <div class="prep-row"><input type="checkbox" id="r3"><label for="r3">โทนภาพเหมาะกับกลุ่มลูกค้าของเรา</label></div>
+              <div class="prep-row"><input type="checkbox" id="r4"><label for="r4">มีพื้นที่สำหรับใส่ Headline หรือข้อความขาย</label></div>
+              <div class="prep-row"><input type="checkbox" id="r5"><label for="r5">ไม่เลือกเพียงเพราะภาพสวย แต่ต้องนำไปใช้ขายสินค้าได้จริง</label></div>
+            </div>
+
+            <div class="step__actions">
+              <a class="btn btn-primary btn-sm" href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener noreferrer">เปิด Meta Ad Library</a>
+            </div>
+
+            <div class="note-box warn" style="margin-top:16px;">ใช้ภาพเป็น Reference ด้านองค์ประกอบและสไตล์ ไม่ควรคัดลอกโลโก้ ข้อความ ตัวละคร หรือเอกลักษณ์ของแบรนด์อื่นแบบตรงตัว</div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section id="step2-06">
+            <p class="kicker">STEP 2</p>
+            <h2 class="section-title">เปลี่ยนภาพที่ชอบให้เป็นคำสั่งสร้างภาพ</h2>
+            <p class="section-desc">บันทึกภาพโฆษณาที่ชอบ แล้วแนบภาพให้ ChatGPT วิเคราะห์ว่า หากต้องการสร้างภาพที่มีอารมณ์ การจัดวาง และสไตล์ใกล้เคียงกัน ต้องใช้ Prompt อย่างไร</p>
+
+            <details class="prompt-toggle">
+              <summary>Prompt สำหรับถอดโครงสร้างภาพโฆษณา</summary>
+              <p class="prompt-chip mono" id="prompt-analyze-ad-06">ฉันจะแนบภาพโฆษณาที่ใช้เป็น Reference
+
+ช่วยวิเคราะห์ภาพนี้อย่างละเอียด และเขียนคำสั่งสำหรับ AI สร้างภาพ เพื่อให้ฉันสามารถนำรูปสินค้าของตัวเองไปสร้างเป็นภาพโฆษณาที่มีแนวทางใกล้เคียงกับ Reference นี้
+
+ให้วิเคราะห์องค์ประกอบต่อไปนี้:
+1. ตำแหน่งและขนาดของสินค้า
+2. มุมกล้องและระยะภาพ
+3. ฉากหลังและพื้นผิว
+4. การจัดแสง เงา และแสงสะท้อน
+5. โทนสีและอารมณ์ของภาพ
+6. องค์ประกอบประกอบฉาก
+7. พื้นที่สำหรับวาง Headline จุดขาย และปุ่ม Call to Action
+8. สัดส่วนภาพที่เหมาะกับโฆษณา Social Media
+9. รายละเอียดที่ทำให้สินค้าดูโดดเด่นและน่าซื้อ
+
+จากนั้นเขียน "Prompt ต้นแบบ" ที่สามารถนำกลับมาใช้กับสินค้าอื่นได้ โดยใช้ตัวแปร เช่น:
+[ประเภทสินค้า]
+[ลักษณะบรรจุภัณฑ์]
+[สีหลักของสินค้า]
+[จุดขาย]
+[กลุ่มลูกค้า]
+[ข้อความที่ต้องการใส่]
+[สัดส่วนภาพ]
+
+ข้อกำหนด:
+- ไม่คัดลอกชื่อแบรนด์ โลโก้ ข้อความ หรือทรัพย์สินเฉพาะของภาพต้นฉบับ
+- อธิบายสไตล์ด้วยภาษาทั่วไป
+- ต้องรักษารูปร่าง สี ฉลาก และบรรจุภัณฑ์ของสินค้าที่ผู้ใช้แนบมา
+- ห้ามสร้างข้อความบนฉลากหรือคำกล่าวอ้างที่ไม่มีอยู่จริง
+- ผลลัพธ์สุดท้ายต้องเป็น Prompt พร้อมใช้งาน ไม่ใช่คำอธิบายกว้าง ๆ
+- เขียนคำสั่งให้ละเอียดพอสำหรับใช้สร้างภาพใน ChatGPT</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-analyze-ad-06">คัดลอก Prompt</button>
+              </div>
+            </details>
+          </section>
+
+          <!-- STEP 3 -->
+          <section id="step3-06">
+            <p class="kicker">STEP 3</p>
+            <h2 class="section-title">สร้าง Gem ส่วนตัวสำหรับคิด Prompt ภาพสินค้า</h2>
+            <p class="section-desc">นำ Prompt ต้นแบบที่ได้จากขั้นตอนก่อนหน้าไปใช้เป็น Style Blueprint ภายใน Gem เพื่อให้ครั้งต่อไปเราเพียงแนบรูปสินค้า Gem ก็จะช่วยเขียน Prompt สำหรับสร้างภาพโฆษณาให้ทันที</p>
+
+            <div class="note-box" style="margin-top:14px;"><strong>Gem นี้ไม่ได้ทำหน้าที่สร้างภาพ แต่ทำหน้าที่คิดคำสั่งสร้างภาพ</strong></div>
+
+            <details class="prompt-toggle" style="margin-top:16px;">
+              <summary>คำสั่งสำหรับตั้งค่า Gem</summary>
+              <p class="prompt-chip mono" id="prompt-gem-setup-06">คุณคือ Product Advertising Image Prompt Architect
+
+หน้าที่ของคุณคือวิเคราะห์รูปสินค้าที่ผู้ใช้แนบมา แล้วเขียน Prompt สำหรับนำไปสร้างภาพโฆษณาใน ChatGPT ตาม Style Blueprint ที่กำหนดไว้
+
+STYLE BLUEPRINT:
+[วาง Prompt ต้นแบบที่ได้จากการวิเคราะห์ภาพ Reference ตรงนี้]
+
+เมื่อผู้ใช้แนบรูปสินค้า ให้ทำงานดังนี้:
+1. วิเคราะห์ประเภทสินค้า รูปทรง บรรจุภัณฑ์ สี วัสดุ โลโก้ และรายละเอียดบนฉลากจากภาพจริง
+2. รักษาหน้าตาของสินค้าให้ตรงกับภาพต้นฉบับมากที่สุด
+3. นำสินค้าไปวางในองค์ประกอบตาม Style Blueprint
+4. ปรับสีฉากและองค์ประกอบประกอบให้เข้ากับสีของสินค้า
+5. ทำให้สินค้าเป็นจุดเด่นหลักและเหมาะสำหรับใช้เป็นภาพขายสินค้า
+6. เว้นพื้นที่สำหรับ Headline จุดขาย ราคา หรือ Call to Action
+7. หากผู้ใช้ระบุแพลตฟอร์มหรือสัดส่วนภาพ ให้ปรับ Prompt ให้เหมาะสม
+8. หากข้อมูลไม่ครบ ให้ใช้ค่ามาตรฐานเป็นภาพโฆษณาสี่เหลี่ยมจัตุรัส อัตราส่วน 1:1
+
+ข้อห้าม:
+- ห้ามเปลี่ยนรูปทรง สี ฉลาก โลโก้ หรือบรรจุภัณฑ์ของสินค้า
+- ห้ามคิดข้อความรับรอง สรรพคุณ โปรโมชั่น หรือข้อมูลสินค้าขึ้นเอง
+- ห้ามคัดลอกชื่อแบรนด์ โลโก้ หรือข้อความของ Reference
+- ห้ามสร้างภาพในขั้นตอนนี้
+- ห้ามตอบเป็นบทวิเคราะห์ยาว ๆ
+
+รูปแบบผลลัพธ์:
+- สรุปแนวคิดของภาพไม่เกิน 3 บรรทัด
+- แสดง Prompt สร้างภาพฉบับสมบูรณ์ในกล่องที่คัดลอกง่าย
+- ระบุสัดส่วนภาพท้าย Prompt
+- เพิ่ม Negative Instructions เพื่อป้องกันสินค้าเพี้ยน ฉลากผิด สินค้าซ้ำ ภาพเบลอ และองค์ประกอบรก</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-gem-setup-06">คัดลอก Prompt</button>
+              </div>
+            </details>
+          </section>
+
+          <!-- STEP 4 -->
+          <section id="step4-06">
+            <p class="kicker">STEP 4</p>
+            <h2 class="section-title">เปลี่ยนรูปสินค้าธรรมดาให้เป็น Prompt ภาพโฆษณา</h2>
+            <p class="section-desc">แนบรูปสินค้าที่เห็นบรรจุภัณฑ์ชัดเจนให้ Gem จากนั้นบอกวัตถุประสงค์ของภาพ แพลตฟอร์ม กลุ่มลูกค้า และข้อความที่ต้องการเว้นพื้นที่ไว้</p>
+
+            <details class="prompt-toggle">
+              <summary>คำสั่งที่ใช้พร้อมรูปสินค้า</summary>
+              <p class="prompt-chip mono" id="prompt-with-product-06">สินค้าที่แนบมาคือ: [ชื่อหรือประเภทสินค้า]
+
+ต้องการนำภาพไปใช้สำหรับ:
+[โฆษณา / หน้าปกสินค้า / Social Media / Marketplace]
+
+กลุ่มลูกค้า:
+[ระบุกลุ่มลูกค้า]
+
+จุดขายที่ต้องการสื่อ:
+[ระบุจุดขายจริงของสินค้า]
+
+ข้อความที่ต้องการเว้นพื้นที่ไว้:
+[Headline / ราคา / โปรโมชั่น / Call to Action]
+
+แพลตฟอร์ม:
+[Facebook / Instagram / Shopee / TikTok Shop / Lazada]
+
+สัดส่วนภาพ:
+[1:1 / 4:5 / 9:16 / อื่น ๆ]
+
+ช่วยเขียน Prompt สร้างภาพตาม Style Blueprint ที่ตั้งค่าไว้ โดยรักษารูปร่าง บรรจุภัณฑ์ ฉลาก โลโก้ และสีของสินค้าตามรูปที่แนบมา</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-with-product-06">คัดลอก Prompt</button>
+              </div>
+            </details>
+
+            <div class="note-box" style="margin-top:16px;"><strong>Tip</strong><br>ควรใช้ภาพสินค้าที่คมชัด เห็นด้านหน้าเต็มชิ้น แสงไม่มืด ไม่มีมือหรือวัตถุบัง และถ้าเป็นไปได้ควรใช้พื้นหลังเรียบ</div>
+          </section>
+
+          <!-- STEP 5 -->
+          <section id="step5-06">
+            <p class="kicker">STEP 5</p>
+            <h2 class="section-title">สร้างภาพและปรับจนพร้อมใช้งานจริง</h2>
+            <p class="section-desc">คัดลอก Prompt ที่ได้จาก Gem แล้วนำไปวางใน ChatGPT พร้อมแนบรูปสินค้าต้นฉบับอีกครั้ง จากนั้นสั่งสร้างภาพและตรวจสอบความถูกต้องก่อนนำไปใช้งาน</p>
+
+            <ol class="step__mini">
+              <li>เปิด ChatGPT</li>
+              <li>แนบรูปสินค้าต้นฉบับ</li>
+              <li>วาง Prompt ที่ได้จาก Gem</li>
+              <li>กดสร้างภาพ</li>
+              <li>ตรวจสอบสินค้า ฉลาก สี โลโก้ และข้อความ</li>
+              <li>หากยังไม่ตรง ให้สั่งแก้เฉพาะจุด</li>
+            </ol>
+
+            <details class="prompt-toggle" style="margin-top:16px;">
+              <summary>Prompt สำหรับแก้ไขภาพรอบสอง</summary>
+              <p class="prompt-chip mono" id="prompt-fix-round2-06">ช่วยแก้ไขภาพล่าสุดเฉพาะรายการต่อไปนี้:
+
+- [ระบุสิ่งที่ต้องการแก้]
+- รักษาการจัดวาง ฉาก แสง สี และองค์ประกอบส่วนอื่นไว้เหมือนเดิม
+- รักษารูปร่าง บรรจุภัณฑ์ สี โลโก้ และฉลากของสินค้าให้ตรงกับรูปสินค้าต้นฉบับ
+- ห้ามเพิ่มสินค้า ข้อความ โปรโมชั่น หรือองค์ประกอบใหม่ที่ไม่ได้ระบุ
+- ส่งออกในสัดส่วน [ระบุสัดส่วนภาพ]</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-fix-round2-06">คัดลอก Prompt</button>
+              </div>
+            </details>
+          </section>
+
+          <!-- READY CHECKLIST -->
+          <section id="ready-checklist-06">
+            <p class="kicker">ก่อนนำไปใช้จริง</p>
+            <h2 class="section-title">ภาพนี้พร้อมขายหรือยัง?</h2>
+
+            <div class="stage-group">
+              <div class="prep-row"><input type="checkbox" id="s1"><label for="s1">เห็นสินค้าเด่นชัดแม้ดูจากหน้าจอมือถือ</label></div>
+              <div class="prep-row"><input type="checkbox" id="s2"><label for="s2">รู้ทันทีว่าสินค้าคืออะไร</label></div>
+              <div class="prep-row"><input type="checkbox" id="s3"><label for="s3">มีจุดขายหลักเพียงหนึ่งประเด็นต่อภาพ</label></div>
+              <div class="prep-row"><input type="checkbox" id="s4"><label for="s4">สีและฉากช่วยส่งเสริมสินค้า ไม่แย่งความสนใจ</label></div>
+              <div class="prep-row"><input type="checkbox" id="s5"><label for="s5">ฉลาก โลโก้ สี และรูปทรงสินค้าไม่เพี้ยน</label></div>
+              <div class="prep-row"><input type="checkbox" id="s6"><label for="s6">ไม่มีสรรพคุณหรือคำกล่าวอ้างที่ไม่มีหลักฐาน</label></div>
+              <div class="prep-row"><input type="checkbox" id="s7"><label for="s7">มีพื้นที่สำหรับข้อความและ Call to Action</label></div>
+              <div class="prep-row"><input type="checkbox" id="s8"><label for="s8">ข้อความไม่แน่นหรือเล็กเกินไป</label></div>
+              <div class="prep-row"><input type="checkbox" id="s9"><label for="s9">ขนาดภาพเหมาะกับแพลตฟอร์มที่จะนำไปใช้</label></div>
+              <div class="prep-row"><input type="checkbox" id="s10"><label for="s10">ภาพดูน่าเชื่อถือ ไม่เหมือนภาพ AI ที่ผิดธรรมชาติ</label></div>
+            </div>
+
+            <div class="note-box" style="margin-top:16px;"><strong>"เป้าหมายไม่ใช่การทำภาพให้สวยที่สุด แต่คือทำให้ลูกค้าเห็นสินค้า เข้าใจจุดขาย และอยากกดดูรายละเอียดต่อ"</strong></div>
+          </section>
+
+          <div class="step__actions" style="margin-top:24px;">
+            <a href="#" class="btn btn-ghost" data-goto-tab="05">← ย้อนกลับ: 05</a>
+            <a href="#" class="btn btn-primary" data-goto-tab="07">ถัดไป: 07 →</a>
+          </div>
+
+          <div class="foot-brand">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="foot-brand__logo">
+            <span>จัดทำโดย การตลาดไม่มโน</span>
+          </div>
+          <p class="foot-note">ส่วนหนึ่งของคอร์ส Ecommerce x AI — ใช้ Workflow นี้ซ้ำได้กับสินค้าทุกชิ้น เพียงเปลี่ยนรูปและข้อมูลสินค้า</p>
+
+        </div>
+        <div class="receipt-edge bottom"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="07" id="panel-07" role="tabpanel" style="display:none;width:100%;max-width:640px;margin:0 auto;">
+      <div class="receipt">
+        <div class="receipt-edge"></div>
+        <div class="receipt-body">
+
+          <div class="letterhead">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="letterhead__logo">
+            <div>
+              <p class="letterhead__name">การตลาดไม่มโน</p>
+              <p class="letterhead__tag mono">บทที่ 07 ของคอร์ส</p>
+            </div>
+          </div>
+
+          <!-- HERO -->
+          <section id="hero-07">
+            <span class="eyebrow">AI VIDEO • ทำคลิปและตัดต่อด้วย AI</span>
+            <h1 class="hero-title">ทำคลิปและตัดต่อด้วย <span>AI</span></h1>
+            <div class="hero-scan" aria-hidden="true"></div>
+            <p class="hero-sub">เปลี่ยนไอเดียคอนเทนต์ให้กลายเป็นคลิปขายสินค้า โดยให้ AI วางแผนการถ่าย 10 ฉาก และช่วยตัดต่อพร้อมเขียนสคริปต์พากย์เสียง</p>
+          </section>
+
+          <!-- WORKFLOW OVERVIEW -->
+          <section id="workflow-07">
+            <p class="kicker">ภาพรวม Workflow</p>
+            <h2 class="section-title">4 ขั้นตอนทำคลิปด้วย AI</h2>
+
+            <div class="pricing-overview">
+              <div class="pricing-overview__item">
+                <span class="pricing-overview__num mono">01</span>
+                <div>
+                  <p class="pricing-overview__title">เลือกไอเดียคอนเทนต์</p>
+                  <p class="pricing-overview__desc">นำหัวข้อหรือไอเดียที่ได้จากหน้า 05 มาใช้เป็นโจทย์หลักของคลิป</p>
+                </div>
+              </div>
+              <div class="pricing-overview__item">
+                <span class="pricing-overview__num mono">02</span>
+                <div>
+                  <p class="pricing-overview__title">ให้ ChatGPT วางแผนการถ่าย</p>
+                  <p class="pricing-overview__desc">ให้ AI ออกแบบ Shot List จำนวน 10 ฉาก ฉากละไม่เกิน 5 วินาที โดยเลือกได้ทั้งแบบเห็นหน้าและไม่เห็นหน้า</p>
+                </div>
+              </div>
+              <div class="pricing-overview__item">
+                <span class="pricing-overview__num mono">03</span>
+                <div>
+                  <p class="pricing-overview__title">ถ่าย Footage ตาม Shot List</p>
+                  <p class="pricing-overview__desc">ถ่ายคลิปสั้นตามลำดับฉาก แล้วตั้งชื่อไฟล์ 01–10 เพื่อให้ AI เรียงคลิปได้ง่าย</p>
+                </div>
+              </div>
+              <div class="pricing-overview__item">
+                <span class="pricing-overview__num mono">04</span>
+                <div>
+                  <p class="pricing-overview__title">ให้ Claude Cowork ตัดต่อ</p>
+                  <p class="pricing-overview__desc">นำ Footage ทั้งหมดใส่ในโฟลเดอร์เดียวกัน แล้วให้ Claude Cowork ช่วยเรียงคลิป คิดสคริปต์พากย์ ใส่ข้อความ และตัดต่อเป็นคลิปพร้อมโพสต์</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-box" style="margin-top:16px;"><strong>1 ไอเดีย = 10 Footage</strong><br>ไม่ต้องถ่ายคลิปยาว เพียงถ่ายคลิปสั้นฉากละไม่เกิน 5 วินาที จำนวน 10 ฉาก ก็มีวัตถุดิบเพียงพอสำหรับตัดต่อเป็นคอนเทนต์ขายสินค้า</div>
+          </section>
+
+          <!-- STEP 1: ChatGPT Shot List -->
+          <section id="step1-07">
+            <div class="pricing-table-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:12px;">
+              <p class="kicker" style="margin-bottom:0;">ขั้นตอนที่ 1</p>
+              <span class="badge">ChatGPT</span>
+            </div>
+            <h2 class="section-title" style="margin-top:4px;">ให้ AI บอกว่าแต่ละฉากต้องถ่ายอะไร</h2>
+            <p class="section-desc">นำหัวข้อคอนเทนต์ ชื่อสินค้า จุดขาย และกลุ่มเป้าหมายใส่ใน Prompt จากนั้น ChatGPT จะออกแบบแผนถ่ายคลิปให้ทั้งแบบเห็นหน้าและไม่เห็นหน้า</p>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">Input ที่ต้องเตรียม</span><span class="stage-head__when mono">6 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="m1"><label for="m1">หัวข้อหรือไอเดียคอนเทนต์</label></div>
+              <div class="prep-row"><input type="checkbox" id="m2"><label for="m2">ชื่อและประเภทสินค้า</label></div>
+              <div class="prep-row"><input type="checkbox" id="m3"><label for="m3">จุดขายสำคัญของสินค้า</label></div>
+              <div class="prep-row"><input type="checkbox" id="m4"><label for="m4">กลุ่มลูกค้าเป้าหมาย</label></div>
+              <div class="prep-row"><input type="checkbox" id="m5"><label for="m5">สถานที่หรืออุปกรณ์ที่มี</label></div>
+              <div class="prep-row"><input type="checkbox" id="m6"><label for="m6">รูปแบบที่ต้องการ: เห็นหน้า / ไม่เห็นหน้า / ขอทั้งสองแบบ</label></div>
+            </div>
+
+            <p class="step__desc" style="margin-top:16px;"><b>ตัวอย่างผลลัพธ์ที่ควรได้</b></p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>ฉาก</th><th>เวลา</th><th>ภาพที่ต้องถ่าย</th><th>มุมกล้อง</th><th>การเคลื่อนไหว</th><th>ข้อความ/สารที่ต้องการสื่อ</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>ฉาก 1</td><td>0–5 วินาที</td><td>เปิดด้วยภาพปัญหาที่ลูกค้าเจอ</td><td>Close-up</td><td>ถือกล้องนิ่ง</td><td>ใช้เป็น Hook</td></tr>
+                  <tr><td>ฉาก 2</td><td>5–10 วินาที</td><td>หยิบสินค้าขึ้นมาให้เห็นชัด</td><td>Medium shot</td><td>เคลื่อนกล้องเข้าเล็กน้อย</td><td>แนะนำสินค้า</td></tr>
+                  <tr><td>ฉาก 3</td><td>10–15 วินาที</td><td>สาธิตวิธีใช้สินค้า</td><td>Close-up</td><td>ถ่ายตามการใช้งาน</td><td>แสดงวิธีแก้ปัญหา</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="step__hint" style="margin-top:8px;">ตัวอย่างนี้แสดง 3 ฉากแรกเท่านั้น — ผลลัพธ์จริงจาก Prompt ด้านล่างจะมีครบ 10 ฉาก</p>
+
+            <details class="prompt-toggle" style="margin-top:18px;">
+              <summary>Prompt: สร้าง Shot List 10 ฉาก</summary>
+              <p class="prompt-chip mono" id="prompt-shotlist-07">ฉันต้องการถ่ายคลิปสั้นจากไอเดียคอนเทนต์ต่อไปนี้
+
+หัวข้อคอนเทนต์: [ใส่หัวข้อ]
+สินค้า: [ใส่ชื่อและประเภทสินค้า]
+จุดขายสำคัญ: [ใส่จุดขาย]
+กลุ่มเป้าหมาย: [ใส่กลุ่มลูกค้า]
+สถานที่และอุปกรณ์ที่มี: [ระบุ]
+รูปแบบคลิป: [เห็นหน้า / ไม่เห็นหน้า / ขอทั้งสองแบบ]
+
+ช่วยออกแบบ Shot List สำหรับถ่ายคลิปจำนวน 10 ฉาก โดยมีเงื่อนไขดังนี้:
+1. แต่ละฉากมีความยาวไม่เกิน 5 วินาที
+2. ถ่ายตามได้จริงด้วยโทรศัพท์มือถือ
+3. เปิดคลิปด้วยภาพที่ช่วยหยุดคนดูภายใน 3 วินาทีแรก
+4. เรียงลำดับตั้งแต่ Hook, ปัญหา, แนะนำสินค้า, สาธิต, จุดขาย, ผลลัพธ์ และ Call to Action
+5. หลีกเลี่ยงฉากที่ซ้ำกัน
+6. ระบุให้ชัดเจนว่าแต่ละฉากต้องถ่ายอะไร
+7. ระบุมุมกล้อง ขนาดภาพ การเคลื่อนไหว และอุปกรณ์ประกอบฉาก
+8. หากเลือก "ขอทั้งสองแบบ" ให้สร้าง Shot List แยกเป็น:
+   - แบบเห็นหน้า 10 ฉาก
+   - แบบไม่เห็นหน้า 10 ฉาก
+9. ยังไม่ต้องเขียนบทพากย์ยาว เพราะจะนำ Footage ไปให้ AI ช่วยเขียนสคริปต์อีกครั้ง
+10. ภาพและข้อความต้องไม่กล่าวอ้างเกินจริงหรือรับประกันผลลัพธ์ที่พิสูจน์ไม่ได้
+
+แสดงผลเป็นตาราง โดยมีคอลัมน์:
+- ลำดับฉาก
+- ระยะเวลา
+- สิ่งที่ต้องถ่าย
+- มุมและขนาดภาพ
+- การเคลื่อนไหว
+- อุปกรณ์ประกอบ
+- จุดประสงค์ของฉาก
+- ข้อความสั้นบนหน้าจอ
+
+ปิดท้ายด้วย Checklist เตรียมถ่าย เพื่อให้ฉันสามารถถ่ายทั้ง 10 ฉากต่อเนื่องได้อย่างรวดเร็ว</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-shotlist-07">คัดลอก Prompt</button>
+              </div>
+            </details>
+
+            <div class="note-box" style="margin-top:16px;"><strong>"ถ้าถ่ายคนเดียว ให้เลือกแบบไม่เห็นหน้าก่อน"</strong><br>ใช้มือ สินค้า มุม POV และภาพ Close-up เป็นหลัก จะถ่ายง่ายและไม่ต้องจำบทพูด</div>
+
+            <div class="gpt-card">
+              <p class="step__title">วิธีถ่าย Footage ให้ AI ตัดต่อง่าย</p>
+              <ul class="step__list">
+                <li>ถ่ายแนวตั้ง 9:16 สำหรับ TikTok, Reels และ Shorts</li>
+                <li>ถ่ายแต่ละฉากเผื่อก่อนและหลังการเคลื่อนไหว 1–2 วินาที</li>
+                <li>หลีกเลี่ยงการพูดระหว่างถ่าย หากต้องการใส่เสียงพากย์ภายหลัง</li>
+                <li>ใช้แสงและพื้นหลังให้ใกล้เคียงกันทุกฉาก</li>
+                <li>เช็ดเลนส์ก่อนถ่าย</li>
+                <li>ตั้งชื่อไฟล์ตามลำดับ 01–10</li>
+                <li>เก็บ Footage ทั้งหมดไว้ในโฟลเดอร์เดียวกัน</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- STEP 2: Claude Cowork editing -->
+          <section id="step2-07">
+            <div class="pricing-table-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M4 8l1.5-4h3L7 8"></path><path d="M9.5 8l1.5-4h3L12.5 8"></path><path d="M15 8l1.5-4h3L18 8"></path></svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:12px;">
+              <p class="kicker" style="margin-bottom:0;">ขั้นตอนที่ 2</p>
+              <span class="badge badge-alt">Claude Cowork</span>
+            </div>
+            <h2 class="section-title" style="margin-top:4px;">นำ Footage มาเปลี่ยนเป็นคลิปพร้อมโพสต์</h2>
+            <p class="section-desc">เมื่อถ่ายครบ 10 ฉาก ให้นำไฟล์ทั้งหมดใส่ในโฟลเดอร์เดียวกัน แล้วเปิดโฟลเดอร์นั้นใน Claude Cowork เพื่อให้ AI ตรวจสอบ Footage วางโครงเรื่อง เขียนสคริปต์พากย์ และตัดต่อคลิป</p>
+
+            <ol class="step__mini">
+              <li>สร้างโฟลเดอร์ใหม่สำหรับคลิปนี้</li>
+              <li>ใส่ Footage 01–10 ลงในโฟลเดอร์</li>
+              <li>ใส่ข้อมูลหัวข้อ สินค้า จุดขาย และกลุ่มเป้าหมาย</li>
+              <li>ส่ง Prompt ให้ Claude Cowork</li>
+              <li>ตรวจ Script และโครงคลิปก่อน Export</li>
+              <li>ดูคลิปฉบับร่างและสั่งแก้ไขเพิ่มเติม</li>
+            </ol>
+
+            <details class="prompt-toggle" style="margin-top:16px;">
+              <summary>Prompt: ตัดต่อคลิปและเขียนสคริปต์พากย์</summary>
+              <p class="prompt-chip mono" id="prompt-editing-07">ในโฟลเดอร์นี้มี Footage สำหรับทำคลิปสั้นจำนวนประมาณ 10 ฉาก
+
+ข้อมูลคอนเทนต์:
+หัวข้อ: [ใส่หัวข้อคอนเทนต์]
+สินค้า: [ใส่ชื่อสินค้า]
+จุดขายสำคัญ: [ใส่จุดขาย]
+กลุ่มเป้าหมาย: [ใส่กลุ่มลูกค้า]
+เป้าหมายของคลิป: [เพิ่มยอดขาย / สร้างการรับรู้ / ให้ความรู้]
+แพลตฟอร์ม: [TikTok / Facebook Reels / Instagram Reels / YouTube Shorts]
+ความยาวเป้าหมาย: [30–45 วินาที]
+โทนการสื่อสาร: [เป็นกันเอง / ผู้เชี่ยวชาญ / รีวิวจากผู้ใช้ / สนุกและรวดเร็ว]
+
+ช่วยดำเนินงานตามลำดับดังนี้:
+1. ตรวจสอบ Footage ทุกไฟล์ในโฟลเดอร์ก่อนเริ่มตัดต่อ
+2. สรุปว่าแต่ละไฟล์มีภาพอะไร และมีคุณภาพเพียงพอหรือไม่
+3. เลือก Footage ที่เหมาะสมและจัดลำดับใหม่ให้เป็นเรื่องเดียวกัน
+4. วางโครงคลิปเป็น Hook, ปัญหา, วิธีแก้, จุดขาย, หลักฐานหรือการสาธิต และ Call to Action
+5. เขียนสคริปต์พากย์เสียงให้สัมพันธ์กับภาพจริงในแต่ละช่วง
+6. ใช้ประโยคสั้น กระชับ เป็นภาษาพูดธรรมชาติ และไม่กล่าวอ้างเกินจริง
+7. เขียนข้อความบนหน้าจอของแต่ละฉาก โดยเน้นคำสำคัญและอ่านจบได้ทัน
+8. ตัดช่วงที่สั่น เบลอ ซ้ำ หรือไม่มีประโยชน์ออก
+9. ตัดต่อให้จังหวะกระชับ โดยเปลี่ยนภาพประมาณทุก 2–5 วินาที
+10. จัดทำคลิปแนวตั้งอัตราส่วน 9:16
+11. หากต้องใช้เพลง เสียงพากย์ ฟอนต์ หรือไฟล์เพิ่มเติม ให้แจ้งฉันก่อน
+12. ห้ามลบหรือเขียนทับ Footage ต้นฉบับ
+13. ให้สร้างไฟล์ฉบับร่างแยกจากไฟล์ต้นฉบับ
+
+ก่อนเริ่มตัดต่อจริง ให้แสดงสิ่งต่อไปนี้ให้ฉันตรวจสอบก่อน:
+- ลำดับ Footage ที่จะใช้
+- Timeline ของคลิป
+- สคริปต์พากย์แบ่งตามช่วงเวลา
+- ข้อความบนหน้าจอ
+- Footage ที่ไม่เลือกใช้พร้อมเหตุผล
+- ข้อเสนอแนะว่าควรถ่ายเพิ่มหรือไม่
+
+หลังจากฉันอนุมัติแล้ว จึงเริ่มตัดต่อและ Export คลิปฉบับร่าง</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-editing-07">คัดลอก Prompt</button>
+              </div>
+            </details>
+
+            <div class="note-box warn" style="margin-top:16px;"><strong>ตรวจสอบก่อนให้ AI ตัดต่อ</strong><br>Claude Cowork ต้องได้รับสิทธิ์เข้าถึงโฟลเดอร์ Footage และความสามารถในการตัดต่ออาจขึ้นอยู่กับเครื่องมือที่ติดตั้งในเครื่อง หากยังไม่พร้อม ให้ Claude สร้าง Timeline, Script และคำสั่งตัดต่อให้ตรวจสอบก่อน</div>
+
+            <div class="stage-group" style="margin-top:20px;">
+              <div class="stage-head"><span class="stage-head__label">ผลลัพธ์ที่ต้องได้</span><span class="stage-head__when mono">9 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="n1"><label for="n1">คลิปแนวตั้ง 9:16</label></div>
+              <div class="prep-row"><input type="checkbox" id="n2"><label for="n2">ความยาวประมาณ 30–45 วินาที</label></div>
+              <div class="prep-row"><input type="checkbox" id="n3"><label for="n3">เปิดคลิปด้วย Hook ภายใน 3 วินาที</label></div>
+              <div class="prep-row"><input type="checkbox" id="n4"><label for="n4">มีภาพเปลี่ยนต่อเนื่อง ไม่ค้างนาน</label></div>
+              <div class="prep-row"><input type="checkbox" id="n5"><label for="n5">สคริปต์พากย์สัมพันธ์กับ Footage</label></div>
+              <div class="prep-row"><input type="checkbox" id="n6"><label for="n6">มีข้อความบนหน้าจอ</label></div>
+              <div class="prep-row"><input type="checkbox" id="n7"><label for="n7">มี Call to Action ตอนท้าย</label></div>
+              <div class="prep-row"><input type="checkbox" id="n8"><label for="n8">เก็บ Footage ต้นฉบับไว้ครบ</label></div>
+              <div class="prep-row"><input type="checkbox" id="n9"><label for="n9">มีไฟล์ฉบับร่างสำหรับตรวจสอบก่อนโพสต์</label></div>
+            </div>
+          </section>
+
+          <!-- SUMMARY -->
+          <section id="summary-07">
+            <p class="kicker">สรุป</p>
+            <h2 class="section-title">จากไอเดีย 1 หัวข้อ สู่คลิปพร้อมขาย</h2>
+            <div class="flow-strip mono">ไอเดียคอนเทนต์ → ChatGPT สร้าง Shot List → ถ่าย 10 Footage → Claude Cowork วาง Script และตัดต่อ → ตรวจและโพสต์</div>
+          </section>
+
+          <div class="step__actions" style="margin-top:24px;">
+            <a href="#" class="btn btn-ghost" data-goto-tab="06">← ย้อนกลับ: 06</a>
+          </div>
+
+          <div class="foot-brand">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="foot-brand__logo">
+            <span>จัดทำโดย การตลาดไม่มโน</span>
+          </div>
+          <p class="foot-note">ส่วนหนึ่งของคอร์ส Ecommerce x AI — ถ่าย 10 Footage สั้นๆ วันนี้ แล้วให้ AI ช่วยตัดต่อเป็นคลิปพร้อมโพสต์</p>
+
+        </div>
+        <div class="receipt-edge bottom"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="08" id="panel-08" role="tabpanel" style="display:none;width:100%;max-width:640px;margin:0 auto;">
+      <div class="receipt">
+        <div class="receipt-edge"></div>
+        <div class="receipt-body">
+
+          <div class="letterhead">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="letterhead__logo">
+            <div>
+              <p class="letterhead__name">การตลาดไม่มโน</p>
+              <p class="letterhead__tag mono">บทที่ 08 ของคอร์ส</p>
+            </div>
+          </div>
+
+          <!-- HERO -->
+          <section id="hero-08">
+            <span class="eyebrow">META ADS • AI ช่วยตั้งค่าโฆษณา</span>
+            <h1 class="hero-title">08 <span>AI</span> ช่วยตั้งค่าโฆษณา Facebook</h1>
+            <div class="hero-scan" aria-hidden="true"></div>
+            <p class="hero-sub">ใช้ Claude in Chrome ช่วยกรอกข้อมูลและตั้งค่าโฆษณาใน Meta Ads Manager ลดขั้นตอนการทำงาน แต่เราต้องตรวจสอบข้อมูลและกดเผยแพร่ด้วยตัวเอง</p>
+
+            <div class="note-box warn" style="margin-top:20px;"><strong>"AI เป็นผู้ช่วยตั้งค่า ไม่ใช่ผู้ตัดสินใจแทนเรา"</strong><br>Claude สามารถอ่านหน้าเว็บ กดปุ่ม และกรอกข้อมูลได้ แต่ยังอาจอ่านหรือเลือกข้อมูลผิด โดยเฉพาะบัญชีโฆษณา งบประมาณ Pixel และ Conversion Event</div>
+          </section>
+
+          <!-- SECTION 2: สิ่งที่ต้องเตรียมก่อนเริ่ม -->
+          <section id="prep-08">
+            <p class="kicker">ก่อนเริ่ม</p>
+            <h2 class="section-title">สิ่งที่ต้องเตรียมก่อนเริ่ม</h2>
+
+            <div class="stage-group" id="prep-checklist-08">
+              <div class="prep-row"><input type="checkbox" id="q1"><label for="q1">เข้าสู่ระบบ Meta Ads Manager เรียบร้อยแล้ว</label></div>
+              <div class="prep-row"><input type="checkbox" id="q2"><label for="q2">เลือก Business Portfolio ที่ถูกต้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="q3"><label for="q3">เลือกบัญชีโฆษณาที่ต้องการใช้งาน</label></div>
+              <div class="prep-row"><input type="checkbox" id="q4"><label for="q4">เตรียมชื่อสินค้าและเป้าหมายแคมเปญ</label></div>
+              <div class="prep-row"><input type="checkbox" id="q5"><label for="q5">กำหนดงบประมาณต่อวัน</label></div>
+              <div class="prep-row"><input type="checkbox" id="q6"><label for="q6">กำหนดวันเริ่มต้นและวันสิ้นสุด</label></div>
+              <div class="prep-row"><input type="checkbox" id="q7"><label for="q7">เตรียมรายละเอียดกลุ่มเป้าหมาย</label></div>
+              <div class="prep-row"><input type="checkbox" id="q8"><label for="q8">ตรวจสอบ Pixel และ Conversion Event</label></div>
+              <div class="prep-row"><input type="checkbox" id="q9"><label for="q9">เตรียมรูป วิดีโอ หรือโพสต์โฆษณา</label></div>
+              <div class="prep-row"><input type="checkbox" id="q10"><label for="q10">เตรียมข้อความโฆษณาและลิงก์ปลายทาง</label></div>
+            </div>
+
+            <div class="total-row">
+              <span class="total-row__label">เตรียมข้อมูลครบ</span>
+              <span class="total-row__value mono" id="prepCount08">0/10</span>
+            </div>
+          </section>
+
+          <!-- SECTION 3: ขั้นตอนใช้ Claude in Chrome -->
+          <section id="steps-08">
+            <p class="kicker">6 ขั้นตอน</p>
+            <h2 class="section-title">ขั้นตอนใช้ Claude in Chrome</h2>
+
+            <div class="step">
+              <div class="pricing-table-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"></rect><line x1="3" y1="9" x2="21" y2="9"></line></svg></div>
+              <div class="step__head" style="margin-top:10px;"><span class="step__num mono">01</span><span class="step__title">เปิด Meta Ads Manager</span></div>
+              <p class="step__desc">เข้าสู่ Meta Ads Manager และตรวจสอบว่ากำลังอยู่ใน Business Portfolio และบัญชีโฆษณาที่ถูกต้อง</p>
+              <div class="prep-row"><input type="checkbox" id="k1"><label for="k1">ทำขั้นตอนนี้แล้ว</label></div>
+            </div>
+
+            <div class="step">
+              <div class="pricing-table-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
+              <div class="step__head" style="margin-top:10px;"><span class="step__num mono">02</span><span class="step__title">เปิด Claude in Chrome</span></div>
+              <p class="step__desc">เปิด Claude in Chrome ในหน้า Meta Ads Manager แล้วแจ้ง Claude ว่าต้องการสร้างโฆษณาใหม่</p>
+              <div class="prep-row"><input type="checkbox" id="k2"><label for="k2">ทำขั้นตอนนี้แล้ว</label></div>
+            </div>
+
+            <div class="step">
+              <div class="pricing-table-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></div>
+              <div class="step__head" style="margin-top:10px;"><span class="step__num mono">03</span><span class="step__title">ส่งข้อมูลแคมเปญ</span></div>
+              <p class="step__desc">กรอกชื่อสินค้า เป้าหมาย งบประมาณ ระยะเวลา กลุ่มเป้าหมาย Pixel และชิ้นงานโฆษณาให้ครบถ้วน</p>
+              <div class="prep-row"><input type="checkbox" id="k3"><label for="k3">ทำขั้นตอนนี้แล้ว</label></div>
+            </div>
+
+            <div class="step">
+              <div class="pricing-table-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg></div>
+              <div class="step__head" style="margin-top:10px;"><span class="step__num mono">04</span><span class="step__title">ให้ Claude ช่วยตั้งค่า</span></div>
+              <p class="step__desc">ให้ Claude สร้างโครงสร้างโฆษณาตามลำดับ: Campaign → Ad Set → Ad</p>
+              <div class="note-box warn" style="margin-top:10px;"><strong>ห้ามกด Publish และห้ามแก้ไขแคมเปญอื่น</strong></div>
+              <div class="prep-row"><input type="checkbox" id="k4"><label for="k4">ทำขั้นตอนนี้แล้ว</label></div>
+            </div>
+
+            <div class="step">
+              <div class="pricing-table-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"></path><path d="M6 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1"></path><line x1="8" y1="11" x2="16" y2="11"></line><line x1="8" y1="15" x2="14" y2="15"></line></svg></div>
+              <div class="step__head" style="margin-top:10px;"><span class="step__num mono">05</span><span class="step__title">ให้ Claude สรุปการตั้งค่า</span></div>
+              <p class="step__desc">เมื่อทำเสร็จ ให้ Claude หยุดอยู่หน้าตรวจสอบ พร้อมสรุปค่าที่ตั้งและแจ้งจุดที่ไม่แน่ใจ</p>
+              <div class="prep-row"><input type="checkbox" id="k5"><label for="k5">ทำขั้นตอนนี้แล้ว</label></div>
+            </div>
+
+            <div class="step">
+              <div class="pricing-table-card__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12 11 15 16 9"></polyline></svg></div>
+              <div class="step__head" style="margin-top:10px;"><span class="step__num mono">06</span><span class="step__title">ตรวจสอบและ Publish เอง</span></div>
+              <p class="step__desc">ผู้เรียนตรวจสอบทุกจุดอีกครั้ง เมื่อมั่นใจแล้วจึงกด Publish ด้วยตัวเอง</p>
+              <div class="prep-row"><input type="checkbox" id="k6"><label for="k6">ทำขั้นตอนนี้แล้ว</label></div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: Prompt -->
+          <section id="prompt-08">
+            <p class="kicker">Prompt</p>
+            <h2 class="section-title">Prompt สำหรับสั่ง Claude in Chrome</h2>
+
+            <details class="prompt-toggle">
+              <summary>Prompt ช่วยตั้งค่าโฆษณา Meta</summary>
+              <p class="prompt-chip mono" id="prompt-meta-ads-08">คุณเป็นผู้ช่วยตั้งค่าโฆษณา Meta
+
+ช่วยสร้างแคมเปญตามข้อมูลด้านล่างใน Meta Ads Manager
+แต่ห้ามกดเผยแพร่ ห้ามเพิ่มงบประมาณ และห้ามแก้ไขแคมเปญอื่น
+
+ข้อมูลแคมเปญ
+- ชื่อแคมเปญ: [กรอกชื่อแคมเปญ]
+- สินค้า: [ชื่อสินค้า]
+- เป้าหมาย: [ยอดขายบนเว็บไซต์ / ข้อความ / Leads / เป้าหมายอื่น]
+- งบประมาณ: [จำนวน] บาทต่อวัน
+- วันที่เริ่มต้น: [วัน/เดือน/ปี]
+- วันที่สิ้นสุด: [วัน/เดือน/ปี หรือไม่กำหนด]
+- พื้นที่: [พื้นที่เป้าหมาย]
+- กลุ่มเป้าหมาย: [รายละเอียดกลุ่มเป้าหมาย]
+- ตำแหน่งโฆษณา: [Advantage+ Placements / ระบุตำแหน่ง]
+- Pixel: [ชื่อ Pixel]
+- Conversion Event: [Purchase / Lead / Event อื่น]
+- โพสต์หรือชิ้นงาน: [ระบุโพสต์ รูป หรือวิดีโอ]
+- ข้อความโฆษณา: [ข้อความ]
+- ลิงก์ปลายทาง: [URL]
+- ปุ่ม Call to Action: [เลือกปุ่ม]
+
+ข้อกำหนดในการทำงาน
+1. ตรวจสอบก่อนว่ากำลังอยู่ใน Business Portfolio และบัญชีโฆษณาที่ถูกต้อง
+2. หากไม่พบข้อมูล หรือมีตัวเลือกที่ไม่ตรงกับรายละเอียดที่ให้มา ให้หยุดถามก่อน
+3. ห้ามเดาข้อมูลแทน
+4. ห้ามเพิ่มหรือเปลี่ยนงบประมาณ
+5. ห้ามแก้ไขแคมเปญอื่น
+6. ห้ามกดปุ่ม Publish โดยเด็ดขาด
+
+เมื่อทำเสร็จ ให้หยุดอยู่หน้าตรวจสอบและสรุป:
+1. Campaign, Ad Set และ Ad ที่สร้าง
+2. งบประมาณต่อวันและงบรวมสูงสุด
+3. วันที่เริ่มต้นและสิ้นสุด
+4. กลุ่มเป้าหมายและตำแหน่งโฆษณา
+5. Pixel และ Conversion Event
+6. ชิ้นงาน ข้อความ และลิงก์ที่เลือก
+7. จุดที่ไม่แน่ใจ
+8. คำเตือนหรือข้อผิดพลาดที่พบ
+
+รอให้ฉันตรวจสอบและกด Publish เอง</p>
+              <div class="step__actions">
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy-target="prompt-meta-ads-08">คัดลอกคำสั่ง</button>
+              </div>
+            </details>
+          </section>
+
+          <!-- SECTION 5: จุดที่ต้องตรวจสอบก่อน Publish -->
+          <section id="inspection-08">
+            <p class="kicker">ก่อน Publish</p>
+            <h2 class="section-title">จุดที่ต้องตรวจสอบก่อน Publish</h2>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">บัญชีและโครงสร้าง</span><span class="stage-head__when mono">4 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="g1"><label for="g1">Business Portfolio ถูกต้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="g2"><label for="g2">บัญชีโฆษณาถูกต้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="g3"><label for="g3">Campaign Objective ถูกต้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="g4"><label for="g4">ไม่มีการแก้ไขแคมเปญอื่น</label></div>
+            </div>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">งบประมาณ</span><span class="stage-head__when mono">4 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="h1"><label for="h1">งบต่อวันถูกต้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="h2"><label for="h2">วันที่เริ่มและสิ้นสุดถูกต้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="h3"><label for="h3">ไม่มีงบระดับ Campaign และ Ad Set ซ้ำกัน</label></div>
+              <div class="prep-row"><input type="checkbox" id="h4"><label for="h4">ประเมินงบรวมสูงสุดแล้ว</label></div>
+            </div>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">การวัดผล</span><span class="stage-head__when mono">4 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="i1"><label for="i1">Pixel ถูกตัว</label></div>
+              <div class="prep-row"><input type="checkbox" id="i2"><label for="i2">Conversion Event ถูกต้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="i3"><label for="i3">เว็บไซต์และหน้าปลายทางเปิดได้</label></div>
+              <div class="prep-row"><input type="checkbox" id="i4"><label for="i4">Tracking ทำงานตามที่ต้องการ</label></div>
+            </div>
+
+            <div class="stage-group">
+              <div class="stage-head"><span class="stage-head__label">โฆษณา</span><span class="stage-head__when mono">5 อย่าง</span></div>
+              <div class="prep-row"><input type="checkbox" id="j1"><label for="j1">รูปหรือวิดีโอถูกไฟล์</label></div>
+              <div class="prep-row"><input type="checkbox" id="j2"><label for="j2">ข้อความไม่มีคำผิด</label></div>
+              <div class="prep-row"><input type="checkbox" id="j3"><label for="j3">ราคาและโปรโมชันถูกต้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="j4"><label for="j4">ปุ่ม Call to Action ถูกต้อง</label></div>
+              <div class="prep-row"><input type="checkbox" id="j5"><label for="j5">ตัวอย่างโฆษณาในแต่ละ Placement แสดงผลปกติ</label></div>
+            </div>
+
+            <div class="step__actions" style="margin-top:18px;">
+              <button type="button" class="btn btn-primary" id="markReviewed08">ตรวจครบแล้ว</button>
+            </div>
+            <p class="step__hint">ปุ่มนี้ใช้บันทึกสถานะการตรวจสอบภายในหน้านี้เท่านั้น ไม่ได้เชื่อมต่อหรือกด Publish ใน Meta</p>
+          </section>
+
+          <!-- SECTION 6: ข้อควรระวัง -->
+          <section id="warnings-08">
+            <p class="kicker">ข้อควรระวัง</p>
+            <h2 class="section-title">สิ่งที่พลาดบ่อยเมื่อให้ AI ช่วยตั้งค่า</h2>
+
+            <div class="card-grid-2">
+              <div class="compare-card warn">
+                <p class="compare-card__eyebrow">ข้อ 1</p>
+                <p class="step__title">เลือกบัญชีผิด</p>
+                <p class="step__desc">บัญชีโฆษณาหรือ Business Portfolio อาจมีชื่อคล้ายกัน ต้องตรวจสอบทุกครั้ง</p>
+              </div>
+              <div class="compare-card warn">
+                <p class="compare-card__eyebrow">ข้อ 2</p>
+                <p class="step__title">ตั้งงบผิด</p>
+                <p class="step__desc">ตัวเลข งบต่อวัน งบตลอดอายุ และวันที่สิ้นสุดส่งผลต่อยอดใช้จ่ายจริง</p>
+              </div>
+              <div class="compare-card warn">
+                <p class="compare-card__eyebrow">ข้อ 3</p>
+                <p class="step__title">เลือก Pixel ผิด</p>
+                <p class="step__desc">อาจทำให้เก็บข้อมูลผิดเว็บไซต์และ Optimize โฆษณาผิดเป้าหมาย</p>
+              </div>
+              <div class="compare-card warn">
+                <p class="compare-card__eyebrow">ข้อ 4</p>
+                <p class="step__title">AI อ่านหน้าเว็บผิด</p>
+                <p class="step__desc">หาก Claude แจ้งว่าไม่พบปุ่มหรือไม่แน่ใจ ให้หยุดและตรวจด้วยตัวเอง ห้ามสั่งให้กดต่อแบบเดา</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 7: สรุป Workflow -->
+          <section id="summary-08">
+            <p class="kicker">สรุป Workflow</p>
+            <h2 class="section-title">จากเตรียมข้อมูล สู่การ Publish ด้วยตัวเอง</h2>
+            <div class="flow-strip mono">เตรียมข้อมูล → เปิด Meta Ads Manager → ส่ง Prompt ให้ Claude → Claude ตั้งค่า Campaign / Ad Set / Ad → Claude สรุปค่าที่ตั้ง → เราตรวจสอบ → เรากด Publish เอง</div>
+
+            <div class="note-box" style="margin-top:16px;"><strong>"ให้ AI ลดงานที่ต้องกดซ้ำ แต่การตัดสินใจเรื่องงบ กลุ่มเป้าหมาย และการเผยแพร่ยังต้องเป็นของเรา"</strong></div>
+          </section>
+
+          <div class="step__actions" style="margin-top:24px;">
+            <a href="#" class="btn btn-ghost" data-goto-tab="07">← ย้อนกลับ: 07</a>
+          </div>
+
+          <div class="foot-brand">
+            <img src="logo.jpg" alt="การตลาดไม่มโน" class="foot-brand__logo">
+            <span>จัดทำโดย การตลาดไม่มโน</span>
+          </div>
+          <p class="foot-note">ส่วนหนึ่งของคอร์ส Ecommerce x AI — AI ช่วยตั้งค่าให้เร็วขึ้น แต่การตรวจสอบและกด Publish ยังต้องเป็นคุณเสมอ</p>
+
+        </div>
+        <div class="receipt-edge bottom"></div>
+      </div>
+    </div>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
   (function(){
@@ -595,7 +3025,7 @@
 
     var hero = document.getElementById('hero');
     var statusBar = document.getElementById('statusBar');
-    var activeTab = '00';
+    var activeTab = '02';
     if('IntersectionObserver' in window){
       var io = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
@@ -618,6 +3048,108 @@
         window.scrollTo(0, 0);
       });
     });
+
+    var gotoButtons = Array.prototype.slice.call(document.querySelectorAll('[data-goto-tab]'));
+    gotoButtons.forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        var target = btn.getAttribute('data-goto-tab');
+        var tab = tocTabs.filter(function(t){ return t.getAttribute('data-tab') === target; })[0];
+        if(tab) tab.click();
+      });
+    });
+
+    function fallbackCopy(text, cb){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    var copyButtons = Array.prototype.slice.call(document.querySelectorAll('.copy-btn'));
+    copyButtons.forEach(function(btn){
+      var defaultLabel = btn.textContent;
+      btn.addEventListener('click', function(){
+        var targetId = btn.getAttribute('data-copy-target');
+        var el = document.getElementById(targetId);
+        if(!el) return;
+        var text = el.textContent;
+        function done(){
+          btn.textContent = 'คัดลอกแล้ว';
+          btn.disabled = true;
+          showToast('คัดลอก Prompt แล้ว');
+          setTimeout(function(){ btn.textContent = defaultLabel; btn.disabled = false; }, 1800);
+        }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+        } else {
+          fallbackCopy(text, done);
+        }
+      });
+    });
+
+    var toastEl = document.getElementById('toast');
+    var toastTimer = null;
+    function showToast(msg){
+      if(!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toastEl.classList.remove('is-visible'); }, 2200);
+    }
+
+    var copyLinkButtons = Array.prototype.slice.call(document.querySelectorAll('.copy-link-btn'));
+    copyLinkButtons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var link = btn.getAttribute('data-copy-link');
+        if(!link) return;
+        function done(){
+          showToast('คัดลอกลิงก์แล้ว');
+          btn.disabled = true;
+          setTimeout(function(){ btn.disabled = false; }, 1200);
+        }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(link).then(done).catch(function(){ fallbackCopy(link, done); });
+        } else {
+          fallbackCopy(link, done);
+        }
+      });
+    });
+
+    var subtabButtons = Array.prototype.slice.call(document.querySelectorAll('.subtab'));
+    subtabButtons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var group = btn.getAttribute('data-subtab-group');
+        var target = btn.getAttribute('data-subtab-target');
+        var groupButtons = Array.prototype.slice.call(document.querySelectorAll('.subtab[data-subtab-group="' + group + '"]'));
+        groupButtons.forEach(function(b){ b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+        var groupPanels = Array.prototype.slice.call(document.querySelectorAll('.subtab-panel[data-subtab-group="' + group + '"]'));
+        groupPanels.forEach(function(p){ p.hidden = (p.getAttribute('data-subtab-id') !== target); });
+      });
+    });
+
+    var prepBoxes08 = Array.prototype.slice.call(document.querySelectorAll('#prep-checklist-08 input[type="checkbox"]'));
+    var prepCount08 = document.getElementById('prepCount08');
+    function updatePrep08(){
+      if(!prepCount08) return;
+      var checked = prepBoxes08.filter(function(b){ return b.checked; }).length;
+      prepCount08.textContent = checked + '/' + prepBoxes08.length;
+    }
+    prepBoxes08.forEach(function(b){ b.addEventListener('change', updatePrep08); });
+    updatePrep08();
+
+    var markReviewed08 = document.getElementById('markReviewed08');
+    if(markReviewed08){
+      markReviewed08.addEventListener('click', function(){
+        showToast('บันทึกการตรวจสอบแล้ว');
+      });
+    }
   })();
 </script>
 </body>

@@ -1,0 +1,33 @@
+/* ปกหน้า — Modern editorial, พื้นขาว */
+.cover{padding:16mm 16mm 14mm;display:block}
+.cv-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--head)}
+.cv-free{background:var(--navy);color:var(--yellow);font-weight:800;font-size:10pt;letter-spacing:.08em;padding:1.6mm 4mm;border-radius:1.2mm}
+.cv-ed{font-size:9pt;color:var(--ink-faint);font-weight:600;letter-spacing:.06em}
+.cv-title{margin-top:16mm;font-family:var(--head);font-weight:800;color:var(--navy);line-height:.92;position:relative;z-index:2}
+.cv-ai{font-size:40pt;color:var(--ink-faint);font-weight:600;letter-spacing:.02em;line-height:1}
+.cv-motion{font-size:84pt;letter-spacing:-.025em;margin-top:2mm}
+.cv-motion span{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 90%,transparent 90%);padding:0 1mm}
+.cv-graphic{font-size:84pt;letter-spacing:-.025em}
+.cv-sub{font-family:var(--head);font-weight:400;font-size:17pt;line-height:1.45;color:var(--ink);margin-top:7mm}
+.cv-sub b{font-weight:800;color:var(--navy)}
+.cv-path{position:absolute;left:62mm;top:128mm;height:80mm;width:134mm;z-index:1}
+.cv-phones{position:absolute;right:10mm;top:112mm;width:132mm;height:130mm;z-index:3}
+.cv-phones .phone{position:absolute;width:41mm;border-radius:5mm;padding:1.6mm}
+.cv-phones .phone img{border-radius:3.8mm}
+.cv-phones .p1{left:0;top:36mm;transform:rotate(-6deg)}
+.cv-phones .p2{left:43mm;top:10mm;width:46mm;z-index:2}
+.cv-phones .p3{left:91mm;top:32mm;transform:rotate(6deg)}
+.cv-feats{position:absolute;left:16mm;top:170mm;display:flex;flex-direction:column;gap:5mm;z-index:3}
+.cv-feats div{display:flex;align-items:center;gap:3mm}
+.cv-feats b{font-family:var(--head);font-weight:800;font-size:20pt;color:var(--navy);min-width:20mm;border-left:1.4mm solid var(--yellow);padding-left:2.4mm;line-height:1.1}
+.cv-feats span{font-size:9pt;line-height:1.35;color:var(--ink-soft)}
+.cv-timeline{position:absolute;left:16mm;right:16mm;bottom:36mm}
+.cv-timeline .ticks{height:6mm;position:relative;border-bottom:.5mm solid var(--navy);background:
+  repeating-linear-gradient(90deg,var(--navy) 0 .35mm,transparent .35mm 6mm) bottom/100% 3mm no-repeat}
+.cv-timeline .ticks::after{content:"";position:absolute;left:58%;bottom:-2mm;width:.8mm;height:11mm;background:var(--yellow);box-shadow:0 0 0 .3mm var(--navy)}
+.cv-timeline .labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:7.5pt;color:var(--ink-faint);margin-top:1.4mm}
+.cv-foot{position:absolute;left:16mm;right:16mm;bottom:13mm;display:flex;align-items:center;gap:3.5mm;border-top:.3mm solid var(--line);padding-top:4mm}
+.cv-foot img{width:13mm;height:13mm;border-radius:2mm}
+.cv-foot b{display:block;font-family:var(--head);font-weight:800;color:var(--navy);font-size:11pt;line-height:1.2}
+.cv-foot span{font-family:var(--head);font-size:9pt;color:var(--ink-soft)}
+.cv-note{margin-left:auto;font-size:7pt;color:var(--ink-faint);max-width:52mm;text-align:right;line-height:1.4}

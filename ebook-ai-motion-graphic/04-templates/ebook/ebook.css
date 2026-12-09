@@ -1,0 +1,178 @@
+/* =========================================================
+   AI Motion Graphic — E-book design system
+   Modern editorial · white background · A4 portrait
+   แก้สี/ฟอนต์ทั้งเล่มได้ที่ :root
+   ========================================================= */
+
+@font-face{font-family:"Prompt";font-weight:400;src:url(fonts/prompt-thai-400-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Prompt";font-weight:400;src:url(fonts/prompt-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Prompt";font-weight:600;src:url(fonts/prompt-thai-600-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Prompt";font-weight:600;src:url(fonts/prompt-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Prompt";font-weight:800;src:url(fonts/prompt-thai-800-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Prompt";font-weight:800;src:url(fonts/prompt-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Thai";font-weight:400;src:url(fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Plex Thai";font-weight:400;src:url(fonts/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Thai";font-weight:600;src:url(fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Plex Thai";font-weight:600;src:url(fonts/ibm-plex-sans-thai-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Thai";font-weight:700;src:url(fonts/ibm-plex-sans-thai-thai-700-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Plex Thai";font-weight:700;src:url(fonts/ibm-plex-sans-thai-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JB Mono";font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JB Mono";font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --paper:#FFFFFF;
+  --ink:#141A2B;
+  --ink-soft:#4A5268;
+  --ink-faint:#8A91A3;
+  --navy:#1B2A4E;
+  --navy-deep:#0F1830;
+  --yellow:#FFC20E;
+  --yellow-soft:#FFF5D1;
+  --line:#E3E6EC;
+  --tint:#F5F6F9;
+  --red:#D6453D;
+  --green:#1F9D6B;
+  --head:"Prompt","Plex Thai",sans-serif;
+  --body:"Plex Thai","Prompt",sans-serif;
+  --mono:"JB Mono","Plex Thai",monospace;
+  --m-x:20mm; --m-top:20mm; --m-bot:18mm;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#D9DCE3;font-family:var(--body);color:var(--ink);font-size:10.5pt;line-height:1.75}
+
+/* ---------- Page frame ---------- */
+.page{
+  width:210mm;height:297mm;position:relative;overflow:hidden;
+  background:var(--paper);margin:0 auto 10mm;
+  padding:var(--m-top) var(--m-x) var(--m-bot);
+  page-break-after:always;break-after:page;
+}
+@media print{body{background:none}.page{margin:0}}
+.page > .run-head{
+  position:absolute;top:9mm;left:var(--m-x);right:var(--m-x);
+  display:flex;justify-content:space-between;
+  font-family:var(--head);font-size:7.5pt;letter-spacing:.04em;color:var(--ink-faint);
+  border-bottom:.3mm solid var(--line);padding-bottom:1.6mm;
+}
+.page > .run-head b{color:var(--navy);font-weight:600}
+.page > .folio{
+  position:absolute;bottom:8mm;left:var(--m-x);right:var(--m-x);
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--head);font-size:7.5pt;color:var(--ink-faint);
+}
+.page > .folio .num{font-weight:800;color:var(--navy);font-size:9pt}
+.page > .folio .num::before{content:"";display:inline-block;width:5mm;height:1.2mm;background:var(--yellow);margin-right:2mm;vertical-align:middle}
+
+/* ---------- Type ---------- */
+h1,h2,h3,h4{font-family:var(--head);color:var(--navy);line-height:1.3}
+h1{font-size:30pt;font-weight:800;letter-spacing:-.01em}
+h2{font-size:17pt;font-weight:800;margin:0 0 3mm}
+h3{font-size:12.5pt;font-weight:600;margin:5mm 0 2mm}
+h4{font-size:10.5pt;font-weight:600;margin:3mm 0 1mm}
+p{margin:0 0 2.6mm}
+.lead{font-size:12.5pt;line-height:1.7;color:var(--ink-soft)}
+.kicker{font-family:var(--head);font-size:8pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:2mm}
+.kicker .dot{display:inline-block;width:2mm;height:2mm;border-radius:50%;background:var(--yellow);margin-right:2mm;vertical-align:middle}
+.small{font-size:8.5pt;color:var(--ink-soft);line-height:1.6}
+mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit;padding:0 .5mm}
+code{white-space:nowrap;font-family:var(--mono);font-size:.88em;background:var(--tint);border:.2mm solid var(--line);padding:0 1.2mm;border-radius:1mm}
+.muted{color:var(--ink-faint)}
+ul.clean{list-style:none}
+ul.clean li{padding-left:5mm;position:relative;margin-bottom:1.4mm}
+ul.clean li::before{content:"";position:absolute;left:0;top:2.3mm;width:2mm;height:2mm;border-radius:50%;background:var(--yellow)}
+
+/* ---------- Layout helpers ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.cols-6040{display:grid;grid-template-columns:3fr 2fr;gap:7mm;align-items:start}
+.cols-4060{display:grid;grid-template-columns:2fr 3fr;gap:7mm;align-items:start}
+.mt{margin-top:5mm}.mt2{margin-top:9mm}.mb{margin-bottom:5mm}
+.rule{height:.3mm;background:var(--line);margin:5mm 0}
+
+/* ---------- Chapter opener ---------- */
+.opener{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.opener .big-num{font-family:var(--head);font-weight:800;font-size:120pt;line-height:.9;color:var(--navy)}
+.opener .big-num span{color:var(--yellow)}
+.opener h1{font-size:34pt;margin-top:4mm}
+.opener .you-will{border-top:.6mm solid var(--navy);padding-top:4mm}
+
+/* ---------- Callouts ---------- */
+.callout{border-radius:3mm;padding:3.5mm 4.5mm;margin:3mm 0;font-size:9.5pt;line-height:1.65;background:var(--tint);border-left:1.4mm solid var(--navy)}
+.callout .t{font-family:var(--head);font-weight:600;color:var(--navy);display:block;margin-bottom:.8mm}
+.callout.tip{background:var(--yellow-soft);border-left-color:var(--yellow)}
+.callout.warn{background:#FDECEA;border-left-color:var(--red)}
+.callout.warn .t{color:var(--red)}
+.callout.ok{background:#E7F6EF;border-left-color:var(--green)}
+.callout.ok .t{color:var(--green)}
+
+/* ---------- Copyable prompt ---------- */
+.prompt{border-radius:3mm;overflow:hidden;margin:3mm 0;border:.3mm solid var(--navy)}
+.prompt .bar{white-space:nowrap;gap:3mm;display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:1.8mm 4mm;font-family:var(--head);font-size:8pt}
+.prompt .bar b{color:var(--yellow);font-weight:600}
+.prompt pre{background:#FBFBFD;font-family:var(--mono);font-size:8pt;line-height:1.62;padding:3.5mm 4mm;white-space:pre-wrap;color:var(--ink)}
+pre.code{background:var(--navy-deep);color:#E6E9F2;font-family:var(--mono);font-size:7.6pt;line-height:1.6;padding:3.5mm 4mm;border-radius:3mm;white-space:pre-wrap}
+pre.code .c{color:#8C96B3}
+pre.code .k{color:#FFC20E}
+pre.code .s{color:#9BE3B8}
+pre.code .hl{background:rgba(255,194,14,.18);display:inline-block;width:100%}
+
+/* ---------- Figures ---------- */
+figure{margin:3mm 0}
+figure img{display:block;width:100%;border-radius:2mm}
+figcaption{font-size:8pt;color:var(--ink-soft);margin-top:1.6mm;line-height:1.5}
+figcaption b{font-family:var(--head);color:var(--navy);font-weight:600;margin-right:1.5mm}
+.shot{position:relative;border:.3mm solid var(--line);border-radius:2mm;overflow:hidden}
+.shot img{border-radius:0}
+.shot .pin{position:absolute;width:7mm;height:7mm;margin:-3.5mm 0 0 -3.5mm;border-radius:50%;background:var(--yellow);color:var(--navy-deep);font-family:var(--head);font-weight:800;font-size:10pt;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1mm rgba(255,194,14,.35),0 1mm 3mm rgba(0,0,0,.4)}
+.shot svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shot .ring{position:absolute;border:.8mm solid var(--yellow);border-radius:2mm;box-shadow:0 0 0 .6mm rgba(15,24,48,.6)}
+.legend{counter-reset:lg;list-style:none;font-size:9pt}
+.legend li{position:relative;padding-left:8mm;margin-bottom:1.8mm;line-height:1.55}
+.legend li::before{counter-increment:lg;content:counter(lg);position:absolute;left:0;top:.2mm;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--yellow);color:var(--navy-deep);font-family:var(--head);font-weight:800;font-size:8pt;display:flex;align-items:center;justify-content:center}
+
+/* ---------- Phone frame for real video frames ---------- */
+.phone{background:#0B0F1C;border-radius:6mm;padding:2mm;box-shadow:0 3mm 8mm rgba(15,24,48,.25)}
+.phone img{border-radius:4.4mm;width:100%;display:block}
+
+/* ---------- Storyboard ---------- */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.board .cell img{width:100%;border-radius:2mm;display:block;border:.3mm solid var(--line)}
+.board .tc{font-family:var(--mono);font-size:7.5pt;font-weight:700;color:var(--navy);margin-top:1.4mm}
+.board .tc span{background:var(--yellow);padding:.2mm 1.2mm;border-radius:.8mm;margin-right:1mm}
+.board .d{font-size:8pt;color:var(--ink-soft);line-height:1.45}
+
+/* ---------- Steps ---------- */
+.steps{counter-reset:st;list-style:none}
+.steps > li{position:relative;padding-left:11mm;margin-bottom:3.4mm}
+.steps > li::before{counter-increment:st;content:counter(st,decimal-leading-zero);position:absolute;left:0;top:-.6mm;font-family:var(--head);font-weight:800;font-size:13pt;color:var(--yellow);-webkit-text-stroke:.25mm var(--navy)}
+.steps > li b{font-family:var(--head);color:var(--navy)}
+
+/* ---------- Tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:8.8pt;line-height:1.5}
+th{font-family:var(--head);font-weight:600;text-align:left;color:#fff;background:var(--navy);padding:2mm 2.5mm}
+td{padding:2mm 2.5mm;border-bottom:.3mm solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--tint)}
+
+/* ---------- Badges / chips ---------- */
+.chip{display:inline-block;font-family:var(--head);font-size:7.5pt;font-weight:600;padding:.4mm 2.4mm;border-radius:10mm;background:var(--tint);color:var(--navy);border:.3mm solid var(--line);margin:0 1mm 1mm 0}
+.chip.y{background:var(--yellow);border-color:var(--yellow)}
+.chip.n{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ---------- Checklist ---------- */
+.check{list-style:none}
+.check li{padding-left:7mm;position:relative;margin-bottom:1.6mm}
+.check li::before{content:"";position:absolute;left:0;top:1.3mm;width:3.6mm;height:3.6mm;border:.4mm solid var(--navy);border-radius:.8mm}
+
+/* ---------- Placeholder (ต้องใส่ของจริงก่อนเผยแพร่) ---------- */
+.todo{border:.5mm dashed var(--red);background:repeating-linear-gradient(45deg,#fff,#fff 3mm,#FFF3F2 3mm,#FFF3F2 6mm);color:var(--red);font-family:var(--head);font-size:8.5pt;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:2mm;padding:3mm;line-height:1.5}
+
+/* ---------- Form (survey) ---------- */
+.q{margin-bottom:3.4mm}
+.q .qt{font-family:var(--head);font-weight:600;color:var(--navy);font-size:9.8pt;margin-bottom:1mm}
+.q .opts{display:flex;flex-wrap:wrap;gap:1.4mm 4mm;font-size:8.8pt;color:var(--ink-soft)}
+.q .opts span::before{content:"";display:inline-block;width:3mm;height:3mm;border:.35mm solid var(--ink-faint);border-radius:50%;margin-right:1.4mm;vertical-align:-.3mm}
+.q .opts.multi span::before{border-radius:.6mm}
+.q .line{border-bottom:.3mm solid var(--line);height:6mm}

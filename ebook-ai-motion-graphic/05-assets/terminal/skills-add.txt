@@ -1,0 +1,130 @@
+
+|
+•   claude-code_2-1-345_agent  Agent detected — installing non-interactively
+[?25l|
+o  Source: https://github.com/remotion-dev/skills.git
+[?25h[?25l|
+•  Fetching skills…o  Fetching skills…O  Fetching skills…0  Fetching skills…•  Cloning repository…o  Cloning repository…O  Cloning repository…o  Repository cloned
+[?25h[?25l|
+o  Found 14 skills
+[?25h|
+•  Installing all 14 skills
+[?25l|
+o  79 agents
+[?25h|
+•  Installing to: Claude Code
+
+|
+o  Installation Summary --------------------------------------------------+
+|                                                                         |
+|  ./.agents/skills/remotion-best-practices                               |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-captions                                     |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-create                                       |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-docs                                         |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-elements                                     |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-interactivity                                |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-license                                      |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-maps                                         |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-markup                                       |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-multimedia                                   |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-render                                       |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-saas                                         |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-studio                                       |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
+|  ./.agents/skills/remotion-upgrade                                      |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlink → Claude Code                                                |
+|                                                                         |
++-------------------------------------------------------------------------+
+[?25l|
+•  Installing skills…o  Installing skills…O  Installing skills…0  Installing skills…•  Installing skills…o  Installing skills…O  Installing skills…0  Installing skills…•  Installing skills….o  Installing skills….O  Installing skills….0  Installing skills….•  Installing skills….o  Installing skills….O  Installing skills….0  Installing skills….•  Installing skills…..o  Installing skills…..O  Installing skills…..0  Installing skills…..o  Installation complete
+[?25h
+|
+o  Installed 14 skills ---------------------------------------------------+
+|                                                                         |
+|  ✓ ./.agents/skills/remotion-best-practices                             |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-captions                                   |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-create                                     |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-docs                                       |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-elements                                   |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-interactivity                              |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-license                                    |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-maps                                       |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-markup                                     |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-multimedia                                 |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-render                                     |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-saas                                       |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-studio                                     |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|  ✓ ./.agents/skills/remotion-upgrade                                    |
+|    universal: Amp, Antigravity, Antigravity CLI, Cline, Codex +15 more  |
+|    symlinked: Claude Code                                               |
+|                                                                         |
++-------------------------------------------------------------------------+
+
+|
+—  Done!  Review skills before use; they run with full agent permissions.
+

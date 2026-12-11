@@ -1,0 +1,99 @@
+<!-- ============================ บทที่ 1 ============================ -->
+<section class="page" id="ch1">
+  <div class="opener">
+    <div>
+      <div class="kicker"><span class="dot"></span>บทที่ 1</div>
+      <div class="big-num">01<span>.</span></div>
+      <h1>รู้จัก AI Motion Graphic<br>และตัวอย่างการใช้งาน</h1>
+      <p class="lead mt">Motion Graphic คือ <mark>กราฟิกที่เคลื่อนไหว</mark> — ตัวหนังสือ รูปทรง ตัวเลข ไอคอน ที่ขยับเพื่อเล่าเรื่อง ไม่ใช่การถ่ายวิดีโอ และไม่ใช่การให้ AI วาดภาพสมจริง</p>
+    </div>
+    <div>
+      <h3>ต่างจากการตัดต่อวิดีโออย่างไร</h3>
+      <table>
+        <tr><th style="width:24%"></th><th>ตัดต่อวิดีโอทั่วไป</th><th>Motion Graphic ด้วย Claude</th></tr>
+        <tr><td><b>วัตถุดิบ</b></td><td>ฟุตเทจที่ถ่ายมา</td><td>ข้อความ สี รูปทรง ตัวเลข (ใส่รูปสินค้าได้)</td></tr>
+        <tr><td><b>วิธีทำ</b></td><td>ลากวางบนไทม์ไลน์ในโปรแกรม</td><td>พิมพ์อธิบายสิ่งที่อยากเห็น</td></tr>
+        <tr><td><b>วิธีแก้</b></td><td>เปิดโปรเจกต์ ขยับคีย์เฟรมเอง</td><td>พิมพ์บอกว่า "วินาทีที่ 2 ให้ใหญ่ขึ้น"</td></tr>
+        <tr><td><b>ทำซ้ำ</b></td><td>ทำใหม่เกือบทั้งหมด</td><td>เปลี่ยนข้อความแล้ว Render ใหม่</td></tr>
+        <tr><td><b>เหมาะกับ</b></td><td>Vlog รีวิว สัมภาษณ์</td><td>ประกาศ โปรโมชัน คลิปสอน อินโฟกราฟิก</td></tr>
+      </table>
+      <div class="you-will mt">
+        <div class="kicker">ในบทนี้</div>
+        <div class="cols-3 small"><div><b>1.1</b> หลักการทำงาน: จากคำพูดสู่ไฟล์ MP4</div><div><b>1.2</b> ข้อดีและข้อจำกัดที่ควรรู้ก่อน</div><div><b>1.3</b> แกลเลอรีผลงานจริง 11 คลิป</div></div>
+      </div>
+    </div>
+  </div>
+  {{F:บทที่ 1 · รู้จัก AI Motion Graphic}}
+</section>
+
+<section class="page" id="ch1-how">
+  {{H:<b>บทที่ 1</b> · รู้จัก AI Motion Graphic|หลักการทำงาน}}
+  <div class="kicker"><span class="dot"></span>1.1</div>
+  <h2>จากคำพูด สู่ไฟล์ MP4 ใน 4 จังหวะ</h2>
+  <p>Claude ไม่ได้ "วาด" วิดีโอ แต่ <mark>เขียนโค้ด</mark> ที่อธิบายว่าแต่ละเฟรมมีอะไรอยู่ตรงไหน แล้วโปรแกรมชื่อ Remotion จะถ่ายภาพทีละเฟรมมาต่อกันเป็นวิดีโอ คุณไม่ต้องอ่านโค้ดออก แค่บอกสิ่งที่อยากเห็น</p>
+
+  <div class="flow mt">
+    <div class="node y"><span class="k">1 · คุณ</span><b>พิมพ์ Prompt</b><small>บอกขนาด สี ข้อความ และลำดับฉากเป็นภาษาไทย</small></div>
+    <div class="node"><span class="k">2 · Claude Code</span><b>เขียนโค้ดให้</b><small>สร้างไฟล์ในโฟลเดอร์โปรเจกต์บนเครื่องคุณ</small></div>
+    <div class="node"><span class="k">3 · Remotion Studio</span><b>ดูตัวอย่าง</b><small>เปิดในเบราว์เซอร์ เล่น หยุด ไล่ดูทีละวินาที</small></div>
+    <div class="node n"><span class="k">4 · Remotion</span><b>Render MP4</b><small>ได้ไฟล์วิดีโอพร้อมโพสต์</small></div>
+  </div>
+  <p class="small mt" style="text-align:center">ไม่พอใจตรงไหน → กลับไปขั้นที่ 1 พิมพ์สั่งแก้ → ดูผลใหม่ทันที (ใน Workshop 1 ใช้ 3 รอบ)</p>
+
+  <div class="cols mt2">
+    <div>
+      <div class="kicker"><span class="dot"></span>1.2</div>
+      <h3 style="margin-top:0">ข้อดี</h3>
+      <ul class="clean">
+        <li><b>แก้ด้วยคำพูด</b> — ไม่ต้องรู้จักคีย์เฟรมหรือเครื่องมือในโปรแกรมตัดต่อ</li>
+        <li><b>คมชัดทุกขนาด</b> — เป็นกราฟิกจากโค้ด ตัวหนังสือไม่แตก</li>
+        <li><b>ใช้ซ้ำได้</b> — คลิปเดิม เปลี่ยนข้อความ/สี แล้ว Render ใหม่ ได้คลิปใหม่</li>
+        <li><b>ตรงแบรนด์</b> — ระบุรหัสสีและฟอนต์ได้เป๊ะ</li>
+      </ul>
+    </div>
+    <div>
+      <div class="kicker" style="visibility:hidden">.</div>
+      <h3 style="margin-top:0">ข้อจำกัดที่ควรรู้ก่อน</h3>
+      <ul class="clean">
+        <li><b>ไม่ใช่ AI สร้างภาพหรือวิดีโอสมจริง</b> — ถ้าต้องการรูปสินค้า ต้องมีไฟล์รูปเอง</li>
+        <li><b>ต้องติดตั้งโปรแกรม</b> บนคอมพิวเตอร์ก่อน ทำครั้งเดียวตอนเริ่มต้น (บทที่ 3)</li>
+        <li><b>มีค่าใช้จ่าย</b> — ต้องใช้ Claude แพ็กเกจ Pro ขึ้นไป</li>
+        <li><b>รอบแรกมักยังไม่เป๊ะ</b> — ต้องดูผลและสั่งแก้ ซึ่งเป็นเรื่องปกติ</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout tip mt"><span class="t">คำศัพท์ที่จะเจอทั้งเล่ม</span>
+    <b>Prompt</b> = ข้อความที่พิมพ์สั่ง · <b>Composition</b> = คลิป 1 ชิ้นในโปรเจกต์ · <b>fps</b> = จำนวนภาพต่อวินาที (ใช้ 30) · <b>Render</b> = แปลงเป็นไฟล์วิดีโอ · <b>Storyboard</b> = แผนว่าแต่ละช่วงเวลาเห็นอะไร
+  </div>
+  {{F:บทที่ 1 · รู้จัก AI Motion Graphic}}
+</section>
+
+<section class="page" id="ch1-gallery">
+  {{H:<b>บทที่ 1</b> · รู้จัก AI Motion Graphic|แกลเลอรี}}
+  <div class="kicker"><span class="dot"></span>1.3</div>
+  <h2>แกลเลอรี: 11 คลิปที่สร้างจริงสำหรับเล่มนี้</h2>
+  <p>ทุกภาพคือเฟรมจากไฟล์ MP4 ในชุดไฟล์ประกอบ คลิปแรกมาจาก Workshop 1 อีก 10 คลิปมาจาก Prompt ในบท Bonus — เปิดดูแบบเคลื่อนไหวได้ที่โฟลเดอร์ <code>06-video/</code></p>
+
+  <div class="gal mt">
+    <figure><img src="../05-assets/frames/ws01/final/ws01-t9.3.jpg" alt=""><figcaption><b>WS1</b>Text Animation</figcaption></figure>
+    <figure><img src="../05-assets/frames/bonus/p01-promotion-t5.6.jpg" alt=""><figcaption><b>01</b>ประกาศโปรโมชัน</figcaption></figure>
+    <figure><img src="../05-assets/frames/bonus/p02-countdown-t1.5.jpg" alt=""><figcaption><b>02</b>นับถอยหลังเปิดตัว</figcaption></figure>
+    <figure><img src="../05-assets/frames/bonus/p04-howto-t5.jpg" alt=""><figcaption><b>04</b>How-to 3 ขั้น</figcaption></figure>
+    <figure><img src="../05-assets/frames/bonus/p07-quote-t5.5.jpg" alt=""><figcaption><b>07</b>คำคม / Quote</figcaption></figure>
+
+    <figure><img src="../05-assets/frames/bonus/p08-live-t5.jpg" alt=""><figcaption><b>08</b>ประกาศไลฟ์</figcaption></figure>
+    <figure><img src="../05-assets/frames/bonus/p09-feature-t5.5.jpg" alt=""><figcaption><b>09</b>สินค้า 3 จุดเด่น</figcaption></figure>
+    <div class="stack">
+      <figure><img src="../05-assets/frames/bonus/p03-before-after-t4.5.jpg" alt=""><figcaption><b>03</b>Before / After (1:1)</figcaption></figure>
+      <figure><img src="../05-assets/frames/bonus/p05-stats-t4.5.jpg" alt=""><figcaption><b>05</b>ตัวเลขนับขึ้น (1:1)</figcaption></figure>
+    </div>
+    <div class="stack wide">
+      <figure><img src="../05-assets/frames/bonus/p06-intro-t4.5.jpg" alt=""><figcaption><b>06</b>Intro ช่อง (16:9)</figcaption></figure>
+      <figure><img src="../05-assets/frames/bonus/p10-lower-third-t3.jpg" alt=""><figcaption><b>10</b>ป้ายชื่อผู้พูด (16:9)</figcaption></figure>
+      <div class="callout" style="margin:0;font-size:8.4pt"><span class="t">3 สัดส่วนที่ใช้บ่อย</span>9:16 แนวตั้ง (Reels, TikTok, Shorts) · 1:1 จัตุรัส (ฟีด) · 16:9 แนวนอน (YouTube, งานนำเสนอ)</div>
+    </div>
+  </div>
+  <p class="small muted mt">ข้อความในคลิป Bonus เช่น "ร้านของคุณ" "ลด 20%" "วันพุธ 20:00 น." เป็นข้อความตัวอย่างสำหรับให้คุณเปลี่ยนเป็นของตัวเอง</p>
+  {{F:บทที่ 1 · รู้จัก AI Motion Graphic}}
+</section>

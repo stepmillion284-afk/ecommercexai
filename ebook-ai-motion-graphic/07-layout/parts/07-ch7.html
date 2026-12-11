@@ -1,0 +1,94 @@
+<!-- ============================ บทที่ 7 ============================ -->
+<section class="page" id="ch7">
+  {{H:<b>บทที่ 7</b> · ประยุกต์ใช้กับธุรกิจและคอนเทนต์|Use case}}
+  <div class="kicker"><span class="dot"></span>บทที่ 7</div>
+  <h1>ประยุกต์ใช้กับธุรกิจ<br>คอนเทนต์ และการสร้างรายได้</h1>
+  <p class="lead mt">เมื่อทำคลิปแรกได้แล้ว คำถามถัดไปคือ <mark>เอาไปใช้กับอะไร</mark> — บทนี้ให้แนวทาง ไม่ใช่คำสัญญาเรื่องผลลัพธ์ ยอดขายขึ้นกับสินค้า ข้อเสนอ และการทำอย่างสม่ำเสมอของคุณเอง</p>
+
+  <h3>7.1 Use case ตามประเภทธุรกิจ</h3>
+  <table>
+    <tr><th style="width:20%">ประเภท</th><th>ใช้ทำอะไรได้</th><th style="width:27%">เริ่มจาก Prompt</th></tr>
+    <tr><td><b>ร้านค้าออนไลน์</b></td><td>ประกาศโปร แนะนำสินค้าใหม่ จุดเด่นสินค้า นับถอยหลังแคมเปญ</td><td>Bonus 01, 02, 09</td></tr>
+    <tr><td><b>ร้านอาหาร / คาเฟ่</b></td><td>เมนูใหม่ เวลาเปิด-ปิด โปรประจำวัน ป้ายบนจอหน้าร้าน (16:9)</td><td>Bonus 01, 06</td></tr>
+    <tr><td><b>คอร์ส / โค้ช / วิทยากร</b></td><td>คลิปสอนเป็นขั้น คำคมเปิดคลิป ประกาศไลฟ์ ป้ายชื่อผู้พูด</td><td>Bonus 04, 07, 08, 10</td></tr>
+    <tr><td><b>ธุรกิจบริการ / B2B</b></td><td>ตัวเลขผลงาน (ที่มีหลักฐาน) ขั้นตอนการทำงาน เปรียบเทียบก่อน-หลัง</td><td>Bonus 03, 04, 05</td></tr>
+    <tr><td><b>ครีเอเตอร์</b></td><td>Intro ช่อง ตัวหนังสือเปิดคลิป ป้ายชื่อ กราฟิกแทรกในคลิป</td><td>WS1, Bonus 06, 10</td></tr>
+  </table>
+
+  <h3>7.2 ระบบทำคลิปซ้ำ: ทำครั้งเดียว ใช้ได้ทั้งเดือน</h3>
+  <div class="flow">
+    <div class="node y"><span class="k">ครั้งแรก</span><b>ทำเทมเพลต</b><small>1 คลิปที่สี ฟอนต์ จังหวะ ตรงแบรนด์</small></div>
+    <div class="node"><span class="k">ทุกครั้ง</span><b>เปลี่ยนข้อความ</b><small>แก้ในไฟล์ข้อความ หรือพิมพ์บอก Claude</small></div>
+    <div class="node"><span class="k">ทุกครั้ง</span><b>Render</b><small>คำสั่งเดียว ได้คลิปใหม่</small></div>
+    <div class="node n"><span class="k">ผลลัพธ์</span><b>คลิปชุดเดียวกัน</b><small>หน้าตาสม่ำเสมอ จำแบรนด์ได้</small></div>
+  </div>
+  <div class="prompt mt"><div class="bar"><span><b>PROMPT</b> · ทำหลายคลิปจากเทมเพลตเดียว</span><span>คัดลอกได้</span></div>
+<pre>ใช้ Composition [Promo] เป็นต้นแบบ สร้างเพิ่มอีก 3 คลิป เปลี่ยนเฉพาะข้อความตามนี้:
+1) [ข้อความคลิปที่ 1]   2) [ข้อความคลิปที่ 2]   3) [ข้อความคลิปที่ 3]
+ตั้งชื่อ Composition เป็น Promo1, Promo2, Promo3 แล้ว Render ทั้งหมดลงโฟลเดอร์ out/</pre></div>
+  <figure class="mt">
+    <div class="cols-3" style="max-width:58mm;margin:0 auto;gap:3mm">
+      <div class="shot phone-s"><img src="../05-assets/frames/bonus/batch-promo1-t4.jpg" alt="" style="width:100%;height:auto;display:block"></div>
+      <div class="shot phone-s"><img src="../05-assets/frames/bonus/batch-promo2-t4.jpg" alt="" style="width:100%;height:auto;display:block"></div>
+      <div class="shot phone-s"><img src="../05-assets/frames/bonus/batch-promo3-t4.jpg" alt="" style="width:100%;height:auto;display:block"></div>
+    </div>
+    <figcaption><b>ผลจริง</b>3 คลิปจากเทมเพลต Promo เดียวกัน เปลี่ยนเฉพาะข้อความ — ไฟล์อยู่ที่ <code>06-video/bonus/batch/</code></figcaption>
+  </figure>
+  {{F:บทที่ 7 · ประยุกต์ใช้กับธุรกิจและคอนเทนต์}}
+</section>
+
+<section class="page" id="ch7-income">
+  {{H:<b>บทที่ 7</b> · ประยุกต์ใช้กับธุรกิจและคอนเทนต์|ต่อยอดและข้อควรระวัง}}
+  <div class="kicker"><span class="dot"></span>7.3</div>
+  <h2>แนวทางต่อยอดเป็นรายได้</h2>
+  <p>ทักษะนี้ต่อยอดได้หลายทาง เราขอเล่าเป็น <b>แนวทาง</b> พร้อมสิ่งที่ต้องมีจริง โดยไม่ระบุตัวเลขรายได้ เพราะยังไม่มีข้อมูลที่พิสูจน์ได้มายืนยัน</p>
+
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card">
+      <h4>ใช้กับธุรกิจตัวเอง</h4>
+      <p class="small">ลดเวลาและค่าจ้างทำกราฟิกเคลื่อนไหวสำหรับโพสต์ประจำ</p>
+      <p class="small"><b>ต้องมี:</b> เทมเพลตของแบรนด์ 2–3 แบบ และตารางโพสต์</p>
+      <p class="small"><b>วัดผลด้วย:</b> จำนวนคลิปที่ทำได้ต่อสัปดาห์ เทียบกับก่อนหน้า</p>
+    </div>
+    <div class="card">
+      <h4>รับทำคลิปให้ผู้อื่น</h4>
+      <p class="small">รับงานคลิปประกาศ โปรโมชัน อินโฟกราฟิก ให้ร้านหรือเพจ</p>
+      <p class="small"><b>ต้องมี:</b> ผลงานตัวอย่าง ขั้นตอนรับบรีฟ จำนวนรอบแก้ที่ตกลงกัน</p>
+      <p class="small"><b>ระวัง:</b> ตรวจเงื่อนไขใบอนุญาต Remotion ของทั้งคุณและลูกค้า</p>
+    </div>
+    <div class="card">
+      <h4>ทำเทมเพลตหรือสอนต่อ</h4>
+      <p class="small">รวมโปรเจกต์ที่ทำแล้วเป็นชุดเทมเพลต หรือสอนคนในทีม</p>
+      <p class="small"><b>ต้องมี:</b> โปรเจกต์ที่ทดสอบแล้วว่าคนอื่นเปิดใช้ได้ และคู่มือสั้น ๆ</p>
+      <p class="small"><b>ระวัง:</b> ใช้เฉพาะฟอนต์ ภาพ เพลง ที่มีสิทธิ์แจกจ่ายต่อ</p>
+    </div>
+  </div>
+
+  <div class="cols mt2">
+    <div>
+      <div class="kicker"><span class="dot"></span>7.4</div>
+      <h3 style="margin-top:0">สิ่งที่ต้องระวัง</h3>
+      <ul class="clean">
+        <li><b>ใบอนุญาต Remotion</b> — บริษัทที่มีพนักงานมากกว่า 3 คนต้องซื้อ Company License (ดูบทที่ 2)</li>
+        <li><b>ฟอนต์</b> — ใช้ฟอนต์ที่อนุญาตเชิงพาณิชย์ ฟอนต์ Prompt ในเล่มนี้เป็น Open Font License</li>
+        <li><b>เพลง ภาพ โลโก้</b> — ใช้เฉพาะที่คุณมีสิทธิ์ อย่าใช้โลโก้หรือภาพของแบรนด์อื่นโดยไม่ได้รับอนุญาต</li>
+        <li><b>ข้อความโฆษณา</b> — ราคา ส่วนลด ตัวเลข และรีวิวต้องเป็นของจริง สินค้าบางประเภท (เช่น อาหาร ยา เครื่องสำอาง) มีกฎหมายควบคุมการโฆษณา</li>
+        <li><b>ข้อมูลลูกค้า</b> — อย่าใส่ข้อมูลส่วนตัวของลูกค้าในคลิปหรือ Prompt โดยไม่ได้รับความยินยอม</li>
+      </ul>
+    </div>
+    <div>
+      <div class="kicker"><span class="dot"></span>7.5</div>
+      <h3 style="margin-top:0">แผน 7 วันหลังอ่านจบ</h3>
+      <table>
+        <tr><th style="width:22%">วัน</th><th>สิ่งที่ทำ</th></tr>
+        <tr><td><b>1</b></td><td>ติดตั้งระบบและผ่านการทดสอบ "สวัสดี" (บทที่ 3)</td></tr>
+        <tr><td><b>2</b></td><td>ทำ Workshop 1 ตามเล่มทุกขั้น</td></tr>
+        <tr><td><b>3</b></td><td>ทำการบ้าน: เปลี่ยนเป็นข้อความและสีของคุณ</td></tr>
+        <tr><td><b>4–5</b></td><td>ลอง Prompt ในบท Bonus 2 แบบที่ตรงกับธุรกิจ</td></tr>
+        <tr><td><b>6</b></td><td>โพสต์คลิปจริง 1 คลิป</td></tr>
+        <tr><td><b>7</b></td><td>ตอบแบบสอบถามท้ายเล่ม บอกเราว่าติดตรงไหน</td></tr>
+      </table>
+    </div>
+  </div>
+  {{F:บทที่ 7 · ประยุกต์ใช้กับธุรกิจและคอนเทนต์}}
+</section>

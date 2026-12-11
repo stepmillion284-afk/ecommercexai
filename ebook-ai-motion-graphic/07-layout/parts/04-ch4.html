@@ -1,0 +1,89 @@
+<!-- ============================ บทที่ 4 ============================ -->
+<section class="page" id="ch4">
+  {{H:<b>บทที่ 4</b> · หลักการเขียน Prompt|สูตร 6 ช่อง}}
+  <div class="kicker"><span class="dot"></span>บทที่ 4</div>
+  <h1>หลักการเขียน Prompt<br>พร้อมตัวอย่าง</h1>
+  <p class="lead mt">Claude ทำตามสิ่งที่คุณบอก และ <mark>เดาสิ่งที่คุณไม่ได้บอก</mark> — Prompt ที่ดีจึงไม่ใช่ Prompt ที่ยาว แต่คือ Prompt ที่ไม่ปล่อยให้เดาเรื่องสำคัญ</p>
+
+  <h3>4.1 ทดลองจริง: Prompt กว้าง กับ Prompt ชัด</h3>
+  <div class="cols">
+    <div>
+      <div class="prompt" style="margin-top:0"><div class="bar"><span><b>PROMPT กว้าง</b></span><span>02-prompts/ch04/vague.md</span></div>
+<pre>ทำคลิปโปรโมต E-book ให้หน่อย</pre></div>
+      <figure>
+        <div class="shot"><img src="../05-assets/frames/bonus/ch04-vague-t2.jpg" alt=""></div>
+        <figcaption><b>ผลจริง</b>ได้คลิปแนวนอน สีและฟอนต์ตั้งต้น ข้อความภาษาอังกฤษกลาง ๆ — ไม่ผิด แต่ไม่ใช่ของเรา</figcaption>
+      </figure>
+      <table>
+        <tr><th>สิ่งที่ไม่ได้บอก</th><th>Claude จึงเลือกให้</th></tr>
+        <tr><td>ขนาดจอ</td><td>16:9 แนวนอน</td></tr>
+        <tr><td>แบรนด์</td><td>สีไล่เฉดม่วง-ฟ้า</td></tr>
+        <tr><td>ข้อความ</td><td>"New E-book — Download now!"</td></tr>
+        <tr><td>ลำดับฉาก</td><td>ฉากเดียว จางเข้า</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="prompt" style="margin-top:0"><div class="bar"><span><b>PROMPT ชัด</b> (ย่อ)</span><span>ws01 · prompt-01-create.md</span></div>
+<pre>สร้างคลิป Text Animation … โปรโมต E-book แจกฟรี
+[ขนาด] แนวตั้ง 1080x1920 · 30 fps · 10 วินาที
+[แบรนด์] #1B2A4E · #FFC20E · ฟอนต์ Prompt
+[ลำดับฉาก] 4 ฉาก ระบุเวลาและข้อความทุกฉาก
+[กติกา] safe area · แยกข้อความไว้ใน brand.ts</pre></div>
+      <div class="cols" style="gap:3mm;max-width:62mm;margin:3mm auto 0">
+        <div class="shot phone-s"><img src="../05-assets/frames/ws01/v1/t1.5.jpg" alt="" style="width:100%;height:auto;display:block"></div>
+        <div class="shot phone-s"><img src="../05-assets/frames/ws01/v1/t9.0.jpg" alt="" style="width:100%;height:auto;display:block"></div>
+      </div>
+      <figcaption><b>ผลจริง (รอบแรก)</b>ขนาด สี ฟอนต์ ข้อความ ตรงตามสั่งตั้งแต่รอบแรก เหลือแค่ปรับรายละเอียด (ดู Workshop 1)</figcaption>
+    </div>
+  </div>
+  {{F:บทที่ 4 · หลักการเขียน Prompt}}
+</section>
+
+<section class="page" id="ch4-formula">
+  {{H:<b>บทที่ 4</b> · หลักการเขียน Prompt|สูตรและภาษาไทย}}
+  <div class="kicker"><span class="dot"></span>4.2</div>
+  <h2>สูตร 6 ช่อง สำหรับ Prompt สร้างคลิป</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:22%">ช่อง</th><th>ต้องบอกอะไร</th><th style="width:34%">ตัวอย่าง</th></tr>
+    <tr><td>1</td><td><b>เป้าหมาย</b></td><td>ทำคลิปแบบไหน เพื่ออะไร</td><td>"คลิป Text Animation โปรโมต E-book แจกฟรี"</td></tr>
+    <tr><td>2</td><td><b>ขนาดและความยาว</b></td><td>กว้าง×สูง, fps, กี่วินาที, ชื่อ Composition</td><td>"1080x1920 · 30 fps · 10 วินาที"</td></tr>
+    <tr><td>3</td><td><b>แบรนด์</b></td><td>รหัสสี HEX, ชื่อฟอนต์</td><td>"#1B2A4E, #FFC20E, ฟอนต์ Prompt"</td></tr>
+    <tr><td>4</td><td><b>ลำดับฉาก</b></td><td>ช่วงเวลา + ข้อความ + การเคลื่อนไหว</td><td>"0–2 วิ: … เด้งขึ้นทีละคำ"</td></tr>
+    <tr><td>5</td><td><b>กติกา</b></td><td>สิ่งที่ต้องทำและห้ามทำ</td><td>"เว้นขอบบน-ล่าง 200px"</td></tr>
+    <tr><td>6</td><td><b>สิ่งที่ต้องส่งมอบ</b></td><td>อยากให้สรุปหรือทำอะไรต่อ</td><td>"บอกคำสั่ง Render ให้ด้วย"</td></tr>
+  </table>
+  <p class="small" style="margin:1mm 0 0">แม่แบบเปล่าอยู่ที่ <code>04-templates/prompt-template.md</code> และแม่แบบ Storyboard ที่ <code>04-templates/storyboard-template.md</code></p>
+
+  <div class="cols" style="margin-top:4mm">
+    <div>
+      <div class="kicker"><span class="dot"></span>4.3</div>
+      <h3 style="margin-top:0">คำบอกการเคลื่อนไหวที่ใช้บ่อย</h3>
+      <table>
+        <tr><th>พิมพ์ว่า</th><th>จะได้</th></tr>
+        <tr><td>"เด้งเข้า" / spring</td><td>ขยายเข้ามาแล้วเด้งเล็กน้อย</td></tr>
+        <tr><td>"จางเข้า / จางออก"</td><td>ค่อย ๆ ปรากฏ / หายไป</td></tr>
+        <tr><td>"เลื่อนขึ้นจากด้านล่าง"</td><td>สไลด์เข้าตามทิศที่บอก</td></tr>
+        <tr><td>"ทีละคำ / ทีละบรรทัด"</td><td>ปรากฏเหลื่อมเวลากัน</td></tr>
+        <tr><td>"พิมพ์ดีด"</td><td>ตัวอักษรขึ้นทีละตัว</td></tr>
+        <tr><td>"ปาดจากซ้ายไปขวา"</td><td>แถบหรือเส้นยืดออก</td></tr>
+        <tr><td>"นับขึ้นจาก 0"</td><td>ตัวเลขวิ่งถึงค่าที่กำหนด</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="kicker"><span class="dot"></span>4.4</div>
+      <h3 style="margin-top:0">3 เรื่องเฉพาะภาษาไทย</h3>
+      <ol class="steps">
+        <li><b>ระบุฟอนต์ไทยเสมอ</b><br>เช่น Prompt, Kanit, Sarabun ผ่าน <code>@fontsource</code> ไม่อย่างนั้นอาจได้ฟอนต์ตั้งต้นของเครื่อง</li>
+        <li><b>เอฟเฟกต์ทีละตัวอักษร ให้สั่งใช้ Intl.Segmenter</b><br>เพื่อไม่ให้สระบน-ล่างและวรรณยุกต์หลุดจากพยัญชนะ</li>
+        <li><b>คุมการขึ้นบรรทัดเอง</b><br>โปรแกรมตัดคำไทยผิดที่ได้ ดูตัวอย่างจริงด้านล่าง</li>
+      </ol>
+      <div class="cols" style="gap:3mm;max-width:66mm">
+        <figure style="margin:0"><div class="shot" style="position:relative"><img src="../05-assets/frames/bonus/p03-before-after-BUG-thai-wrap.jpg" alt=""><div class="ring" style="left:52%;top:39%;width:46%;height:16%"></div></div><figcaption><b>ก่อนแก้</b>"คำพูด" ถูกตัดเป็น "คำ / พูด"</figcaption></figure>
+        <figure style="margin:0"><div class="shot"><img src="../05-assets/frames/bonus/p03-before-after-t4.5.jpg" alt=""></div><figcaption><b>หลังแก้</b>สั่ง: "ขึ้นบรรทัดใหม่หลังคำว่า Claude"</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip"><span class="t">4.5 สูตรสั่งแก้ 4 ส่วน (ใช้จริงใน Workshop 1)</span><b>ช่วงเวลา</b> ("วินาทีที่ 0–2") + <b>สิ่งที่เห็น</b> ("กว้างจนเกือบชนขอบจอ") + <b>สิ่งที่อยากได้</b> ("แยกเป็น 2 บรรทัด") + <b>ห้ามเปลี่ยน</b> ("ห้ามเปลี่ยนฉากอื่น")</div>
+  {{F:บทที่ 4 · หลักการเขียน Prompt}}
+</section>

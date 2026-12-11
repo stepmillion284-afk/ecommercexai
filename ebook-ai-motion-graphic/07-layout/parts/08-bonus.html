@@ -1,0 +1,123 @@
+<section class="page" id="ch8">
+  {{H:<b>บทที่ 8</b> · Bonus: 10 Prompt พร้อมใช้งาน|Prompt 01–03}}
+  <div class="kicker"><span class="dot"></span>บทที่ 8 · Bonus</div>
+  <h1>10 Prompt พร้อมใช้งาน</h1>
+  <p class="lead mt" style="font-size:11pt">ทุก Prompt ผ่านการ Render จริงแล้ว ภาพด้านขวาคือเฟรมจากคลิปที่ได้ <mark>เปลี่ยนเฉพาะข้อความใน [วงเล็บเหลี่ยม]</mark> เป็นของคุณ แล้ววางใน Claude Code ที่เปิดโฟลเดอร์โปรเจกต์ Remotion ไว้</p>
+  <div class="callout" style="font-size:8.4pt;margin-bottom:4mm"><span class="t">ก่อนใช้</span>ค่าในวงเล็บคือค่าที่ใช้ทดสอบ เป็นข้อความตัวอย่าง ไม่ใช่ข้อเสนอจริง · ผลของคุณอาจต่างจากภาพเล็กน้อย เพราะ Claude เขียนโค้ดใหม่ทุกครั้ง — ใช้สูตรสั่งแก้ในบทที่ 4 ปรับได้ · ไฟล์ทั้งหมดอยู่ใน <code>02-prompts/bonus/</code></div>
+  <div class="bp ">
+    <div class="prompt"><div class="bar"><span><b>01</b> · ประกาศโปรโมชัน · 9:16</span><span>bonus/p01-promotion.md</span></div>
+<pre>ทำคลิปประกาศโปรโมชัน แนวตั้ง 1080x1920 ยาว 6 วินาที ชื่อ Composition: Promo
+- พื้นหลัง [#1B2A4E] สีเน้น [#FFC20E]
+- 0–1.5 วิ: ชื่อร้าน "[ร้านของคุณ]" เลื่อนลงจากด้านบน
+- 1–3 วิ: ป้ายวงกลมใหญ่ "[ลด 20%]" เด้งเข้ากลางจอแล้วหมุนเล็กน้อย
+- 3–4.5 วิ: ชื่อสินค้า "[สินค้าขายดีทุกชิ้น]" ค่อย ๆ ขึ้นใต้ป้าย
+- 4.5–6 วิ: แถบล่าง "[วันนี้ – 31 ธ.ค.]" ปาดจากซ้ายไปขวา
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p01-promotion-t5.6.jpg" alt=""><div class="cap">เฟรมจริง · p01-promotion.mp4</div></div>
+  </div>
+  <div class="bp ">
+    <div class="prompt"><div class="bar"><span><b>02</b> · นับถอยหลังเปิดตัว · 9:16</span><span>bonus/p02-countdown.md</span></div>
+<pre>ทำคลิปนับถอยหลังเปิดตัว แนวตั้ง 1080x1920 ยาว 6 วินาที ชื่อ Composition: Countdown
+- พื้นหลัง [#0F1830] สีเน้น [#FFC20E]
+- 0–3 วิ: ตัวเลข 3, 2, 1 ใหญ่กลางจอ ตัวละ 1 วินาที แต่ละตัวขยายเข้าแล้วจางออก
+  มีวงแหวนรอบตัวเลขค่อย ๆ วาดเต็มวงภายใน 1 วินาที
+- 3–6 วิ: ข้อความ "[เปิดตัวแล้ว!]" เด้งเข้า ตามด้วย "[ชื่อสินค้า/บริการ]" ด้านล่าง
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p02-countdown-t1.5.jpg" alt=""><div class="cap">เฟรมจริง · p02-countdown.mp4</div></div>
+  </div>
+  <div class="bp sq">
+    <div class="prompt"><div class="bar"><span><b>03</b> · Before / After · 1:1</span><span>bonus/p03-before-after.md</span></div>
+<pre>ทำคลิปเปรียบเทียบก่อน-หลัง สี่เหลี่ยมจัตุรัส 1080x1080 ยาว 6 วินาที ชื่อ Composition: BeforeAfter
+- ครึ่งจอซ้าย "ก่อน": พื้นเทา ข้อความ "[ตัดต่อเองทีละคลิป]" และ "[2 ชั่วโมง/คลิป]"
+- ครึ่งจอขวา "หลัง": พื้นกรมท่า ข้อความ "[สั่ง Claude แก้ด้วยคำพูด]" และ "[แก้ข้อความแล้ว Render ใหม่]"
+- 0–1 วิ เห็นแค่ฝั่ง "ก่อน" เต็มจอ
+- 1–3 วิ เส้นแบ่งสีเหลืองเลื่อนจากขวามากลางจอ เผยฝั่ง "หลัง"
+- ป้ายเล็ก "ก่อน" / "หลัง" มุมบนของแต่ละฝั่ง
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p03-before-after-t4.5.jpg" alt=""><div class="cap">เฟรมจริง · p03-before-after.mp4</div></div>
+  </div>
+  {{F:บทที่ 8 · Bonus: 10 Prompt พร้อมใช้งาน}}
+</section>
+
+<section class="page" id="ch8-2">
+  {{H:<b>บทที่ 8</b> · Bonus: 10 Prompt พร้อมใช้งาน|Prompt 04–07}}
+  <div class="bp ">
+    <div class="prompt"><div class="bar"><span><b>04</b> · How-to 3 ขั้น · 9:16</span><span>bonus/p04-howto.md</span></div>
+<pre>ทำคลิปสอนขั้นตอน แนวตั้ง 1080x1920 ยาว 6 วินาที ชื่อ Composition: HowTo
+- หัวข้อด้านบน "[ทำคลิปด้วย Claude ใน 3 ขั้น]"
+- การ์ดสีขาว 3 ใบ เรียงลงมา มีเลขกำกับ 1–3 สไลด์เข้าจากขวาทีละใบ ห่างกัน 1 วินาที:
+  "[วาง Storyboard]" / "[พิมพ์ Prompt]" / "[Render เป็น MP4]"
+- แถบความคืบหน้าสีเหลืองด้านล่าง เต็มตามจำนวนการ์ดที่ขึ้นแล้ว
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p04-howto-t5.jpg" alt=""><div class="cap">เฟรมจริง · p04-howto.mp4</div></div>
+  </div>
+  <div class="bp sq">
+    <div class="prompt"><div class="bar"><span><b>05</b> · ตัวเลขนับขึ้น · 1:1</span><span>bonus/p05-stats.md</span></div>
+<pre>ทำคลิปตัวเลขสถิติ สี่เหลี่ยมจัตุรัส 1080x1080 ยาว 6 วินาที ชื่อ Composition: Stats
+- หัวข้อ "[ในหนังสือเล่มนี้มี]"
+- ตัวเลข 3 ชุดเรียงแนวตั้ง นับขึ้นจาก 0 ภายใน 1.5 วินาที เริ่มห่างกัน 0.4 วินาที:
+  [33] "[หน้า]" / [10] "[Prompt พร้อมใช้]" / [1] "[Workshop ทำจริง]"
+- ตัวเลขสีเหลือง ตัวใหญ่ หน่วยสีขาวด้านขวา
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p05-stats-t4.5.jpg" alt=""><div class="cap">เฟรมจริง · p05-stats.mp4</div></div>
+  </div>
+  <div class="bp hz">
+    <div class="prompt"><div class="bar"><span><b>06</b> · Intro ช่อง · 16:9</span><span>bonus/p06-intro.md</span></div>
+<pre>ทำ Intro ช่อง แนวนอน 1920x1080 ยาว 6 วินาที ชื่อ Composition: Intro
+- พื้นหลังสีขาว
+- 0–1 วิ: แถบสี [#1B2A4E] และ [#FFC20E] กวาดผ่านจอจากซ้ายไปขวา
+- 1–3 วิ: ชื่อช่อง "[การตลาดไม่มโน]" ปรากฏทีละตัวอักษร (ตัดอักษรไทยด้วย Intl.Segmenter)
+- 3–4 วิ: คำโปรย "[การตลาดที่ทำได้จริง]" เลื่อนขึ้นด้านล่าง
+- 5–6 วิ: ทุกอย่างจางออก
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p06-intro-t4.5.jpg" alt=""><div class="cap">เฟรมจริง · p06-intro.mp4</div></div>
+  </div>
+  <div class="bp ">
+    <div class="prompt"><div class="bar"><span><b>07</b> · คำคม / Quote · 9:16</span><span>bonus/p07-quote.md</span></div>
+<pre>ทำคลิปคำคม แนวตั้ง 1080x1920 ยาว 6 วินาที ชื่อ Composition: Quote
+- พื้นหลัง [#FFC20E] ตัวอักษร [#1B2A4E]
+- เครื่องหมายคำพูดตัวใหญ่ “ เด้งเข้ามุมบนซ้าย
+- ข้อความ "[Prompt ที่ดี เริ่มจาก Storyboard ที่ชัด]" ขึ้นทีละคำ
+- ขีดเส้นสั้นแล้วชื่อผู้พูด "[การตลาดไม่มโน]" จางเข้าตอนท้าย
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p07-quote-t5.5.jpg" alt=""><div class="cap">เฟรมจริง · p07-quote.mp4</div></div>
+  </div>
+  {{F:บทที่ 8 · Bonus: 10 Prompt พร้อมใช้งาน}}
+</section>
+
+<section class="page" id="ch8-3">
+  {{H:<b>บทที่ 8</b> · Bonus: 10 Prompt พร้อมใช้งาน|Prompt 08–10}}
+  <div class="bp ">
+    <div class="prompt"><div class="bar"><span><b>08</b> · ประกาศไลฟ์ · 9:16</span><span>bonus/p08-live.md</span></div>
+<pre>ทำคลิปประกาศไลฟ์ แนวตั้ง 1080x1920 ยาว 6 วินาที ชื่อ Composition: LiveAnnounce
+- พื้นหลังกรมท่า ป้าย "LIVE" สีแดงมีจุดกะพริบ ด้านบน
+- หัวข้อไลฟ์ "[สอนทำ Motion Graphic ด้วย Claude]" เลื่อนขึ้นทีละบรรทัด
+- การ์ดวันเวลา "[วันพุธ]" "[20:00 น.]" พลิกเข้ามา
+- ปุ่ม "[กดแจ้งเตือนไว้เลย]" เต้นเบา ๆ ช่วงท้าย
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p08-live-t5.jpg" alt=""><div class="cap">เฟรมจริง · p08-live.mp4</div></div>
+  </div>
+  <div class="bp ">
+    <div class="prompt"><div class="bar"><span><b>09</b> · สินค้า 3 จุดเด่น · 9:16</span><span>bonus/p09-feature.md</span></div>
+<pre>ทำคลิปแนะนำสินค้า 3 จุดเด่น แนวตั้ง 1080x1920 ยาว 6 วินาที ชื่อ Composition: Features
+- กล่องสินค้าตรงกลาง (ถ้ายังไม่มีรูป ให้ทำเป็นการ์ดสีกรมท่ามีชื่อ "[E-book AI Motion Graphic]")
+- 1.5–4.5 วิ: ป้ายจุดเด่น 3 ป้ายโผล่จากการ์ด มีเส้นโยงไปหาการ์ด ทีละป้าย:
+  "[Prompt คัดลอกได้]" / "[มีไฟล์ MP4 ตัวอย่าง]" / "[แจกฟรี]"
+- 4.5–6 วิ: แถบล่าง "[ดาวน์โหลดฟรีที่เพจ การตลาดไม่มโน]"
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p09-feature-t5.5.jpg" alt=""><div class="cap">เฟรมจริง · p09-feature.mp4</div></div>
+  </div>
+  <div class="bp hz">
+    <div class="prompt"><div class="bar"><span><b>10</b> · ป้ายชื่อผู้พูด · 16:9</span><span>bonus/p10-lower-third.md</span></div>
+<pre>ทำป้ายชื่อผู้พูด (Lower third) แนวนอน 1920x1080 ยาว 6 วินาที ชื่อ Composition: LowerThird
+- พื้นหลังเป็นสีเทาเข้ม (แทนวิดีโอที่จะวางทับภายหลัง)
+- มุมซ้ายล่าง: แถบสีเหลืองยืดออก แล้วกล่องสีกรมท่าเลื่อนตามมา
+- ชื่อ "[ชื่อผู้พูด]" ตัวหนา และตำแหน่ง "[ผู้ก่อตั้ง · การตลาดไม่มโน]" ตัวเล็ก
+- ค้างไว้ แล้วเลื่อนออกทางซ้ายช่วง 5–6 วินาที
+กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
+    <div><img src="../05-assets/frames/bonus/p10-lower-third-t3.jpg" alt=""><div class="cap">เฟรมจริง · p10-lower-third.mp4</div></div>
+  </div>
+  <div class="callout tip"><span class="t">ต่อยอดจาก Prompt เหล่านี้</span>เพิ่มบรรทัดท้าย Prompt ได้ เช่น "ใส่โลโก้จากไฟล์ public/logo.png มุมขวาบน" · "ทำอีกเวอร์ชันขนาด 1080x1080" · "เปลี่ยนสีทั้งหมดเป็น [#HEX] และ [#HEX]"</div>
+  {{F:บทที่ 8 · Bonus: 10 Prompt พร้อมใช้งาน}}
+</section>
+

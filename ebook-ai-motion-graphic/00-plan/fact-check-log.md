@@ -26,3 +26,10 @@
 - ฟอนต์ Prompt ผ่าน `@fontsource/prompt` แสดงภาษาไทยถูกต้อง
 - `Intl.Segmenter('th', {granularity:'grapheme'})` ตัดอักษรไทยถูกต้องในเอฟเฟกต์พิมพ์ดีด
 - ทดสอบบน Linux (คลาวด์) — **ยังไม่ได้ทดสอบบน macOS / Windows ของผู้อ่าน** ต้องทดสอบก่อนเผยแพร่
+
+## เพิ่มเติม 11 ธ.ค. 2026 — การทดสอบจริงระหว่างผลิตฉบับที่ 1
+- `npx create-video@latest --yes --blank my-video` และ `npx remotion skills add` รันผ่าน (ผลลัพธ์จริงใน `05-assets/terminal/`)
+- ตัวเลือก Render ที่อ้างในบทที่ 6 (`--crf`, `--scale`, `--frames`, `--codec=gif`) ทดสอบกับคลิป WS1 ผ่านทุกตัว ตัวเลขขนาดไฟล์ในเล่มคือค่าที่วัดได้
+- Prompt ทุกตัวในเล่ม Render ผ่านบน Linux (Remotion 4.0.549) — **ยังไม่ได้ทดสอบบน macOS/Windows**
+- ภาพหน้าจอ claude.com/pricing, claude.com/download, code.claude.com/docs, nodejs.org ถ่ายจริง 11 ธ.ค. 2026
+- หมายเหตุ: โค้ดของ Prompt ในเล่มเขียนในเซสชันผลิตนี้ ไม่ได้มาจากการพิมพ์ Prompt ในแอป Claude Desktop ของผู้อ่านจริง ผลของผู้อ่านจะต่างในรายละเอียด (เล่มแจ้งไว้ในบทที่ 8)

@@ -1,0 +1,98 @@
+<!-- ============================ บทที่ 6 ============================ -->
+<section class="page" id="ch6">
+  {{H:<b>บทที่ 6</b> · แก้ไขผลงาน แก้ Error และ Export|แก้ Error}}
+  <div class="kicker"><span class="dot"></span>บทที่ 6</div>
+  <h1>แก้ไขผลงาน แก้ Error<br>และ Export MP4</h1>
+  <p class="lead mt">ทุกปัญหาในบทนี้ <mark>เกิดขึ้นจริงระหว่างทำหนังสือเล่มนี้</mark> — เจอแล้วไม่ต้องตกใจ วิธีแก้เกือบทั้งหมดคือ "บอก Claude ให้ชัด"</p>
+
+  <h3>6.1 เมื่อจอ Studio ขึ้น Error</h3>
+  <div class="cols-6040">
+    <figure style="margin-top:0">
+      <div class="shot">
+        <img src="../05-assets/screenshots/remotion-studio-error.png" alt="หน้าจอ Error จริงใน Remotion Studio">
+        <div class="ring" style="left:3.6%;top:5.5%;width:48%;height:14.5%"></div>
+        <div class="pin" style="left:55%;top:13%">1</div>
+        <div class="ring" style="left:3.6%;top:24.4%;width:8.6%;height:8%"></div>
+        <div class="pin" style="left:16%;top:28.5%">2</div>
+        <div class="ring" style="left:3.6%;top:44.6%;width:50%;height:8%"></div>
+        <div class="pin" style="left:57%;top:48.5%">3</div>
+      </div>
+      <figcaption><b>ภาพ 6.1</b>หน้าจอ Error จริง — เกิดจากการลบเครื่องหมาย <code>,</code> ท้ายบรรทัด 21 ของไฟล์ <code>brand.ts</code></figcaption>
+    </figure>
+    <div>
+      <ol class="legend">
+        <li><b>ข้อความ Error</b> — ไม่ต้องเข้าใจ แค่คัดลอกได้</li>
+        <li><b>Copy stack</b> — กดเพื่อคัดลอกรายละเอียดทั้งหมด</li>
+        <li><b>ไฟล์และบรรทัดที่ผิด</b> — <code>brand.ts:22</code></li>
+      </ol>
+      <div class="prompt"><div class="bar"><span><b>PROMPT</b> · แก้ Error</span><span>คัดลอกได้</span></div>
+<pre>Studio ขึ้น Error นี้ ช่วยแก้ให้หน่อย
+และบอกสั้น ๆ ว่าเกิดจากอะไร:
+[วางข้อความ Error ที่คัดลอกมา]</pre></div>
+    </div>
+  </div>
+
+  <h3>6.2 ปัญหาที่เจอจริง และประโยคที่ใช้สั่งแก้</h3>
+  <table>
+    <tr><th style="width:27%">อาการ</th><th style="width:25%">เจอที่ไหน</th><th>พิมพ์บอก Claude ว่า</th></tr>
+    <tr><td>ข้อความกว้างจนเกือบชนขอบจอ</td><td>Workshop 1 รอบแรก</td><td>"วินาทีที่ 0–2 ข้อความกว้างเกือบชนขอบ ให้แยกเป็น 2 บรรทัด"</td></tr>
+    <tr><td>แถบสี/รูปทรงทับตัวหนังสือ</td><td>Workshop 1 รอบแรก</td><td>"แถบเหลืองทับตัวอักษร ให้ย้ายไปด้านหลังและต่ำลง"</td></tr>
+    <tr><td>แก้แล้วบรรทัดตกเป็น 2 บรรทัด</td><td>Workshop 1 รอบสอง</td><td>"ให้ทุกบรรทัดอยู่บรรทัดเดียวเสมอ ลดขนาดตัวอักษรได้"</td></tr>
+    <tr><td>คำไทยถูกตัดกลางคำ</td><td>Bonus 03</td><td>"ขึ้นบรรทัดใหม่หลังคำว่า … เท่านั้น"</td></tr>
+    <tr><td>เนื้อหากองอยู่ครึ่งบนของจอ</td><td>Bonus 01, 04, 07</td><td>"จัดเนื้อหาทั้งหมดให้อยู่กึ่งกลางจอในแนวตั้ง"</td></tr>
+    <tr><td>จอแดงหลังแก้ข้อความเอง</td><td>ภาพ 6.1</td><td>คัดลอก Error ไปวาง แล้วพิมพ์ "แก้ Error นี้"</td></tr>
+    <tr><td>พิมพ์ <code>node -v</code> แล้วไม่รู้จักคำสั่ง</td><td>หลังติดตั้ง Node.js</td><td>ปิดแล้วเปิดเทอร์มินัลใหม่ หรือรีสตาร์ตเครื่อง</td></tr>
+  </table>
+
+  <div class="callout tip"><span class="t">หลักจำ 3 ข้อ</span>1) แก้ทีละเรื่อง แล้วดูทุกฉากใหม่ &nbsp;·&nbsp; 2) บอกเสมอว่าอะไร "ห้ามเปลี่ยน" &nbsp;·&nbsp; 3) ถ้าแก้ 2–3 รอบแล้วยังไม่ได้ ให้พิมพ์ว่า "ย้อนกลับไปเวอร์ชันก่อนหน้า แล้วลองวิธีอื่น"</div>
+  {{F:บทที่ 6 · แก้ไขผลงาน แก้ Error และ Export}}
+</section>
+
+<section class="page" id="ch6-export">
+  {{H:<b>บทที่ 6</b> · แก้ไขผลงาน แก้ Error และ Export|Export MP4}}
+  <div class="kicker"><span class="dot"></span>6.3</div>
+  <h2>Export MP4: คำสั่งเดียว และตัวเลือกที่ควรรู้</h2>
+  <p>คำสั่งพื้นฐานคือ <code>npx remotion render ชื่อComposition ไฟล์ปลายทาง</code> หรือกดปุ่ม Render ใน Studio หรือพิมพ์บอก Claude Code ว่า "Render คลิปนี้เป็น MP4" ก็ได้เหมือนกัน</p>
+  <div class="cmd"><span>TERMINAL</span><code>npx remotion render TextAnimation out/my-clip.mp4</code></div>
+
+  <h3>ตัวเลือกเพิ่มเติม — ทดสอบจริงกับคลิป Workshop 1 (10 วินาที)</h3>
+  <table>
+    <tr><th style="width:30%">เติมท้ายคำสั่ง</th><th>ใช้เมื่อ</th><th style="width:27%">ผลที่วัดได้จริง</th></tr>
+    <tr><td>(ไม่เติมอะไร)</td><td>ใช้งานทั่วไป คุณภาพเต็ม</td><td>1080×1920 · 0.78 MB</td></tr>
+    <tr><td><code>--crf=28</code></td><td>อยากได้ไฟล์เล็กลง (เลขยิ่งมาก ไฟล์ยิ่งเล็ก คุณภาพลดลง)</td><td>1080×1920 · 0.29 MB</td></tr>
+    <tr><td><code>--scale=0.5</code></td><td>ทำไฟล์ตัวอย่างส่งให้ลูกค้าดูเร็ว ๆ</td><td>540×960 · 0.43 MB</td></tr>
+    <tr><td><code>--frames=0-59</code></td><td>Render เฉพาะบางช่วง (เฟรม 0–59 = 2 วินาทีแรก)</td><td>ยาว 2.0 วินาที</td></tr>
+    <tr><td><code>--codec=gif</code></td><td>ต้องการไฟล์ GIF (ควรใช้คู่กับ --scale และ --frames)</td><td>ได้ไฟล์ .gif</td></tr>
+  </table>
+  <p class="small">ขนาดไฟล์ขึ้นกับเนื้อหาในคลิป ตัวเลขด้านบนเป็นผลจากคลิป Workshop 1 เท่านั้น</p>
+
+  <div class="cols mt">
+    <div>
+      <div class="kicker"><span class="dot"></span>6.4</div>
+      <h3 style="margin-top:0">เลือกขนาดคลิปให้ตรงที่โพสต์</h3>
+      <table>
+        <tr><th>สัดส่วน</th><th>ขนาด</th><th>ใช้กับ</th></tr>
+        <tr><td><b>9:16</b></td><td>1080×1920</td><td>TikTok, Reels, Shorts, Story</td></tr>
+        <tr><td><b>1:1</b></td><td>1080×1080</td><td>โพสต์ฟีด</td></tr>
+        <tr><td><b>16:9</b></td><td>1920×1080</td><td>YouTube, งานนำเสนอ, จอทีวี</td></tr>
+      </table>
+      <p class="small">ข้อกำหนดความยาวและขนาดไฟล์ของแต่ละแพลตฟอร์มเปลี่ยนบ่อย ให้ตรวจหน้าช่วยเหลือของแพลตฟอร์มก่อนโพสต์งานสำคัญ</p>
+      <div class="callout tip"><span class="t">อยากได้หลายสัดส่วนจากคลิปเดียว</span>พิมพ์ว่า "ทำ Composition เพิ่มอีกขนาด 1080x1080 ใช้เนื้อหาเดียวกัน จัดวางใหม่ให้พอดีจอ"</div>
+    </div>
+    <div>
+      <div class="kicker"><span class="dot"></span>6.5</div>
+      <h3 style="margin-top:0">เช็กลิสต์ก่อนส่งงานหรือโพสต์</h3>
+      <ul class="check">
+        <li>ดูครบทั้งคลิปแบบปิดเสียง เข้าใจได้ไหม</li>
+        <li>ไม่มีข้อความชิดขอบ โดนตัด หรือซ้อนกัน</li>
+        <li>ภาษาไทย: ไม่มีสระลอย ไม่ตัดคำกลางคำ</li>
+        <li>ขอบบน-ล่างเว้นไว้ ไม่โดนปุ่มของแอปบัง</li>
+        <li>สี ฟอนต์ โลโก้ ตรงแบรนด์</li>
+        <li>ราคา วันที่ เงื่อนไข ถูกต้องตามจริง</li>
+        <li>เปิดไฟล์บนมือถือจริงก่อนโพสต์</li>
+      </ul>
+      <div class="callout"><span class="t">เก็บโปรเจกต์ไว้เสมอ</span>ไฟล์ MP4 แก้ไม่ได้ แต่โฟลเดอร์โปรเจกต์แก้ได้ตลอด เก็บโฟลเดอร์ไว้เป็นเทมเพลตสำหรับคลิปถัดไป</div>
+    </div>
+  </div>
+  {{F:บทที่ 6 · แก้ไขผลงาน แก้ Error และ Export}}
+</section>

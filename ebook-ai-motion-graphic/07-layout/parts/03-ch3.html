@@ -1,0 +1,206 @@
+<!-- ============================ บทที่ 3 ============================ -->
+<section class="page" id="ch3">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|เช็กสเปก}}
+  <div class="kicker"><span class="dot"></span>บทที่ 3</div>
+  <h1>ติดตั้งและเตรียมระบบ<br>ทีละขั้นตอน</h1>
+  <p class="lead mt">ทำครั้งเดียว ใช้ได้กับทุกคลิป — มี 4 อย่างที่ต้องพร้อม: เครื่องผ่านสเปก, Node.js, Claude Desktop และโปรเจกต์ Remotion</p>
+
+  <h3>3.1 เช็กสเปกเครื่องก่อน</h3>
+  <div class="cols-6040">
+    <div>
+      <table>
+        <tr><th style="width:26%"></th><th>Claude Code</th><th>Remotion</th></tr>
+        <tr><td><b>Windows</b></td><td>Windows 10 (1809) ขึ้นไป</td><td>ใช้ได้</td></tr>
+        <tr class="pick"><td><b>Mac</b></td><td>macOS 13 ขึ้นไป</td><td><b>macOS 15 (Sequoia) ขึ้นไป</b></td></tr>
+        <tr><td><b>RAM</b></td><td>4 GB ขึ้นไป</td><td>ยิ่งมากยิ่ง Render เร็ว</td></tr>
+        <tr><td><b>Node.js</b></td><td>ไม่ต้องใช้ ถ้าใช้แอป Desktop</td><td>ต้องมี — เทมเพลตปัจจุบันรองรับเวอร์ชัน 20.19, 22.13 หรือ 24 ขึ้นไป</td></tr>
+        <tr><td><b>อื่น ๆ</b></td><td colspan="2">อินเทอร์เน็ต และพื้นที่ว่างสำหรับติดตั้งโปรแกรม</td></tr>
+      </table>
+      <div class="callout warn"><span class="t">ผู้ใช้ Mac อ่านตรงนี้</span>Mac ที่เป็น macOS 13 หรือ 14 ติดตั้ง Claude Code ได้ แต่ <b>Remotion จะรันไม่ได้</b> ให้อัปเดต macOS เป็นเวอร์ชัน 15 ขึ้นไปก่อน (เมนู Apple → System Settings → General → Software Update)</div>
+    </div>
+    <div>
+      <figure style="margin-top:0">
+        <div class="shot"><img src="../05-assets/screenshots/claude-code-requirements.png" alt=""></div>
+        <figcaption><b>ภาพ 3.1</b>ข้อกำหนดระบบจากเอกสารทางการของ Claude Code (ถ่าย 11 ธ.ค. 2026)</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3>เช็กลิสต์ก่อนไปต่อ</h3>
+  <div class="cols">
+    <ul class="check">
+      <li>ระบบปฏิบัติการผ่านเกณฑ์ในตาราง</li>
+      <li>มีบัญชี Claude แพ็กเกจ Pro ขึ้นไป (บทที่ 2)</li>
+    </ul>
+    <ul class="check">
+      <li>ติดตั้ง Claude Desktop และเข้าสู่ระบบแล้ว</li>
+      <li>รู้วิธีเปิด Terminal (Mac) หรือ PowerShell (Windows)</li>
+    </ul>
+  </div>
+  <div class="callout tip"><span class="t">เปิดเทอร์มินัลอย่างไร</span><b>Mac:</b> กด Command + Space พิมพ์ Terminal แล้วกด Enter · <b>Windows:</b> กดปุ่ม Windows พิมพ์ PowerShell แล้วกด Enter — เราจะใช้แค่ไม่กี่คำสั่ง คัดลอกจากกล่องในเล่มไปวางได้เลย</div>
+  {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
+</section>
+
+<section class="page" id="ch3-node">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Node.js และ Claude Desktop}}
+  <div class="kicker"><span class="dot"></span>3.2</div>
+  <h2>ติดตั้ง Node.js</h2>
+  <p>Node.js คือโปรแกรมพื้นฐานที่ Remotion ใช้ทำงาน ติดตั้งครั้งเดียวแล้วไม่ต้องเปิดใช้เอง</p>
+  <div class="cols-4060">
+    <ol class="steps">
+      <li><b>เปิด nodejs.org/en/download</b></li>
+      <li><b>เลือกเวอร์ชันที่มีป้าย LTS</b><br>หน้าเว็บจะเลือกระบบของคุณให้อัตโนมัติ</li>
+      <li><b>ดาวน์โหลดตัวติดตั้งสำเร็จรูป</b><br>ที่บรรทัด "Or get a prebuilt Node.js for…" แล้วกดติดตั้งตามขั้นตอนจนจบ</li>
+      <li><b>ตรวจว่าติดตั้งสำเร็จ</b><br>เปิดเทอร์มินัลใหม่ แล้วพิมพ์:</li>
+    </ol>
+    <figure style="margin-top:0">
+      <div class="shot">
+        <img src="../05-assets/screenshots/nodejs-download.png" alt="หน้าดาวน์โหลด Node.js" style="max-height:78mm;object-fit:cover;object-position:top">
+        <div class="ring" style="left:11.6%;top:10.6%;width:12.6%;height:6.6%"></div>
+        <div class="pin" style="left:27%;top:14%">2</div>
+        <div class="ring" style="left:.6%;top:80.2%;width:21.5%;height:6.2%"></div>
+        <div class="pin" style="left:26%;top:83.3%">3</div>
+      </div>
+      <figcaption><b>ภาพ 3.2</b>หน้า nodejs.org/en/download ถ่ายเมื่อ 11 ธ.ค. 2026 (ถ่ายจากเครื่อง Linux จึงแสดงคำว่า Linux — เครื่องคุณจะแสดง Windows หรือ macOS)</figcaption>
+    </figure>
+  </div>
+  <div class="cmd"><span>TERMINAL</span><code>node -v</code></div>
+  <p class="small">ถ้าขึ้นเลขเวอร์ชัน เช่น <code>v26.15.0</code> แปลว่าพร้อม ถ้าขึ้นว่าไม่รู้จักคำสั่ง ให้ปิดแล้วเปิดเทอร์มินัลใหม่ หรือรีสตาร์ตเครื่อง 1 ครั้ง</p>
+
+  <div class="rule"></div>
+  <div class="kicker"><span class="dot"></span>3.3</div>
+  <h2>เปิด Claude Code ในแอป Desktop</h2>
+  <div class="cols">
+    <ol class="steps">
+      <li><b>สร้างโฟลเดอร์งาน</b><br>เช่น <code>motion</code> ไว้ใน Documents — โปรเจกต์วิดีโอทั้งหมดจะอยู่ในนี้</li>
+      <li><b>เปิด Claude Desktop → แท็บ Code</b><br>แท็บ Code อยู่ที่แถบด้านข้างของแอป</li>
+      <li><b>เลือกโฟลเดอร์ <code>motion</code></b><br>Claude Code จะทำงานเฉพาะในโฟลเดอร์ที่คุณเลือก และจะขออนุญาตก่อนแก้ไฟล์หรือรันคำสั่ง</li>
+    </ol>
+    <div>
+      <div class="todo" style="height:44mm;flex-direction:column">ภาพหน้าจอ Claude Desktop — แท็บ Code และการเลือกโฟลเดอร์<br><span style="font-weight:400">จะเพิ่มในฉบับอัปเดต (ต้องถ่ายจากแอปที่เข้าสู่ระบบแล้ว)</span></div>
+      <div class="callout" style="font-size:8.6pt"><span class="t">ถนัดเทอร์มินัลมากกว่า?</span>ติดตั้ง Claude Code แบบ CLI ได้ด้วยคำสั่งทางการ — Mac: <code>curl -fsSL https://claude.ai/install.sh | bash</code> · Windows PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code> แล้วพิมพ์ <code>claude</code> ในโฟลเดอร์งาน</div>
+    </div>
+  </div>
+  {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
+</section>
+
+<section class="page" id="ch3-project">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|สร้างโปรเจกต์}}
+  <div class="kicker"><span class="dot"></span>3.4</div>
+  <h2>สร้างโปรเจกต์ Remotion และติดตั้ง Agent Skills</h2>
+  <p>ทำในเทอร์มินัล โดยอยู่ในโฟลเดอร์ <code>motion</code> — หรือจะพิมพ์บอก Claude Code ว่า <mark>"สร้างโปรเจกต์ Remotion แบบ blank ชื่อ my-video แล้วติดตั้ง Remotion skills"</mark> ให้ทำแทนก็ได้</p>
+
+  <div class="cols">
+    <div>
+      <h4>ขั้นที่ 1 — สร้างโปรเจกต์เปล่า</h4>
+      <div class="cmd"><span>TERMINAL</span><code>npx create-video@latest --yes --blank my-video</code></div>
+      <div class="term">
+        <div class="bar"><span>ผลลัพธ์จริง (ย่อ)</span><span>05-assets/terminal/create-video.txt</span></div>
+<pre><span class="p">Welcome to Remotion!</span>
+Installing dependencies...
+added 336 packages in 15s
+<span class="g">Copied to my-video.</span>
+
+Get started by running:
+ cd my-video
+ npm run dev
+
+To render a video, run:
+ npx remotion render
+
+<span class="d">Remotion is free for teams of up to 3.</span></pre>
+      </div>
+      <p class="small">จะได้โฟลเดอร์ <code>my-video</code> ที่มีไฟล์ตั้งต้นครบ</p>
+    </div>
+    <div>
+      <h4>ขั้นที่ 2 — ติดตั้ง Agent Skills</h4>
+      <div class="cmd"><span>TERMINAL</span><code>cd my-video
+npx remotion skills add</code></div>
+      <div class="term">
+        <div class="bar"><span>ผลลัพธ์จริง (ย่อ)</span><span>05-assets/terminal/skills-add.txt</span></div>
+<pre>Source: github.com/remotion-dev/skills
+<span class="g">Found 14 skills</span>
+Installing to: Claude Code
+ ✓ remotion-best-practices
+ ✓ remotion-create
+ ✓ remotion-studio
+ ✓ remotion-render
+ <span class="d">… และอีก 10 รายการ</span>
+<span class="p">Done!</span> Review skills before use;
+they run with full agent permissions.</pre>
+      </div>
+      <p class="small">ถ้ามีคำถามให้เลือก Agent ให้เลือก <b>Claude Code</b></p>
+    </div>
+  </div>
+
+  <div class="cols mt">
+    <div class="callout tip" style="margin:0"><span class="t">Agent Skills คืออะไร</span>คือ "คู่มือการใช้ Remotion" ที่ทีม Remotion เขียนให้ AI อ่าน เมื่อติดตั้งแล้ว Claude Code จะทำคลิปตามแนวปฏิบัติที่ถูกต้อง เช่น ใช้เลขเฟรมคุมแอนิเมชัน โหลดฟอนต์ให้ถูกวิธี</div>
+    <div class="callout" style="margin:0"><span class="t">เปิด Claude Code ที่โฟลเดอร์โปรเจกต์</span>หลังสร้างเสร็จ ให้เปลี่ยนโฟลเดอร์ในแท็บ Code เป็น <code>motion/my-video</code> — Claude จะเห็นทั้งโปรเจกต์และ Skills ที่ติดตั้งไว้</div>
+  </div>
+
+  <h3>ทางเลือก: ใช้โปรเจกต์ตัวอย่างของเล่มนี้</h3>
+  <p>ในชุดไฟล์ประกอบมีโปรเจกต์ที่ทำเสร็จแล้ว เปิดดูและแก้ต่อได้ทันที:</p>
+  <div class="cmd"><span>TERMINAL</span><code>cd 03-source/ws01-text-animation
+npm install
+npx remotion studio</code></div>
+  {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
+</section>
+
+<section class="page" id="ch3-studio">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Remotion Studio}}
+  <div class="kicker"><span class="dot"></span>3.5</div>
+  <h2>ทัวร์หน้าจอ Remotion Studio</h2>
+  <p>Studio คือหน้าดูตัวอย่างคลิปในเบราว์เซอร์ เปิดด้วยคำสั่งด้านล่างในโฟลเดอร์โปรเจกต์ แล้วคลิกลิงก์ที่ขึ้นมา (ปกติคือ <code>http://localhost:3000</code>)</p>
+  <div class="cmd"><span>TERMINAL</span><code>npm run dev</code></div>
+
+  <figure>
+    <div class="shot">
+      <img src="../05-assets/screenshots/remotion-studio-ws01.png" alt="หน้าจอ Remotion Studio">
+      <div class="ring" style="left:.5%;top:10.6%;width:19%;height:4.4%"></div>
+      <div class="pin" style="left:21.5%;top:12.8%">1</div>
+      <div class="ring" style="left:37.4%;top:7.4%;width:21.2%;height:63%"></div>
+      <div class="pin" style="left:60%;top:12%">2</div>
+      <div class="ring" style="left:46.6%;top:71%;width:6.8%;height:5%"></div>
+      <div class="pin" style="left:44.5%;top:73.5%">3</div>
+      <div class="ring" style="left:67%;top:76.6%;width:1.4%;height:23%"></div>
+      <div class="pin" style="left:70.5%;top:82%">4</div>
+      <div class="ring" style="left:76.6%;top:15.6%;width:22.6%;height:6.6%"></div>
+      <div class="pin" style="left:75%;top:23.5%">5</div>
+      <div class="ring" style="left:92.2%;top:71%;width:7.4%;height:5%"></div>
+      <div class="pin" style="left:90%;top:68%">6</div>
+    </div>
+    <figcaption><b>ภาพ 3.3</b>หน้าจอจริงของ Remotion Studio (โปรเจกต์ Workshop 1 หยุดที่วินาทีที่ 6)</figcaption>
+  </figure>
+  <ol class="legend cols" style="gap:0 7mm">
+    <li><b>รายการ Composition</b> — คลิปทั้งหมดในโปรเจกต์ คลิกเพื่อเปิด</li>
+    <li><b>จอตัวอย่าง</b> — อัปเดตเองทุกครั้งที่ไฟล์ถูกแก้</li>
+    <li><b>ปุ่มเล่น / ถอย / เดินหน้าทีละเฟรม</b> — หรือกด Spacebar</li>
+    <li><b>ไทม์ไลน์</b> — แถบสีฟ้าคือฉาก เส้นแดงคือตำแหน่งปัจจุบัน</li>
+    <li><b>ขนาด ความยาว fps</b> — ใช้ตรวจว่าตรงกับที่สั่ง</li>
+    <li><b>ปุ่ม Render</b> — ส่งออกเป็นไฟล์วิดีโอ</li>
+  </ol>
+
+  <div class="rule"></div>
+  <div class="cols">
+    <div>
+      <div class="kicker"><span class="dot"></span>3.6</div>
+      <h3 style="margin-top:0">ทดสอบว่าระบบพร้อม</h3>
+      <p>พิมพ์ใน Claude Code:</p>
+      <div class="prompt"><div class="bar"><span><b>PROMPT</b> · ทดสอบระบบ</span><span>คัดลอกได้</span></div>
+<pre>สร้าง Composition ชื่อ Hello ขนาด 1080x1920 ยาว 3 วินาที
+พื้นหลังสีกรมท่า มีคำว่า "สวัสดี" สีขาวค่อย ๆ จางเข้ากลางจอ
+แล้ว Render เป็น out/hello.mp4</pre></div>
+    </div>
+    <div>
+      <div class="kicker" style="visibility:hidden">.</div>
+      <h3 style="margin-top:0">ผ่าน ถ้า…</h3>
+      <ul class="check">
+        <li>Claude สร้างไฟล์และขออนุญาตก่อนรันคำสั่ง</li>
+        <li>มีไฟล์ <code>out/hello.mp4</code> เกิดขึ้นในโฟลเดอร์โปรเจกต์</li>
+        <li>เปิดไฟล์แล้วเห็นคำว่า "สวัสดี" สระและวรรณยุกต์อยู่ถูกตำแหน่ง</li>
+      </ul>
+      <p class="small">ไม่ผ่าน? คัดลอกข้อความ Error ทั้งหมดส่งให้ Claude Code แล้วดูบทที่ 6</p>
+    </div>
+  </div>
+  {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
+</section>

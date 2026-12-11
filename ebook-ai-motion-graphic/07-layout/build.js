@@ -1,21 +1,62 @@
 // Build: HTML layout → PDF + PNG ต่อหน้า (ใช้ Playwright/Chromium)
-// ใช้งาน: node 07-layout/build.js [ชื่อไฟล์ html ใน 07-layout]  (ค่าเริ่มต้น review-sample.html)
+// ใช้งาน: node 07-layout/build.js [ไฟล์ html ใน 07-layout]   ค่าเริ่มต้น book.html
+//
+// รองรับในไฟล์ html:
+//   <!--include:parts/xx.html-->   รวมไฟล์ย่อย
+//   {{H:ซ้าย|ขวา}}                 หัวกระดาษ
+//   {{F:ข้อความ}}                  ท้ายกระดาษ + เลขหน้าอัตโนมัติ
+//   <span class="pg" data-ref="id">  เลขหน้าสารบัญ เติมจากตำแหน่งจริงของ section#id
 const {chromium} = require('playwright');
 const path = require('path');
 const fs = require('fs');
 
+const expand = (html, dir) =>
+  html
+    .replace(/<!--include:(.+?)-->/g, (_, f) => expand(fs.readFileSync(path.join(dir, f), 'utf8'), dir))
+    .replace(/\{\{H:(.*?)\|(.*?)\}\}/g, '<div class="run-head"><span>$1</span><span>$2</span></div>')
+    .replace(/\{\{F:(.*?)\}\}/g, '<div class="folio"><span>$1</span><span class="num"></span></div>');
+
 (async () => {
-  const name = process.argv[2] || 'review-sample.html';
-  const src = path.resolve(__dirname, name);
+  const name = process.argv[2] || 'book.html';
   const base = path.basename(name, '.html');
   const dist = path.resolve(__dirname, '../08-dist');
   const pngDir = path.join(dist, `${base}-pages`);
+  fs.rmSync(pngDir, {recursive: true, force: true});
   fs.mkdirSync(pngDir, {recursive: true});
+
+  // รวมไฟล์ย่อยเป็นไฟล์เดียว (เก็บไว้ข้างต้นฉบับเพื่อให้ path ของรูป/CSS ถูกต้อง)
+  const built = path.join(__dirname, `_${base}.built.html`);
+  fs.writeFileSync(built, expand(fs.readFileSync(path.join(__dirname, name), 'utf8'), __dirname));
 
   const browser = await chromium.launch();
   const page = await browser.newPage({viewport: {width: 794, height: 1123}, deviceScaleFactor: 2});
-  await page.goto('file://' + src, {waitUntil: 'networkidle'});
+  await page.goto('file://' + built, {waitUntil: 'networkidle'});
   await page.evaluate(() => document.fonts.ready);
+
+  // เติมเลขหน้าสารบัญ + ตรวจหน้าที่เนื้อหาล้น + รูปที่โหลดไม่ขึ้น
+  const report = await page.evaluate(() => {
+    const pages = [...document.querySelectorAll('section.page')];
+    const index = Object.fromEntries(pages.map((p, i) => [p.id, i + 1]));
+    const missingRef = [];
+    document.querySelectorAll('[data-ref]').forEach((el) => {
+      const n = index[el.dataset.ref];
+      if (n) el.textContent = n; else missingRef.push(el.dataset.ref);
+    });
+    const overflow = pages
+      .map((p, i) => {
+        const limit = p.getBoundingClientRect().bottom - 14 * 3.78; // เว้นพื้นที่ท้ายกระดาษ ~14mm
+        let worst = 0;
+        p.querySelectorAll(':scope > *:not(.folio):not(.run-head), :scope > * *').forEach((el) => {
+          if (el.closest('.folio')) return;
+          const b = el.getBoundingClientRect().bottom;
+          if (b - limit > worst) worst = b - limit;
+        });
+        return {page: i + 1, id: p.id, over: Math.round(worst / 3.78)};
+      })
+      .filter((x) => x.over > 0 && x.id !== 'cover' && x.id !== 'back');
+    const broken = [...document.images].filter((im) => !im.naturalWidth).map((im) => im.getAttribute('src'));
+    return {count: pages.length, index, overflow, broken, missingRef};
+  });
 
   await page.pdf({path: path.join(dist, `${base}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true});
 
@@ -26,6 +67,10 @@ const fs = require('fs');
   }
   const cover = await page.$('#cover');
   if (cover) await cover.screenshot({path: path.join(dist, 'cover.png')});
-  console.log(`PDF: ${base}.pdf · ${sections.length} pages`);
   await browser.close();
+
+  console.log(`PDF: 08-dist/${base}.pdf · ${report.count} หน้า`);
+  if (report.overflow.length) console.log('⚠ เนื้อหาล้นหน้า (มม.):', JSON.stringify(report.overflow));
+  if (report.broken.length) console.log('⚠ รูปโหลดไม่ขึ้น:', report.broken);
+  if (report.missingRef.length) console.log('⚠ สารบัญอ้างถึง id ที่ไม่มี:', report.missingRef);
 })();

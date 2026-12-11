@@ -17,7 +17,7 @@
 .ws small{font-size:8.5pt;color:var(--ink-soft)}
 .ws.on{background:var(--navy);border-color:var(--navy)}
 .ws.on span{color:var(--yellow)}.ws.on b{color:#fff}.ws.on small{color:rgba(255,255,255,.75)}
-.ws.flow{background:var(--yellow-soft);border-color:var(--yellow)}
+.ws.wait{background:var(--yellow-soft);border-color:var(--yellow)}
 
 /* ---------- Prompt anatomy ---------- */
 .anat{list-style:none}
@@ -35,3 +35,65 @@
 .assign{background:var(--navy);color:#fff;border-radius:3mm;padding:4.5mm 5.5mm}
 .assign code{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
 .assign b{color:var(--yellow)}
+
+/* ---------- Auto page numbers ---------- */
+body{counter-reset:pg}
+.page{counter-increment:pg}
+.page > .folio .num::after{content:counter(pg)}
+
+/* ---------- Flow diagram ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm;position:relative}
+.flow .node{border:.4mm solid var(--navy);border-radius:3mm;padding:4mm 3.5mm;position:relative;background:#fff;min-height:36mm}
+.flow .node:not(:last-child)::after{content:"";position:absolute;right:-6.2mm;top:50%;width:5mm;height:.5mm;background:var(--navy)}
+.flow .node:not(:last-child)::before{content:"";position:absolute;right:-6.6mm;top:50%;margin-top:-1.2mm;border:1.4mm solid transparent;border-left-color:var(--navy);border-right:0}
+.flow .node .k{font-family:var(--head);font-weight:800;font-size:8pt;color:var(--ink-faint)}
+.flow .node b{display:block;font-family:var(--head);font-weight:800;color:var(--navy);font-size:11.5pt;line-height:1.3;margin:1mm 0}
+.flow .node small{font-size:8.2pt;color:var(--ink-soft);line-height:1.5;display:block}
+.flow .node.y{background:var(--yellow);border-color:var(--yellow)}
+.flow .node.n{background:var(--navy)}
+.flow .node.n b,.flow .node.n small{color:#fff}.flow .node.n .k{color:var(--yellow)}
+
+/* ---------- Gallery of real frames ---------- */
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:3.5mm;align-items:start}
+.gal figure{margin:0}
+.gal img{width:100%;display:block;border-radius:1.6mm;border:.3mm solid var(--line)}
+.gal figcaption{font-size:7.4pt;margin-top:1mm;line-height:1.4}
+.gal .stack{display:flex;flex-direction:column;gap:3mm}
+.gal .wide{grid-column:span 2}
+
+/* ---------- Terminal output (ข้อความจริงจากเทอร์มินัล) ---------- */
+.term{border-radius:3mm;overflow:hidden;margin:3mm 0;border:.3mm solid var(--navy-deep)}
+.term .bar{background:#2A3350;color:#C9D0E4;font-family:var(--mono);font-size:7.4pt;padding:1.4mm 3.5mm;display:flex;justify-content:space-between;white-space:nowrap}
+.term pre{background:var(--navy-deep);color:#E6E9F2;font-family:var(--mono);font-size:7.6pt;line-height:1.6;padding:3mm 3.5mm;white-space:pre-wrap}
+.term pre .p{color:var(--yellow)}
+.term pre .g{color:#9BE3B8}
+.term pre .d{color:#8C96B3}
+
+/* ---------- Command line (คัดลอกได้) ---------- */
+.cmd{display:flex;align-items:stretch;border:.3mm solid var(--navy);border-radius:2mm;overflow:hidden;margin:2mm 0;font-family:var(--mono);font-size:8.4pt}
+.cmd span{background:var(--navy);color:var(--yellow);padding:1.4mm 2.4mm;font-family:var(--head);font-weight:600;font-size:7.4pt;display:flex;align-items:center;white-space:nowrap}
+.cmd code{background:#FBFBFD;border:0;padding:1.6mm 3mm;flex:1;white-space:pre-wrap;font-size:8.4pt}
+
+/* ---------- Plan cards / route cards ---------- */
+.cards{display:grid;gap:4mm}
+.card{border:.3mm solid var(--line);border-radius:3mm;padding:4mm}
+.card h4{margin:0 0 1mm;font-size:11pt}
+.card.pick{border:.6mm solid var(--navy);background:var(--yellow-soft)}
+.card .tag{display:inline-block;margin-bottom:2mm}
+td.yes{color:var(--green);font-weight:700}td.no{color:var(--red);font-weight:700}
+tr.pick td{background:var(--yellow-soft)!important}
+
+/* ---------- Bonus prompt block ---------- */
+.bp{display:grid;grid-template-columns:1fr 24mm;gap:4mm;align-items:start;margin-bottom:4mm;break-inside:avoid}
+.bp.sq{grid-template-columns:1fr 30mm}.bp.hz{grid-template-columns:1fr 44mm}
+.bp .prompt{margin:0}
+.bp .prompt pre{font-size:7.2pt;line-height:1.55;padding:2.6mm 3.4mm}
+.bp img{width:100%;border-radius:1.6mm;border:.3mm solid var(--line);display:block}
+.bp .cap{font-size:7pt;color:var(--ink-faint);margin-top:1mm;line-height:1.35;text-align:center}
+
+/* ---------- Back cover ---------- */
+.back{background:var(--navy);color:#fff}
+.back h1,.back h2,.back h3{color:#fff}
+.back .lead{color:rgba(255,255,255,.8)}
+
+.cols>*,.cols-3>*,.cols-6040>*,.cols-4060>*{min-width:0}

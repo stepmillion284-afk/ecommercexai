@@ -1,0 +1,25 @@
+Welcome to Remotion!
+Installing dependencies...
+
+added 336 packages, and audited 337 packages in 8s
+
+78 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+Copied to my-video2.
+
+Get started by running:
+ cd my-video2
+ npm run dev
+
+To render a video, run:
+ npx remotion render
+
+See the documentation:
+ https://www.remotion.dev/docs
+
+Remotion is free for teams of up to 3.
+Adopting Remotion in your company? Visit https://www.remotion.dev/docs/license/pricing
+

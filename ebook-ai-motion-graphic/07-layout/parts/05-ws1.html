@@ -1,0 +1,344 @@
+<!-- ============================ P17 · CH5 OPENER ============================ -->
+<section class="page" id="ch5">
+  <div class="opener">
+    <div>
+      <div class="kicker"><span class="dot"></span>บทที่ 5</div>
+      <div class="big-num">05<span>.</span></div>
+      <h1>Workshop 1<br>Text Animation</h1>
+      <p class="lead mt">ลงมือทำคลิปแรกตั้งแต่โจทย์จนได้ไฟล์ MP4 — ทุกขั้นในบทนี้ทำและ Render จริง รวมถึงปัญหาที่เจอระหว่างทางและวิธีสั่งแก้</p>
+    </div>
+    <div>
+      <div class="kicker">5 ขั้นของทุก Workshop</div>
+      <div class="flow" style="grid-template-columns:repeat(5,1fr);gap:5mm">
+        <div class="node"><span class="k">ขั้น 1</span><b>โจทย์</b><small>ทำเพื่ออะไร ให้ใครดู</small></div>
+        <div class="node"><span class="k">ขั้น 2</span><b>Storyboard</b><small>วินาทีไหนเห็นอะไร</small></div>
+        <div class="node y"><span class="k">ขั้น 3</span><b>Prompt</b><small>แปลงแผนเป็นคำสั่ง</small></div>
+        <div class="node"><span class="k">ขั้น 4</span><b>ดูผล & สั่งแก้</b><small>วนจนพอใจ</small></div>
+        <div class="node n"><span class="k">ขั้น 5</span><b>Render</b><small>ได้ไฟล์ MP4</small></div>
+      </div>
+      <div class="ws-grid mt">
+        <div class="ws on"><span>WS1 · ในเล่มนี้</span><b>Text Animation</b><small>คลิปโปรโมต E-book แจกฟรี</small></div>
+        <div class="ws"><span>ฉบับอัปเดต</span><b>Product Advertising</b><small>โฆษณาสินค้า</small></div>
+        <div class="ws"><span>ฉบับอัปเดต</span><b>Educational Video</b><small>คลิปสอน 1 ไอเดีย</small></div>
+        <div class="ws"><span>ฉบับอัปเดต</span><b>Product Comparison</b><small>เปรียบเทียบแบบตาราง</small></div>
+        <div class="ws"><span>ฉบับอัปเดต</span><b>Animated Infographic</b><small>ตัวเลขและกราฟเคลื่อนไหว</small></div>
+        <div class="ws wait"><b>ระหว่างรอ</b><small>ลอง 10 Prompt ในบทที่ 8 ซึ่งครอบคลุมรูปแบบเหล่านี้ในเวอร์ชันสั้น</small></div>
+      </div>
+    </div>
+  </div>
+  {{F:บทที่ 5 · Workshop}}
+</section>
+
+<!-- ============================ P18 · WS1 BRIEF ============================ -->
+<section class="page" id="ws1-brief">
+  {{H:<b>บทที่ 5</b> · Workshop 1 — Text Animation|โจทย์}}
+  <div class="kicker"><span class="dot"></span>Workshop 1 · ระดับ: เริ่มต้น</div>
+  <h1>Text Animation</h1>
+  <p class="lead">คลิปตัวหนังสือเคลื่อนไหว 10 วินาที — รูปแบบที่ง่ายที่สุดและใช้บ่อยที่สุด เหมาะกับการเปิดคลิป ประกาศโปรโมชัน หรือโปรโมตสินค้าดิจิทัล</p>
+
+  <div class="cols-6040 mt">
+    <div>
+      <h3>โจทย์ธุรกิจจริง</h3>
+      <p>เพจ <b>การตลาดไม่มโน</b> ต้องการคลิปแนวตั้งสั้น ๆ เพื่อโปรโมต <b>E-book เล่มนี้</b> ที่แจกฟรี ลงใน Reels / TikTok โดยมีเงื่อนไข:</p>
+      <ul class="clean">
+        <li>ดูจบใน 10 วินาที และเข้าใจได้แม้ปิดเสียง</li>
+        <li>ใช้สีแบรนด์ <span class="chip n">กรมท่า #1B2A4E</span> <span class="chip y">เหลือง #FFC20E</span></li>
+        <li>ข้อความหลักต้องไม่ถูกปุ่มของแอปบัง (Safe area)</li>
+        <li>แก้ข้อความเองได้ภายหลังโดยไม่ต้องเขียนโค้ด</li>
+      </ul>
+
+      <h3>สิ่งที่จะได้เรียนรู้</h3>
+      <ol class="steps">
+        <li><b>เขียน Prompt ครั้งแรก</b> ให้ได้คลิปที่ใกล้เคียงตั้งแต่รอบแรก</li>
+        <li><b>ดูผลใน Remotion Studio</b> และจับจุดที่ต้องแก้</li>
+        <li><b>สั่งแก้ 2 รอบ</b> ด้วยสูตร "เวลา + สิ่งที่เห็น + สิ่งที่อยากได้"</li>
+        <li><b>Render เป็น MP4</b> พร้อมโพสต์</li>
+      </ol>
+    </div>
+    <div>
+      <div class="phone"><img src="../05-assets/frames/ws01/final/ws01-t9.3.jpg" alt="เฟรมสุดท้ายของคลิป"></div>
+      <figcaption><b>ภาพ 5.1</b>ผลงานที่จะได้ — เฟรมจริงที่วินาทีที่ 9.3 จากไฟล์ <code>ws01-text-animation-final.mp4</code></figcaption>
+    </div>
+  </div>
+
+  <div class="callout mt">
+    <span class="t">ก่อนเริ่ม ต้องมี</span>
+    ติดตั้งตามบทที่ 3 ครบแล้ว: Claude (แพ็กเกจที่ใช้ Claude Code ได้) · Node.js · โปรเจกต์ Remotion ที่ติดตั้ง Agent Skills แล้ว
+  </div>
+  <h3>ไฟล์ประกอบ Workshop นี้</h3>
+  <table>
+    <tr><th style="width:38%">โฟลเดอร์</th><th>มีอะไร</th></tr>
+    <tr><td><code>02-prompts/ws01-text-animation/</code></td><td>Prompt ทั้ง 3 รอบ คัดลอกไปใช้ได้ทันที</td></tr>
+    <tr><td><code>03-source/ws01-text-animation/</code></td><td>โปรเจกต์ Remotion ที่ได้ + โค้ดทุกเวอร์ชัน (v1, v2, v3)</td></tr>
+    <tr><td><code>05-assets/frames/ws01/</code></td><td>ภาพเฟรมจากวิดีโอจริงทุกเวอร์ชัน</td></tr>
+    <tr><td><code>06-video/</code></td><td>ไฟล์ MP4 ทั้ง 3 เวอร์ชัน และฉบับสุดท้าย</td></tr>
+  </table>
+  {{F:บทที่ 5 · Workshop 1}}
+</section>
+
+<!-- ============================ P19 · STORYBOARD ============================ -->
+<section class="page" id="ws1-board">
+  {{H:<b>บทที่ 5</b> · Workshop 1 — Text Animation|Storyboard}}
+  <div class="kicker"><span class="dot"></span>ขั้นที่ 1</div>
+  <h2>วาง Storyboard ก่อนพิมพ์ Prompt</h2>
+  <p>Storyboard คือการแบ่งคลิปเป็นฉาก ๆ ว่า <mark>วินาทีไหน เห็นอะไร เคลื่อนไหวอย่างไร</mark> — เขียนในกระดาษก็ได้ ยิ่งชัด Claude ยิ่งทำได้ตรง ด้านล่างคือเฟรมจริงจากคลิปที่ได้ เทียบกับแผน 4 ฉาก</p>
+
+  <div class="board mt">
+    <div class="cell"><img src="../05-assets/frames/ws01/final/ws01-t0.3.jpg" alt=""><div class="tc"><span>00:00.3</span>ฉาก 1</div><div class="d">คำแรกเด้งขึ้น คำที่สองตามมา</div></div>
+    <div class="cell"><img src="../05-assets/frames/ws01/final/ws01-t1.0.jpg" alt=""><div class="tc"><span>00:01.0</span>ฉาก 1</div><div class="d">ข้อความรองเลื่อนขึ้น แถบเหลืองปาด</div></div>
+    <div class="cell"><img src="../05-assets/frames/ws01/final/ws01-t2.6.jpg" alt=""><div class="tc"><span>00:02.6</span>ฉาก 2</div><div class="d">กล่องแชตขยายเข้า เริ่มพิมพ์</div></div>
+    <div class="cell"><img src="../05-assets/frames/ws01/final/ws01-t4.0.jpg" alt=""><div class="tc"><span>00:04.0</span>ฉาก 2</div><div class="d">พิมพ์ครบ เคอร์เซอร์กะพริบ</div></div>
+    <div class="cell"><img src="../05-assets/frames/ws01/final/ws01-t5.6.jpg" alt=""><div class="tc"><span>00:05.6</span>ฉาก 3</div><div class="d">หัวข้อขึ้น รายการเริ่มสไลด์</div></div>
+    <div class="cell"><img src="../05-assets/frames/ws01/final/ws01-t7.0.jpg" alt=""><div class="tc"><span>00:07.0</span>ฉาก 3</div><div class="d">ครบ 3 บรรทัด</div></div>
+    <div class="cell"><img src="../05-assets/frames/ws01/final/ws01-t9.3.jpg" alt=""><div class="tc"><span>00:09.3</span>ฉาก 4</div><div class="d">ป้าย "แจกฟรี" เด้ง + ชื่อเพจ</div></div>
+    <div class="cell sb-tpl">
+      <div class="sb-blank"></div><div class="tc"><span>คุณ</span>ลองวาด</div><div class="d">แม่แบบเปล่าอยู่ที่ <code>04-templates/</code></div>
+    </div>
+  </div>
+  <div class="callout tip"><span class="t">เคล็ดลับ: คิดเป็นวินาที ไม่ใช่เป็นเฟรม</span>วิดีโอ 30 fps = 30 ภาพต่อ 1 วินาที คุณสั่ง Claude เป็น "วินาทีที่ 2–5" ได้เลย Claude จะแปลงเป็นเฟรมให้เอง</div>
+  {{F:บทที่ 5 · Workshop 1}}
+</section>
+
+<!-- ============================ P20 · PROMPT 1 ============================ -->
+<section class="page" id="ws1-prompt">
+  {{H:<b>บทที่ 5</b> · Workshop 1 — Text Animation|Prompt}}
+  <div class="kicker"><span class="dot"></span>ขั้นที่ 2</div>
+  <h2>Prompt ครั้งแรก — แปลง Storyboard เป็นคำสั่ง</h2>
+  <div class="cols-6040">
+    <div class="prompt">
+      <div class="bar"><span><b>PROMPT 1</b> · สร้างคลิป</span><span>prompt-01-create.md</span></div>
+<pre>สร้างคลิป Text Animation ด้วย Remotion สำหรับโปรโมต E-book แจกฟรี
+
+[ขนาดและความยาว]
+- แนวตั้ง 1080x1920 (9:16) สำหรับ Reels / TikTok
+- 30 fps ความยาว 10 วินาที
+- ตั้งชื่อ Composition ว่า TextAnimation
+
+[แบรนด์]
+- พื้นหลังสีกรมท่า #1B2A4E ไล่ไปสีเข้ม #0F1830
+- สีเน้นเหลือง #FFC20E ตัวอักษรหลักสีขาว
+- ฟอนต์ Prompt (ติดตั้งผ่าน @fontsource/prompt)
+  น้ำหนัก 400, 600, 800
+
+[ลำดับฉาก]
+1) 0–2 วิ  ข้อความ "ทำคลิปเคลื่อนไหว" เด้งขึ้นทีละคำ
+   แล้วตามด้วย "ไม่ต้องเป็นนักตัดต่อ"
+   มีแถบสีเหลืองปาดใต้ข้อความ
+2) 2–5 วิ  กล่องแชตสีขาว พิมพ์ข้อความ
+   "แค่พิมพ์สั่ง Claude" แบบพิมพ์ดีด พร้อมเคอร์เซอร์กะพริบ
+   (ตัดตัวอักษรไทยด้วย Intl.Segmenter เพื่อไม่ให้
+   สระ/วรรณยุกต์แยกจากพยัญชนะ)
+3) 5–8 วิ  หัวข้อ "ทำได้หลายแบบ" แล้วรายการ 3 บรรทัด
+   สไลด์เข้าทีละบรรทัด: "ตัวหนังสือเคลื่อนไหว" /
+   "โฆษณาสินค้า" / "อินโฟกราฟิก"
+4) 8–10 วิ ป้าย "แจกฟรี" สีเหลือง เด้งด้วย spring
+   ชื่อ "E-book AI Motion Graphic" และชื่อเพจ
+   "การตลาดไม่มโน" ด้านล่าง
+
+[กติกา]
+- ใช้ useCurrentFrame + interpolate / spring เท่านั้น
+  ห้ามใช้ CSS animation
+- เว้นขอบปลอดภัย (safe area) บน-ล่าง อย่างน้อย 200px
+- แยกค่าสีและข้อความไว้ในไฟล์ brand.ts ให้แก้ง่าย
+- เสร็จแล้วบอกคำสั่งเปิด Studio และคำสั่ง Render เป็น MP4</pre>
+    </div>
+    <div>
+      <h3 style="margin-top:0">ผ่าโครงสร้าง Prompt</h3>
+      <ul class="anat">
+        <li><span>1</span><b>เป้าหมาย</b>บรรทัดแรกบอกว่าทำอะไร เพื่ออะไร</li>
+        <li><span>2</span><b>ขนาดและความยาว</b>สัดส่วนจอ, fps, กี่วินาที</li>
+        <li><span>3</span><b>แบรนด์</b>รหัสสี ฟอนต์ — ใส่เป็นรหัส HEX เสมอ</li>
+        <li><span>4</span><b>ลำดับฉาก</b>คัดลอกมาจาก Storyboard ได้เลย</li>
+        <li><span>5</span><b>กติกา</b>สิ่งที่ "ต้อง" และ "ห้าม" ทำ</li>
+        <li><span>6</span><b>สิ่งที่ต้องส่งมอบ</b>บอกให้ Claude สรุปคำสั่งให้ด้วย</li>
+      </ul>
+      <div class="callout tip"><span class="t">ทำไมต้องบอก Intl.Segmenter?</span>ภาษาไทยมีสระบน-ล่างและวรรณยุกต์ ถ้าตัดทีละ "ตัวอักษร" แบบปกติ เอฟเฟกต์พิมพ์ดีดจะโชว์ไม้เอกลอย ๆ ก่อนพยัญชนะ บรรทัดนี้ทำให้ตัดเป็น "ตัวที่มองเห็น" ถูกต้อง</div>
+      <div class="callout"><span class="t">ห้าม CSS animation เพราะอะไร?</span>Remotion เรนเดอร์ทีละเฟรม แอนิเมชันต้องคำนวณจากเลขเฟรมเท่านั้น ไม่อย่างนั้นวิดีโอที่ได้จะกระตุกหรือนิ่ง</div>
+    </div>
+  </div>
+  {{F:บทที่ 5 · Workshop 1}}
+</section>
+
+<!-- ============================ P21 · RUN + STUDIO ============================ -->
+<section class="page" id="ws1-run">
+  {{H:<b>บทที่ 5</b> · Workshop 1 — Text Animation|ดูผลใน Studio}}
+  <div class="kicker"><span class="dot"></span>ขั้นที่ 3</div>
+  <h2>ส่ง Prompt แล้วเปิดดูผลใน Remotion Studio</h2>
+  <div class="cols">
+    <ol class="steps">
+      <li><b>เปิดโฟลเดอร์โปรเจกต์ใน Claude Code</b><br>วาง Prompt 1 แล้วกด Enter — Claude จะสร้างไฟล์ <code>brand.ts</code>, <code>TextAnimation.tsx</code>, <code>Root.tsx</code> และถามอนุญาตก่อนแก้ไฟล์ ให้กดอนุญาต</li>
+      <li><b>เปิด Studio เพื่อดูตัวอย่าง</b><br>ในโปรเจกต์ตัวอย่างใช้คำสั่ง <code>npx remotion studio</code> (ถ้าสร้างจากเทมเพลตใช้ <code>npm run dev</code>) แล้วเปิดลิงก์ที่ขึ้นในเบราว์เซอร์</li>
+    </ol>
+    <div class="todo" style="height:34mm">ภาพหน้าจอ Claude Code ขณะรับ Prompt 1<br><span style="font-weight:400">จะเพิ่มในฉบับอัปเดต</span></div>
+  </div>
+
+  <figure class="mt">
+    <div class="shot">
+      <img src="../05-assets/screenshots/remotion-studio-ws01.png" alt="หน้าจอ Remotion Studio">
+      <div class="ring" style="left:.5%;top:10.6%;width:19%;height:4.4%"></div>
+      <div class="pin" style="left:21.5%;top:12.8%">1</div>
+      <div class="ring" style="left:37.4%;top:7.4%;width:21.2%;height:63%"></div>
+      <div class="pin" style="left:60%;top:12%">2</div>
+      <div class="ring" style="left:46.6%;top:71%;width:6.8%;height:5%"></div>
+      <div class="pin" style="left:44.5%;top:73.5%">3</div>
+      <div class="ring" style="left:67%;top:76.6%;width:1.4%;height:23%"></div>
+      <div class="pin" style="left:70.5%;top:82%">4</div>
+      <div class="ring" style="left:76.6%;top:15.6%;width:22.6%;height:6.6%"></div>
+      <div class="pin" style="left:75%;top:23.5%">5</div>
+      <div class="ring" style="left:92.2%;top:71%;width:7.4%;height:5%"></div>
+      <div class="pin" style="left:90%;top:68%">6</div>
+    </div>
+    <figcaption><b>ภาพ 5.2</b>หน้าจอจริงของ Remotion Studio ขณะเปิดโปรเจกต์ Workshop 1 (คำอธิบายหมายเลขแบบละเอียดอยู่ในบทที่ 3)</figcaption>
+  </figure>
+  <ol class="legend cols" style="gap:0 7mm">
+    <li><b>รายการ Composition</b> — คลิกชื่อ <code>TextAnimation</code></li>
+    <li><b>จอตัวอย่าง</b> — เห็นผลทันทีทุกครั้งที่ไฟล์ถูกแก้</li>
+    <li><b>ปุ่มเล่น</b> — หรือกด Spacebar</li>
+    <li><b>หัวอ่านไทม์ไลน์</b> — ลากเพื่อดูทีละช่วง ดูเวลาที่มุมซ้าย</li>
+    <li><b>ขนาด / ความยาว / fps</b> — เช็กว่าตรงกับที่สั่ง</li>
+    <li><b>Render</b> — ส่งออก MP4 จาก Studio ได้ด้วย (ขั้นที่ 5)</li>
+  </ol>
+  {{F:บทที่ 5 · Workshop 1}}
+</section>
+
+<!-- ============================ P22 · REVISE 1 ============================ -->
+<section class="page" id="ws1-rev1">
+  {{H:<b>บทที่ 5</b> · Workshop 1 — Text Animation|สั่งแก้รอบที่ 1}}
+  <div class="kicker"><span class="dot"></span>ขั้นที่ 4 · รอบที่ 1</div>
+  <h2>ดูให้ครบทุกฉาก แล้วจดจุดที่ต้องแก้</h2>
+  <p>ผลรอบแรก (v1) ใช้งานได้แล้ว แต่เมื่อไล่ดูทีละวินาทีจะพบ 2 ปัญหาจริง — ปัญหาแบบนี้ <mark>เจอเป็นปกติ</mark> ไม่ได้แปลว่า Prompt ผิด</p>
+
+  <div class="cols mt" style="grid-template-columns:11fr 9fr">
+    <div class="cols" style="gap:4mm">
+      <figure style="margin:0">
+        <div class="shot phone-s"><img src="../05-assets/frames/ws01/v1/t0.5.jpg" alt=""><div class="ring" style="left:1%;top:40.5%;width:98%;height:10%"></div><div class="pin" style="left:84%;top:35%">A</div></div>
+        <figcaption><b>v1 · 00:00.5</b>A — "ทำคลิปเคลื่อนไหว" กว้างจนเกือบชนขอบจอ</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div class="shot phone-s"><img src="../05-assets/frames/ws01/v1/t1.5.jpg" alt=""><div class="ring" style="left:14%;top:51%;width:72%;height:9%"></div><div class="pin" style="left:84%;top:64%">B</div></div>
+        <figcaption><b>v1 · 00:01.5</b>B — แถบเหลืองทับขอบล่างของตัวหนังสือ</figcaption>
+      </figure>
+    </div>
+    <div class="prompt" style="margin-top:0">
+      <div class="bar"><span><b>PROMPT 2</b> · สั่งแก้</span><span>prompt-02-revise.md</span></div>
+<pre>แก้คลิป TextAnimation 4 จุด:
+1) วินาทีที่ 0–2: คำว่า "ทำคลิป" และ "เคลื่อนไหว" กว้างจนเกือบชนขอบจอ ให้แยกเป็น 2 บรรทัด จัดกึ่งกลาง และยังเด้งขึ้นทีละคำเหมือนเดิม
+2) วินาทีที่ 0–2: "ไม่ต้องเป็นนักตัดต่อ" ขยายใหญ่ขึ้นประมาณ 20% และแถบสีเหลืองทับตัวหนังสือ ให้ย้ายไปอยู่ด้านหลังและต่ำลงจนไม่ทับตัวอักษร
+3) วินาทีที่ 5–8: รายการ 3 บรรทัด ให้มีจุดวงกลมสีเหลืองนำหน้าแต่ละบรรทัด
+4) วินาทีที่ 8–10: เพิ่มข้อความเล็ก "ลิงก์รับฟรีอยู่ในคอมเมนต์" ใต้ชื่อเพจ
+ห้ามเปลี่ยนจังหวะเวลาและสีของฉากอื่น</pre>
+    </div>
+  </div>
+
+  <h3>สูตรสั่งแก้ 4 ส่วน</h3>
+  <table>
+    <tr><th style="width:22%">ส่วน</th><th>ตัวอย่างจาก Prompt 2</th><th style="width:30%">ถ้าไม่ใส่จะเกิดอะไร</th></tr>
+    <tr><td><b>ช่วงเวลา</b></td><td>"วินาทีที่ 0–2"</td><td>Claude ต้องเดาว่าหมายถึงฉากไหน</td></tr>
+    <tr><td><b>สิ่งที่เห็น</b></td><td>"กว้างจนเกือบชนขอบจอ"</td><td>แก้ผิดจุด หรือแก้เกินจำเป็น</td></tr>
+    <tr><td><b>สิ่งที่อยากได้</b></td><td>"แยกเป็น 2 บรรทัด จัดกึ่งกลาง"</td><td>ได้วิธีแก้ที่ไม่ตรงใจ</td></tr>
+    <tr><td><b>ห้ามเปลี่ยน</b></td><td>"ห้ามเปลี่ยนจังหวะเวลาและสีของฉากอื่น"</td><td>ฉากที่ดีอยู่แล้วอาจถูกแก้ไปด้วย</td></tr>
+  </table>
+  <div class="callout warn mt"><span class="t">3 แบบที่ทำให้สั่งแก้ไม่ได้ผล</span>
+    1) "ทำให้สวยขึ้น" — กว้างเกินไป Claude ไม่รู้ว่าสวยแบบไหน &nbsp;·&nbsp; 2) แก้ 10 จุดในครั้งเดียว — ตรวจยาก พังแล้วหาไม่เจอว่าจุดไหน &nbsp;·&nbsp; 3) ไม่บอกสิ่งที่ห้ามเปลี่ยน — ฉากที่ดีอยู่แล้วถูกแก้ตาม</div>
+  {{F:บทที่ 5 · Workshop 1}}
+</section>
+
+<!-- ============================ P23 · REVISE 2 + CODE ============================ -->
+<section class="page" id="ws1-rev2">
+  {{H:<b>บทที่ 5</b> · Workshop 1 — Text Animation|สั่งแก้รอบที่ 2}}
+  <div class="kicker"><span class="dot"></span>ขั้นที่ 4 · รอบที่ 2</div>
+  <h2>แก้จุดหนึ่ง อาจกระทบอีกจุด</h2>
+  <p>หลังแก้รอบแรก ปัญหา A และ B หายไป แต่การ <b>เพิ่มจุดนำหน้า</b> ทำให้บรรทัดแรกของรายการยาวเกินจนตกบรรทัด — นี่คือเหตุผลที่ต้อง <mark>ดูทุกฉากใหม่หลังแก้ทุกครั้ง</mark></p>
+
+  <div class="cols mt" style="grid-template-columns:11fr 9fr">
+    <div class="cols" style="gap:4mm">
+      <figure style="margin:0">
+        <div class="shot phone-s"><img src="../05-assets/frames/ws01/v2/t6.5.jpg" alt=""><div class="ring" style="left:5%;top:38.5%;width:62%;height:14%"></div><div class="pin" style="left:74%;top:45%">C</div></div>
+        <figcaption><b>v2 · 00:06.5</b>C — ตกเป็น 2 บรรทัด</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div class="shot phone-s"><img src="../05-assets/frames/ws01/v3/t6.5.jpg" alt=""></div>
+        <figcaption><b>v3 · 00:06.5</b>แก้แล้ว</figcaption>
+      </figure>
+    </div>
+    <div>
+      <div class="prompt" style="margin-top:0">
+        <div class="bar"><span><b>PROMPT 3</b> · แก้ต่อ</span><span>prompt-03-fix.md</span></div>
+<pre>วินาทีที่ 5–8 บรรทัด "ตัวหนังสือเคลื่อนไหว" ตกเป็น 2 บรรทัดหลังเพิ่มจุดนำหน้า
+ให้ทุกบรรทัดในรายการอยู่บรรทัดเดียวเสมอ (ลดขนาดตัวอักษรลงเล็กน้อยได้)
+ห้ามเปลี่ยนส่วนอื่น</pre>
+      </div>
+      <div class="callout ok"><span class="t">ผลรอบที่ 3 (v3) — ใช้เป็นเวอร์ชันสุดท้าย</span>Claude ลดขนาดตัวอักษรของรายการจาก 92 เป็น 84 และสั่งห้ามตัดบรรทัด ทุกบรรทัดอยู่บรรทัดเดียว ฉากอื่นไม่เปลี่ยน</div>
+      <div class="callout"><span class="t">บทเรียน</span>สั่งแก้ทีละน้อย และดูทุกฉากใหม่หลังแก้ทุกครั้ง — Workshop นี้ใช้ 3 Prompt ได้คลิปที่พร้อมโพสต์</div>
+    </div>
+  </div>
+
+  <h3>อยากแก้ข้อความเอง? เปิดไฟล์นี้ไฟล์เดียว</h3>
+  <div class="cols" style="align-items:start">
+<pre class="code"><span class="c">// src/brand.ts — แก้ข้อความทั้งคลิปได้ที่นี่</span>
+<span class="k">export const</span> COPY = {
+  hookWords: [<span class="s">'ทำคลิป'</span>, <span class="s">'เคลื่อนไหว'</span>],
+  hookSub: <span class="s">'ไม่ต้องเป็นนักตัดต่อ'</span>,
+<span class="hl">  chat: <span class="s">'แค่พิมพ์สั่ง Claude'</span>,</span>
+  listTitle: <span class="s">'ทำได้หลายแบบ'</span>,
+  list: [<span class="s">'ตัวหนังสือเคลื่อนไหว'</span>,
+         <span class="s">'โฆษณาสินค้า'</span>, <span class="s">'อินโฟกราฟิก'</span>],
+  badge: <span class="s">'แจกฟรี'</span>,
+  title: <span class="s">'E-book AI Motion Graphic'</span>,
+  page: <span class="s">'การตลาดไม่มโน'</span>,
+  ctaNote: <span class="s">'ลิงก์รับฟรีอยู่ในคอมเมนต์'</span>,
+};</pre>
+    <div>
+      <p>เพราะ Prompt 1 สั่งให้ <b>"แยกค่าสีและข้อความไว้ใน brand.ts"</b> คุณจึงแก้ข้อความเองได้โดยไม่ต้องอ่านโค้ดส่วนอื่น เช่น เปลี่ยนบรรทัดที่ไฮไลต์เป็นชื่อสินค้าของคุณ แล้วกด Save — Studio อัปเดตทันที</p>
+      <div class="callout warn"><span class="t">ระวัง</span>แก้เฉพาะข้อความในเครื่องหมาย <code>' '</code> ห้ามลบจุลภาค <code>,</code> ท้ายบรรทัด ถ้าจอ Studio ขึ้นสีแดง ให้คัดลอกข้อความ Error ทั้งหมดไปวางใน Claude Code แล้วพิมพ์ว่า "แก้ Error นี้"</div>
+      <p class="small">ไฟล์ของทั้ง 3 เวอร์ชันเก็บไว้ที่ <code>03-source/ws01-text-animation/versions/</code> เปิดเทียบได้ว่า Claude แก้ตรงไหน</p>
+    </div>
+  </div>
+  {{F:บทที่ 5 · Workshop 1}}
+</section>
+
+<!-- ============================ P24 · RENDER + CHECKLIST ============================ -->
+<section class="page" id="ws1-render">
+  {{H:<b>บทที่ 5</b> · Workshop 1 — Text Animation|Render MP4}}
+  <div class="kicker"><span class="dot"></span>ขั้นที่ 5</div>
+  <h2>Render เป็นไฟล์ MP4</h2>
+  <div class="cols-6040">
+    <div>
+      <p>พิมพ์คำสั่งนี้ในโฟลเดอร์โปรเจกต์ (หรือกดปุ่ม <b>Render</b> ใน Studio — หมายเลข 6 ในภาพ 5.2)</p>
+      <div class="prompt">
+        <div class="bar"><span><b>TERMINAL</b> · คำสั่ง Render</span><span>คัดลอกได้</span></div>
+<pre>npx remotion render TextAnimation out/ws01-text-animation.mp4</pre>
+      </div>
+      <p class="small">หรือจะพิมพ์บอก Claude Code ว่า "Render คลิป TextAnimation เป็น MP4" ก็ได้ — Claude จะรันคำสั่งให้</p>
+
+      <h3>ผลลัพธ์จริงของ Workshop นี้</h3>
+      <table>
+        <tr><th>รายการ</th><th>ค่า</th></tr>
+        <tr><td>ขนาด</td><td>1080 × 1920 (9:16)</td></tr>
+        <tr><td>ความยาว / fps</td><td>10.0 วินาที / 30 fps</td></tr>
+        <tr><td>Codec</td><td>H.264 (เปิดได้บนมือถือทุกรุ่น)</td></tr>
+        <tr><td>ขนาดไฟล์</td><td>ประมาณ 0.8 MB</td></tr>
+        <tr><td>จำนวนรอบสั่งแก้</td><td>2 รอบ (v1 → v2 → v3)</td></tr>
+      </table>
+      <p class="small mt">ไฟล์: <code>06-video/ws01-text-animation-final.mp4</code> และเวอร์ชันระหว่างทาง v1, v2 ไว้เทียบ</p>
+    </div>
+    <div>
+      <div class="phone" style="width:62%;margin:0 auto"><img src="../05-assets/frames/ws01/final/ws01-t7.0.jpg" alt=""></div>
+      <figcaption style="text-align:center"><b>ดูคลิปจริง</b>เปิดไฟล์ <code>06-video/ws01-text-animation-final.mp4</code> ในชุดไฟล์ประกอบ</figcaption>
+      <h3>เช็กลิสต์ก่อนโพสต์</h3>
+      <ul class="check">
+        <li>ดูครบทั้ง 10 วินาทีแบบปิดเสียง</li>
+        <li>ไม่มีข้อความชิดขอบหรือโดนตัด</li>
+        <li>ตัวอักษรไทยไม่มีสระลอย</li>
+        <li>สีตรงแบรนด์</li>
+        <li>เปิดไฟล์บนมือถือได้จริง</li>
+      </ul>
+    </div>
+  </div>
+  <div class="assign mt">
+    <div class="kicker" style="color:var(--yellow)"><span class="dot"></span>การบ้าน 10 นาที</div>
+    <p style="margin:0">เปิด <code>brand.ts</code> แล้วเปลี่ยนข้อความทั้งหมดเป็น <b>โปรโมชันร้านของคุณเอง</b> เปลี่ยนสี 2 สีเป็นสีแบรนด์ของคุณ แล้ว Render ใหม่ — คุณจะได้คลิปของตัวเองโดยไม่ต้องเขียน Prompt ใหม่เลย</p>
+  </div>
+  {{F:บทที่ 5 · Workshop 1}}
+</section>
+

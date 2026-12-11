@@ -14,7 +14,7 @@ const expand = (html, dir) =>
   html
     .replace(/<!--include:(.+?)-->/g, (_, f) => expand(fs.readFileSync(path.join(dir, f), 'utf8'), dir))
     .replace(/\{\{H:(.*?)\|(.*?)\}\}/g, '<div class="run-head"><span>$1</span><span>$2</span></div>')
-    .replace(/\{\{F:(.*?)\}\}/g, '<div class="folio"><span>$1</span><span class="num"></span></div>');
+    .replace(/\{\{F:(.*?)\}\}/g, '<div class="folio"><span class="brand"><img src="../05-assets/logo-transparent-navy.png" alt="การตลาดไม่มโน">$1</span><span class="num"></span></div>');
 
 // แถบ Workflow บนหัวทุกหน้า: บอกภาพรวมทั้งเล่มและตำแหน่งปัจจุบัน
 const STAGES = ['รู้จัก', 'สมัคร Claude', 'ติดตั้ง', 'เขียน Prompt', 'Workshop', 'แก้ไข & Export', 'ประยุกต์ใช้', 'Bonus'];

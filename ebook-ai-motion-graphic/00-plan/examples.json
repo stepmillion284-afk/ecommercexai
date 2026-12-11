@@ -1,0 +1,7 @@
+{
+  "_note": "คลิปตัวอย่างจากครีเอเตอร์อื่น — ใส่เฉพาะลิงก์โพสต์ต้นฉบับบนช่องของเจ้าของ + เครดิต ห้ามดาวน์โหลดมาอัปโหลดใหม่หรือตัดภาพมาลงเล่ม. รายการที่ confirmed=true เท่านั้นที่จะถูกพิมพ์ลงเล่ม (ต้องเปิดดูคลิปจริงก่อนยืนยัน). page = id ของหน้าที่จะแสดง",
+  "examples": [
+    {"title": "Remotion Showcase", "credit": "remotion.dev (ทางการ)", "what": "รวมผลงานวิดีโอที่สร้างด้วย Remotion", "url": "https://www.remotion.dev/showcase", "page": "ch1-gallery", "confirmed": true},
+    {"title": "Vox-Style Motion Graphics ด้วย Claude Code + Remotion", "credit": "YouTube (ต้องยืนยันชื่อช่อง)", "what": "คลิปอธิบายแบบมีเสียงบรรยาย", "url": "https://www.youtube.com/watch?v=7wuYBfE131U", "page": "ch1-gallery", "confirmed": false}
+  ]
+}

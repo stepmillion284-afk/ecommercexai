@@ -28,6 +28,7 @@ npx remotion studio
 npx remotion render TextAnimation out/ws01-text-animation.mp4
 
 # Build หนังสือ → 08-dist/ (ต้องมี Playwright)
+python3 07-layout/make-examples.py   # สร้าง QR คลิปตัวอย่างจาก 00-plan/examples.json (ต้องมี pip install segno)
 NODE_PATH=$(npm root -g) node 07-layout/build.js book.html
 
 # 10 Bonus Prompt + คลิปทดสอบ: Render ทั้งหมด
@@ -59,4 +60,5 @@ bash 08-dist/make-zip.sh
 1. ถ่ายภาพหน้าจอ 2 ภาพที่ขาด (ต้องใช้แอป Claude Desktop ที่เข้าสู่ระบบแล้ว)
 2. ทำ Workshop 2–5 ทีละบท (ต้องมีสินค้า/หัวข้อ/ตัวเลขจริง) — ใส่เป็น `07-layout/parts/05-wsN.html` แล้วเพิ่มใน `book.html`
 3. ตัดสินใจเรื่อง Google Form (ตอนนี้แบบสอบถามให้ตอบทางข้อความเพจ — ดู `00-plan/survey.md`)
-4. อัปโหลดคลิปตัวอย่าง 3–5 คลิป แล้วส่งลิงก์มาทำ QR ใส่หน้าแกลเลอรี (หน้า 7)
+4. คัดคลิปตัวอย่างจากครีเอเตอร์อื่น: ใส่ลิงก์โพสต์ต้นฉบับ + เครดิตใน `00-plan/examples.json` (ตั้ง `confirmed: true` หลังเปิดดูจริง) ระบุ `page` เป็น id ของหน้า แล้วใส่ `<!--include:parts/_examples-<page>.html-->` ในหน้านั้น
+5. โลโก้ไม่มีพื้นหลัง: `05-assets/logo-transparent-navy.png` (พื้นขาว) และ `logo-transparent-white.png` (พื้นเข้ม)

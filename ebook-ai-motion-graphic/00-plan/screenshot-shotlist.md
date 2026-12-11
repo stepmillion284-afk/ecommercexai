@@ -7,7 +7,7 @@
 | หน้า | ภาพ | จุดที่ต้องชี้ | ชื่อไฟล์ |
 |---|---|---|---|
 | 14 | Claude Desktop — แท็บ Code และการเลือกโฟลเดอร์ | แท็บ Code, ปุ่มเลือกโฟลเดอร์ | `claude-desktop-code-tab.png` |
-| 22 | Claude Code ขณะรับ Prompt 1 ของ WS1 และขออนุญาตแก้ไฟล์ | ช่องพิมพ์, ปุ่มอนุญาต | `claude-code-ws01-prompt1.png` |
+| 23 | Claude Code ขณะรับ Prompt 1 ของ WS1 และขออนุญาตแก้ไฟล์ | ช่องพิมพ์, ปุ่มอนุญาต | `claude-code-ws01-prompt1.png` |
 
 เสริม (ไม่บังคับ): หน้าเลือกแพ็กเกจที่แสดงราคาท้องถิ่นจริง, หน้า Node.js บน Windows/macOS แทนภาพ Linux หน้า 12
 

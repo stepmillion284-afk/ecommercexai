@@ -1,9 +1,16 @@
-# Prompt ทดสอบระบบ (บทที่ 3.7)
+# Prompt ทดสอบระบบ (บทที่ 3 ขั้นที่ 6)
 
 ```
 สร้าง Composition ชื่อ Hello ขนาด 1080x1920 ยาว 3 วินาที
 พื้นหลังสีกรมท่า มีคำว่า "สวัสดี" สีขาวค่อย ๆ จางเข้ากลางจอ
-แล้ว Render เป็น out/hello.mp4
+เสร็จแล้วเปิด Remotion Studio ให้ฉันดูตัวอย่าง
 ```
 
-ผลทดสอบ: `06-video/bonus/ch03-hello.mp4` · โค้ด `03-source/bonus-prompts/src/Hello.tsx`
+จากนั้น:
+
+```
+Render คลิป Hello เป็นไฟล์ out/hello.mp4
+เสร็จแล้วบอกตำแหน่งไฟล์ และเปิดโฟลเดอร์นั้นให้ด้วย
+```
+
+ผลทดสอบ (Render ด้วยคำสั่งบน Linux): `06-video/bonus/ch03-hello.mp4` · โค้ด `03-source/bonus-prompts/src/Hello.tsx`

@@ -121,3 +121,56 @@
   {{F:บทที่ 8 · Bonus: 10 Prompt พร้อมใช้งาน}}
 </section>
 
+
+<!-- ============================ ภาคเสริม A ============================ -->
+<section class="page" id="appx">
+  {{H:<b>AI Motion Graphic</b> · คู่มือสร้างคลิปเคลื่อนไหวด้วย Claude|ภาคเสริม A}}
+  <div class="kicker"><span class="dot"></span>ภาคเสริม A · Advanced</div>
+  <h1 style="font-size:22pt">คำสั่ง Terminal สำหรับคนที่ถนัด</h1>
+  <p style="margin:1mm 0 2mm"><b>มือใหม่ข้ามหน้านี้ได้ทั้งหน้า</b> — ทุกอย่างในหน้านี้เส้นทางหลักให้ Claude ทำแทนแล้ว หน้านี้สำหรับคนที่อยากพิมพ์คำสั่งเอง คำสั่งทุกชุดรันผ่านบน Linux ด้วย Remotion 4.0.549</p>
+  <div class="cols">
+    <div>
+      <h4 style="margin-top:0">เปิดเทอร์มินัล</h4>
+      <p class="small"><b>Windows:</b> กดปุ่ม Windows → พิมพ์ <code>PowerShell</code> → Enter &nbsp; <b>Mac:</b> Command + Space → พิมพ์ <code>Terminal</code> → Enter<br>วางคำสั่ง (Windows: คลิกขวา · Mac: Command + V) แล้วกด Enter รอจนมีบรรทัดว่างให้พิมพ์ต่อ</p>
+      <h4>ตรวจ Node.js</h4>
+      <div class="cmd"><span>TERMINAL</span><code>node -v</code></div>
+      <p class="small">ต้องขึ้นเลขเวอร์ชัน เทมเพลตปัจจุบันรองรับ 20.19, 22.13 หรือ 24 ขึ้นไป · ถ้าไม่รู้จักคำสั่ง ให้เปิดเทอร์มินัลหน้าต่างใหม่หรือรีสตาร์ตเครื่อง</p>
+      <h4>สร้างโปรเจกต์ + ติดตั้ง Agent Skills</h4>
+      <div class="cmd"><span>TERMINAL</span><code>cd Documents/motion
+npx create-video@latest --yes --blank my-video
+cd my-video
+npx remotion skills add</code></div>
+      <h4>เปิด Studio</h4>
+      <div class="cmd"><span>TERMINAL</span><code>npm run dev</code></div>
+      <p class="small">แล้วเปิดลิงก์ที่ขึ้น (ปกติ <code>http://localhost:3000</code>) · โปรเจกต์ตัวอย่างในชุดไฟล์ใช้ <code>npm install</code> ตามด้วย <code>npx remotion studio</code></p>
+      <h4>ติดตั้ง Claude Code แบบ CLI (แทนแอป Desktop)</h4>
+      <p class="small">Mac: <code>curl -fsSL https://claude.ai/install.sh | bash</code><br>Windows PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code><br>แล้วพิมพ์ <code>claude</code> ในโฟลเดอร์โปรเจกต์ — คำสั่งจาก<a class="lk" href="https://code.claude.com/docs">เอกสารทางการ</a> เล่มนี้ไม่ได้ทดสอบบน Mac/Windows</p>
+    </div>
+    <div>
+      <h4 style="margin-top:0">Render</h4>
+      <div class="cmd"><span>TERMINAL</span><code>npx remotion render TextAnimation out/my-clip.mp4</code></div>
+      <p class="small">รูปแบบ: <code>npx remotion render ชื่อComposition ไฟล์ปลายทาง</code></p>
+      <h4>ตัวเลือกเพิ่มเติม — ทดสอบกับคลิป Workshop 1 (10 วินาที)</h4>
+      <table class="tight">
+        <tr><th style="width:31%">เติมท้ายคำสั่ง</th><th>ใช้เมื่อ</th><th style="width:27%">ผลที่วัดได้</th></tr>
+        <tr><td>(ไม่เติม)</td><td>ใช้งานทั่วไป</td><td>1080×1920 · 0.78 MB</td></tr>
+        <tr><td><code>--crf=28</code></td><td>อยากได้ไฟล์เล็กลง (เลขมาก ไฟล์เล็ก คุณภาพลด)</td><td>0.29 MB</td></tr>
+        <tr><td><code>--scale=0.5</code></td><td>ไฟล์ตัวอย่างส่งให้ดูเร็ว ๆ</td><td>540×960 · 0.43 MB</td></tr>
+        <tr><td><code>--frames=0-59</code></td><td>Render เฉพาะ 2 วินาทีแรก</td><td>ยาว 2.0 วินาที</td></tr>
+        <tr><td><code>--codec=gif</code></td><td>ต้องการ GIF (ใช้คู่กับ --scale และ --frames)</td><td>ได้ไฟล์ .gif</td></tr>
+      </table>
+      <p class="small">ขนาดไฟล์ขึ้นกับเนื้อหาในคลิป ตัวเลขนี้เป็นผลจากคลิป Workshop 1 เท่านั้น</p>
+      <h4>Render แบบปิดเพลง (Workshop 2)</h4>
+      <div class="cmd"><span>TERMINAL</span><code>npx remotion render ProductAd out/ad-nomusic.mp4 --props='{"music":false}'</code></div>
+      <p class="small">รูปแบบเครื่องหมายคำพูดนี้ใช้กับ Mac/Linux — บน Windows PowerShell อาจต้องเขียนต่างกัน ให้ถาม Claude</p>
+      <h4>เอกสารทางการ</h4>
+      <ul class="clean small">
+        <li>Remotion: <a class="lk" href="https://remotion.dev/docs">remotion.dev/docs</a> · ใบอนุญาต <a class="lk" href="https://remotion.dev/license">remotion.dev/license</a></li>
+        <li>Claude Code Desktop: <a class="lk" href="https://code.claude.com/docs/en/desktop-quickstart">code.claude.com/docs/en/desktop-quickstart</a></li>
+        <li>ศูนย์ช่วยเหลือ Claude: <a class="lk" href="https://support.claude.com">support.claude.com</a></li>
+        <li>Node.js: <a class="lk" href="https://nodejs.org/en/download">nodejs.org/en/download</a></li>
+      </ul>
+    </div>
+  </div>
+  {{F:ภาคเสริม A}}
+</section>

@@ -10,23 +10,42 @@ const {chromium} = require('playwright');
 const path = require('path');
 const fs = require('fs');
 
+const LINKS = JSON.parse(fs.readFileSync(path.join(__dirname, '../00-plan/links.json'), 'utf8'));
+// {{SHOT:S06|คำอธิบาย|สูง mm}} → ภาพหน้าจอจริงจากเจ้าของโปรเจกต์ (05-assets/screenshots/owner/S06.png)
+// ถ้ายังไม่มีไฟล์ จะแสดงกรอบแดงพร้อมรหัสภาพ เพื่อไม่ต้องสร้างภาพปลอม
+const SHOT_MISSING = [];
+function shot(_, id, desc, h) {
+  const f = path.join(__dirname, '..', '05-assets', 'screenshots', 'owner', id + '.png');
+  if (fs.existsSync(f)) return `<figure class="owner-shot"><div class="shot"><img src="../05-assets/screenshots/owner/${id}.png" alt=""></div><figcaption><b>ภาพ ${id}</b>${desc}</figcaption></figure>`;
+  SHOT_MISSING.push(id);
+  return `<div class="todo shot-todo" style="height:${h}mm"><b>รอภาพหน้าจอจริง ${id}</b><span>${desc}</span></div>`;
+}
+// {{QR:key|หัวข้อ|คำอธิบาย}} → การ์ด QR + ลิงก์กดได้ ถ้ายังไม่มี URL แสดงกล่องรอลิงก์ (นับเป็น Placeholder)
+const qr = (_, key, title, desc) => {
+  const url = LINKS[key];
+  if (!url) return `<div class="todo qr-todo"><b>${title}</b><span>รอลิงก์จากผู้จัดทำ</span></div>`;
+  return `<a class="qrcard" href="${url}"><img src="../05-assets/qr/link-${key}.png" alt="QR"><span><b>${title}</b>${desc}<u>${url.replace(/^https?:\/\/(www\.)?/, '')}</u></span></a>`;
+};
+
 const expand = (html, dir) =>
   html
     .replace(/<!--include:(.+?)-->/g, (_, f) => expand(fs.readFileSync(path.join(dir, f), 'utf8'), dir))
+    .replace(/\{\{QR:(.*?)\|(.*?)\|(.*?)\}\}/g, qr)
+    .replace(/\{\{SHOT:(.*?)\|(.*?)\|(.*?)\}\}/g, shot)
     .replace(/\{\{H:(.*?)\|(.*?)\}\}/g, '<div class="run-head"><span>$1</span><span>$2</span></div>')
     .replace(/\{\{F:(.*?)\}\}/g, '<div class="folio"><span class="brand"><img src="../05-assets/logo-transparent-navy.png" alt="การตลาดไม่มโน">$1</span><span class="num"></span></div>');
 
 // แถบ Workflow บนหัวทุกหน้า: บอกภาพรวมทั้งเล่มและตำแหน่งปัจจุบัน
 const STAGES = ['รู้จัก', 'สมัคร Claude', 'ติดตั้ง', 'เขียน Prompt', 'Workshop', 'แก้ไข & Export', 'ประยุกต์ใช้', 'Bonus'];
 const WS_STEPS = ['โจทย์', 'Storyboard', 'Prompt', 'ดูผล & สั่งแก้', 'Render MP4'];
-const WS_PAGE = {brief: 1, board: 2, prompt: 3, run: 4, rev1: 4, rev2: 4, render: 5};
+const WS_PAGE = {brief: 1, prep: 1, board: 2, prompt: 3, run: 4, rev1: 4, rev2: 4, fix: 4, between: 4, audio: 4, render: 5, swap: 5};
 const road = (html) =>
   html.replace(/(<section class="page" id="([^"]+)">\s*)<div class="run-head">.*?<\/div>/g, (m, open, id) => {
     const ch = id.match(/^ch(\d)/);
     const ws = id.match(/^ws(\d)-(\w+)/);
     const cur = ch ? +ch[1] : ws ? 5 : 0;
     if (!cur) return m;
-    const chips = STAGES.map((t, i) => `<span class="${i + 1 < cur ? 'done' : i + 1 === cur ? 'on' : ''}"><i>${i + 1}</i>${t}</span>`).join('');
+    const chips = STAGES.map((t, i) => `<a href="#ch${i + 1}" class="${i + 1 < cur ? 'done' : i + 1 === cur ? 'on' : ''}"><i>${i + 1}</i>${t}</a>`).join('');
     let sub = '';
     if (ws) {
       const st = WS_PAGE[ws[2]] || 0;
@@ -90,6 +109,7 @@ const road = (html) =>
 
   console.log(`PDF: 08-dist/${base}.pdf · ${report.count} หน้า`);
   if (report.overflow.length) console.log('⚠ เนื้อหาล้นหน้า (มม.):', JSON.stringify(report.overflow));
+  if (SHOT_MISSING.length) console.log('• ช่องรอภาพหน้าจอจริง:', SHOT_MISSING.join(' '));
   if (report.broken.length) console.log('⚠ รูปโหลดไม่ขึ้น:', report.broken);
   if (report.missingRef.length) console.log('⚠ สารบัญอ้างถึง id ที่ไม่มี:', report.missingRef);
 })();

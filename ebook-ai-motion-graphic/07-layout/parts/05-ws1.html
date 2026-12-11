@@ -4,8 +4,8 @@
     <div>
       <div class="kicker"><span class="dot"></span>บทที่ 5</div>
       <div class="big-num">05<span>.</span></div>
-      <h1>Workshop 1<br>Text Animation</h1>
-      <p class="lead mt">ลงมือทำคลิปแรกตั้งแต่โจทย์จนได้ไฟล์ MP4 — ทุกขั้นในบทนี้ทำและ Render จริง รวมถึงปัญหาที่เจอระหว่างทางและวิธีสั่งแก้</p>
+      <h1>Workshop<br>ลงมือทำจริง</h1>
+      <p class="lead mt">ทำคลิป 2 แบบตั้งแต่โจทย์จนได้ไฟล์ MP4 — Workshop 1 คลิปตัวหนังสือ และ Workshop 2 โฆษณาสินค้าจากรูปจริง ทุกคลิป Render จริง รวมถึงปัญหาที่เจอระหว่างทางและประโยคที่ใช้สั่งแก้</p>
     </div>
     <div>
       <div class="kicker">5 ขั้นของทุก Workshop</div>
@@ -18,7 +18,7 @@
       </div>
       <div class="ws-grid mt">
         <div class="ws on"><span>WS1 · ในเล่มนี้</span><b>Text Animation</b><small>คลิปโปรโมต E-book แจกฟรี</small></div>
-        <div class="ws"><span>ฉบับอัปเดต</span><b>Product Advertising</b><small>โฆษณาสินค้า</small></div>
+        <div class="ws on"><span>WS2 · ในเล่มนี้</span><b>Product Advertising</b><small>โฆษณาสินค้าจากรูปจริง + เพลง</small></div>
         <div class="ws"><span>ฉบับอัปเดต</span><b>Educational Video</b><small>คลิปสอน 1 ไอเดีย</small></div>
         <div class="ws"><span>ฉบับอัปเดต</span><b>Product Comparison</b><small>เปรียบเทียบแบบตาราง</small></div>
         <div class="ws"><span>ฉบับอัปเดต</span><b>Animated Infographic</b><small>ตัวเลขและกราฟเคลื่อนไหว</small></div>
@@ -70,8 +70,7 @@
     <tr><th style="width:38%">โฟลเดอร์</th><th>มีอะไร</th></tr>
     <tr><td><code>02-prompts/ws01-text-animation/</code></td><td>Prompt ทั้ง 3 รอบ คัดลอกไปใช้ได้ทันที</td></tr>
     <tr><td><code>03-source/ws01-text-animation/</code></td><td>โปรเจกต์ Remotion ที่ได้ + โค้ดทุกเวอร์ชัน (v1, v2, v3)</td></tr>
-    <tr><td><code>05-assets/frames/ws01/</code></td><td>ภาพเฟรมจากวิดีโอจริงทุกเวอร์ชัน</td></tr>
-    <tr><td><code>06-video/</code></td><td>ไฟล์ MP4 ทั้ง 3 เวอร์ชัน และฉบับสุดท้าย</td></tr>
+    <tr><td><code>06-video/</code></td><td>ไฟล์ <code>ws01-text-animation-v1 / v2 / v3 / final.mp4</code></td></tr>
   </table>
   {{F:บทที่ 5 · Workshop 1}}
 </section>
@@ -166,10 +165,14 @@
   <h2>ส่ง Prompt แล้วเปิดดูผลใน Remotion Studio</h2>
   <div class="cols">
     <ol class="steps">
-      <li><b>เปิดโฟลเดอร์โปรเจกต์ใน Claude Code</b><br>วาง Prompt 1 แล้วกด Enter — Claude จะสร้างไฟล์ <code>brand.ts</code>, <code>TextAnimation.tsx</code>, <code>Root.tsx</code> และถามอนุญาตก่อนแก้ไฟล์ ให้กดอนุญาต</li>
-      <li><b>เปิด Studio เพื่อดูตัวอย่าง</b><br>ในโปรเจกต์ตัวอย่างใช้คำสั่ง <code>npx remotion studio</code> (ถ้าสร้างจากเทมเพลตใช้ <code>npm run dev</code>) แล้วเปิดลิงก์ที่ขึ้นในเบราว์เซอร์</li>
+      <li><b>วาง Prompt 1 ในแท็บ Code</b> (โฟลเดอร์ <code>my-video</code>) แล้วกด Enter<br>Claude จะสร้างไฟล์ <code>brand.ts</code>, <code>TextAnimation.tsx</code> และแก้ <code>Root.tsx</code> ในโหมด Manual จะมีกล่องขออนุญาตหลายครั้ง ให้อ่านแล้วกดอนุญาต</li>
+      <li><b>รอจน Claude สรุปว่าเสร็จ</b><br>ถ้าข้อความหยุดนิ่งและมีกล่องรออนุญาตค้างอยู่ แปลว่ารอคุณกด</li>
+      <li><b>พิมพ์ต่อ: "เปิด Remotion Studio ให้ดู"</b><br>แล้วดูในแผงพรีวิวหรือเบราว์เซอร์ คลิกชื่อ <code>TextAnimation</code> (หมายเลข 1)</li>
     </ol>
-    <div class="todo" style="height:34mm">ภาพหน้าจอ Claude Code ขณะรับ Prompt 1<br><span style="font-weight:400">จะเพิ่มในฉบับอัปเดต</span></div>
+    <div>
+      {{SHOT:S09|แท็บ Code ขณะวาง Prompt 1 และ Claude กำลังสร้างไฟล์ — ชี้ช่องพิมพ์และรายการไฟล์ที่ถูกสร้าง|26}}
+      <div class="callout" style="margin:0;font-size:8.8pt"><span class="t">ผลของคุณจะไม่เหมือนในเล่มเป๊ะ</span>Claude เขียนโค้ดใหม่ทุกครั้ง ตำแหน่งและจังหวะอาจต่างเล็กน้อย ถือว่าปกติ ให้เช็กแค่ว่า ขนาด สี ฟอนต์ ข้อความ และลำดับฉาก ตรงกับ Prompt</div>
+    </div>
   </div>
 
   <figure class="mt">
@@ -273,7 +276,7 @@
     </div>
   </div>
 
-  <h3>อยากแก้ข้อความเอง? เปิดไฟล์นี้ไฟล์เดียว</h3>
+  <h3>เปลี่ยนข้อความ: สั่ง Claude (ง่ายสุด) หรือแก้ไฟล์เอง</h3>
   <div class="cols" style="align-items:start">
 <pre class="code"><span class="c">// src/brand.ts — แก้ข้อความทั้งคลิปได้ที่นี่</span>
 <span class="k">export const</span> COPY = {
@@ -289,11 +292,53 @@
   ctaNote: <span class="s">'ลิงก์รับฟรีอยู่ในคอมเมนต์'</span>,
 };</pre>
     <div>
-      <p>เพราะ Prompt 1 สั่งให้ <b>"แยกค่าสีและข้อความไว้ใน brand.ts"</b> คุณจึงแก้ข้อความเองได้โดยไม่ต้องอ่านโค้ดส่วนอื่น เช่น เปลี่ยนบรรทัดที่ไฮไลต์เป็นชื่อสินค้าของคุณ แล้วกด Save — Studio อัปเดตทันที</p>
-      <div class="callout warn"><span class="t">ระวัง</span>แก้เฉพาะข้อความในเครื่องหมาย <code>' '</code> ห้ามลบจุลภาค <code>,</code> ท้ายบรรทัด ถ้าจอ Studio ขึ้นสีแดง ให้คัดลอกข้อความ Error ทั้งหมดไปวางใน Claude Code แล้วพิมพ์ว่า "แก้ Error นี้"</div>
-      <p class="small">ไฟล์ของทั้ง 3 เวอร์ชันเก็บไว้ที่ <code>03-source/ws01-text-animation/versions/</code> เปิดเทียบได้ว่า Claude แก้ตรงไหน</p>
+      <p style="margin-top:0"><b>วิธีที่ 1 — สั่ง Claude:</b> พิมพ์ในแท็บ Code เช่น <mark>"เปลี่ยนข้อความในกล่องแชตเป็น 'แค่พิมพ์สั่ง ก็ได้คลิป' ห้ามเปลี่ยนอย่างอื่น"</mark> ไม่ต้องเปิดไฟล์ใดเลย</p>
+      <p><b>วิธีที่ 2 — แก้เอง:</b> เพราะ Prompt 1 สั่งให้แยกข้อความไว้ใน <code>brand.ts</code> ข้อความทั้งคลิปจึงอยู่ในไฟล์เดียว (ด้านซ้าย) เปิดด้วย Notepad หรือ TextEdit แก้บรรทัดที่ไฮไลต์แล้วกด Save — Studio อัปเดตเอง</p>
+      <div class="callout warn"><span class="t">ถ้าแก้เอง</span>แก้เฉพาะข้อความในเครื่องหมาย <code>' '</code> ห้ามลบจุลภาค <code>,</code> ท้ายบรรทัด ถ้าจอ Studio ขึ้นสีแดง ให้คัดลอกข้อความ Error ทั้งหมดไปวางใน Claude Code แล้วพิมพ์ว่า "แก้ Error นี้"</div>
+      
     </div>
   </div>
+  {{F:บทที่ 5 · Workshop 1}}
+</section>
+
+<section class="page" id="ws1-between">
+  {{H:<b>บทที่ 5</b> · Workshop 1 — Text Animation|ระหว่างทาง}}
+  <div class="kicker"><span class="dot"></span>ขั้นที่ 4 · ระหว่างทาง</div>
+  <h2>4 เรื่องที่มือใหม่ถามบ่อยระหว่างทำ</h2>
+  <div class="cols">
+    <div>
+      <h4 style="margin-top:0">① Claude ทำเสร็จแล้ว ต้องกดอะไรต่อ</h4>
+      <table class="tight">
+        <tr><th style="width:44%">สิ่งที่เห็น</th><th>ทำต่อ</th></tr>
+        <tr><td>กล่องขออนุญาตค้างอยู่</td><td>อ่านแล้วกดอนุญาต</td></tr>
+        <tr><td>Claude สรุปว่าสร้าง/แก้ไฟล์แล้ว</td><td>สลับไปดู Studio เล่นคลิปตั้งแต่ต้นจนจบ</td></tr>
+        <tr><td>Studio ยังเป็นภาพเดิม</td><td>กดรีเฟรชหน้าเบราว์เซอร์ 1 ครั้ง</td></tr>
+        <tr><td>Studio ขึ้นจอแดง</td><td>คัดลอก Error ไปวางในแท็บ Code</td></tr>
+        <tr><td>ไม่แน่ใจว่าเสร็จหรือยัง</td><td>พิมพ์ถามว่า "ตอนนี้เสร็จหรือยัง ต้องทำอะไรต่อ"</td></tr>
+      </table>
+
+      <h4>② ผลไม่เหมือนในหนังสือ</h4>
+      <p class="small">เป็นเรื่องปกติ ให้เทียบกับ <b>Prompt</b> ไม่ใช่เทียบกับภาพในเล่ม ถ้าต่างจาก Prompt ให้สั่งแก้ด้วยสูตร 4 ส่วน ถ้าอยากได้เหมือนเล่มทุกจุด เปิดโปรเจกต์สำเร็จรูปในชุดไฟล์ <code>03-source/ws01-text-animation</code> แทนได้ (หน้า <span class="pg" data-ref="files"></span>)</p>
+    </div>
+    <div>
+      <h4 style="margin-top:0">③ สำรองโปรเจกต์ก่อนสั่งแก้ครั้งใหญ่</h4>
+      <ol class="steps">
+        <li>เปิดโฟลเดอร์ <code>Documents/motion</code></li>
+        <li>คลิกขวาที่โฟลเดอร์ <code>my-video</code> → Copy แล้ว Paste ในที่เดิม</li>
+        <li>เปลี่ยนชื่อสำเนาเป็น <code>my-video-สำรอง-วันที่</code></li>
+      </ol>
+      <p class="small">หรือพิมพ์บอก Claude: <mark>"ก่อนแก้ ช่วยคัดลอกไฟล์ในโฟลเดอร์ src ไปเก็บไว้ที่ versions/v1"</mark> — โปรเจกต์ตัวอย่างในชุดไฟล์เก็บทุกรอบไว้แบบนี้ ถ้าแก้แล้วแย่ลง ให้สั่งว่า "นำไฟล์จาก versions/v1 กลับมาใช้" อย่าพึ่งปุ่มย้อนกลับของแอปอย่างเดียว</p>
+
+      <h4>④ ปิดเครื่องแล้ว วันถัดไปกลับมาทำต่ออย่างไร</h4>
+      <ol class="steps">
+        <li>เปิดแอป Claude → แท็บ Code</li>
+        <li>เลือกโฟลเดอร์ <code>motion/my-video</code> โฟลเดอร์เดิม (Open folder…) หรือกดเซสชันเดิมในรายการด้านข้าง</li>
+        <li>พิมพ์: <mark>"เปิด Remotion Studio ให้ดูคลิป TextAnimation"</mark></li>
+      </ol>
+      <p class="small">ไฟล์ทั้งหมดอยู่ในโฟลเดอร์บนเครื่องคุณ ไม่หายเมื่อปิดแอป สิ่งที่ต้องเปิดใหม่มีแค่ Studio ซึ่ง Claude เปิดให้ได้</p>
+    </div>
+  </div>
+  <div class="callout tip"><span class="t">จำประโยคนี้ไว้</span>เมื่อไม่รู้ว่าต้องทำอะไร ให้พิมพ์ในแท็บ Code ว่า <b>"ฉันเป็นมือใหม่ ตอนนี้อยู่ขั้นไหน และต้องกดอะไรต่อ"</b> — Claude เห็นไฟล์ในโปรเจกต์และตอบตามสถานะจริงได้</div>
   {{F:บทที่ 5 · Workshop 1}}
 </section>
 
@@ -304,19 +349,24 @@
   <h2>Render เป็นไฟล์ MP4</h2>
   <div class="cols-6040">
     <div>
-      <p>พิมพ์คำสั่งนี้ในโฟลเดอร์โปรเจกต์ (หรือกดปุ่ม <b>Render</b> ใน Studio — หมายเลข 6 ในภาพ 5.2)</p>
-      <div class="prompt">
-        <div class="bar"><span><b>TERMINAL</b> · คำสั่ง Render</span><span>คัดลอกได้</span></div>
-<pre>npx remotion render TextAnimation out/ws01-text-animation.mp4</pre>
+      <p style="margin-top:0">พิมพ์ในแท็บ Code:</p>
+      <div class="prompt" style="margin-top:0">
+        <div class="bar"><span><b>PROMPT</b> · Render</span><span>คัดลอกได้</span></div>
+<pre>Render คลิป TextAnimation เป็นไฟล์ out/ws01-text-animation.mp4
+เสร็จแล้วบอกตำแหน่งไฟล์ และเปิดโฟลเดอร์นั้นให้ด้วย</pre>
       </div>
-      <p class="small">หรือจะพิมพ์บอก Claude Code ว่า "Render คลิป TextAnimation เป็น MP4" ก็ได้ — Claude จะรันคำสั่งให้</p>
+      <ol class="steps">
+        <li><b>กดอนุญาต</b> เมื่อ Claude ขอรันคำสั่ง render แล้วรอ — คลิป 10 วินาทีใช้เวลาไม่นาน ขึ้นกับความเร็วเครื่อง</li>
+        <li><b>เปิดไฟล์</b> — เข้าโฟลเดอร์ <code>my-video/out</code> ดับเบิลคลิก <code>ws01-text-animation.mp4</code></li>
+      </ol>
+      <p class="small">อยากกดปุ่ม Render ใน Studio เอง ดูภาพขั้นตอนหน้า <span class="pg" data-ref="ch6-export"></span> · หาไฟล์ไม่เจอหรือ Render ไม่ผ่าน ดูหน้า <span class="pg" data-ref="ch6-fix"></span></p>
 
       <h3>ผลลัพธ์จริงของ Workshop นี้</h3>
       <table>
         <tr><th>รายการ</th><th>ค่า</th></tr>
         <tr><td>ขนาด</td><td>1080 × 1920 (9:16)</td></tr>
         <tr><td>ความยาว / fps</td><td>10.0 วินาที / 30 fps</td></tr>
-        <tr><td>Codec</td><td>H.264 (เปิดได้บนมือถือทุกรุ่น)</td></tr>
+        <tr><td>Codec</td><td>H.264 ในไฟล์ .mp4 (รูปแบบที่อุปกรณ์และแอปโซเชียลส่วนใหญ่รองรับ)</td></tr>
         <tr><td>ขนาดไฟล์</td><td>ประมาณ 0.8 MB</td></tr>
         <tr><td>จำนวนรอบสั่งแก้</td><td>2 รอบ (v1 → v2 → v3)</td></tr>
       </table>
@@ -337,7 +387,7 @@
   </div>
   <div class="assign mt">
     <div class="kicker" style="color:var(--yellow)"><span class="dot"></span>การบ้าน 10 นาที</div>
-    <p style="margin:0">เปิด <code>brand.ts</code> แล้วเปลี่ยนข้อความทั้งหมดเป็น <b>โปรโมชันร้านของคุณเอง</b> เปลี่ยนสี 2 สีเป็นสีแบรนด์ของคุณ แล้ว Render ใหม่ — คุณจะได้คลิปของตัวเองโดยไม่ต้องเขียน Prompt ใหม่เลย</p>
+    <p style="margin:0">พิมพ์บอก Claude ให้เปลี่ยนข้อความทั้งหมดเป็น <b>โปรโมชันร้านของคุณเอง</b> และเปลี่ยนสี 2 สีเป็นสีแบรนด์ของคุณ (บอกเป็นรหัส HEX) แล้ว Render ใหม่ — คุณจะได้คลิปของตัวเองโดยไม่ต้องเขียน Prompt ยาวใหม่</p>
   </div>
   {{F:บทที่ 5 · Workshop 1}}
 </section>

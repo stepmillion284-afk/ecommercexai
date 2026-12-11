@@ -2,7 +2,7 @@
 <section class="page cover" id="cover">
   <div class="cv-top">
     <span class="cv-free">E-BOOK แจกฟรี</span>
-    <span class="cv-ed">ฉบับมือใหม่ · ฉบับที่ 1 · ธ.ค. 2026</span>
+    <span class="cv-ed">ฉบับมือใหม่ · เวอร์ชัน 1.1 · ธ.ค. 2026</span>
   </div>
 
   <div class="cv-title">
@@ -26,9 +26,9 @@
   </div>
 
   <div class="cv-feats">
-    <div><b>1</b><span>Workshop เต็ม<br>ทำตามได้ทีละขั้น</span></div>
+    <div><b>2</b><span>Workshop เต็ม<br>ทำตามได้ทีละขั้น</span></div>
     <div><b>10</b><span>Prompt<br>พร้อมคัดลอก</span></div>
-    <div><b>11</b><span>คลิป MP4<br>ตัวอย่างผลลัพธ์จริง</span></div>
+    <div><b>18</b><span>คลิป MP4<br>ตัวอย่างผลลัพธ์จริง</span></div>
   </div>
 
   <div class="cv-timeline">
@@ -52,7 +52,7 @@
       <h2 style="font-size:20pt">AI Motion Graphic</h2>
       <p class="lead" style="font-size:11.5pt">คู่มือสร้างคลิปเคลื่อนไหวด้วย Claude ฉบับมือใหม่</p>
       <table class="mt" style="font-size:9.4pt">
-        <tr><td style="width:32%"><b>ฉบับ</b></td><td>ฉบับที่ 1 · ธันวาคม 2026 — มี Workshop 1 (Text Animation) ครบทุกขั้น Workshop อื่นจะทยอยเพิ่มในฉบับอัปเดต</td></tr>
+        <tr><td style="width:32%"><b>ฉบับ</b></td><td>เวอร์ชัน 1.1 · ธันวาคม 2026 — มี Workshop 1 (Text Animation) และ Workshop 2 (โฆษณาสินค้า) ครบทุกขั้น Workshop อื่นจะทยอยเพิ่มในฉบับอัปเดต</td></tr>
         <tr><td><b>ผู้จัดทำ</b></td><td>การตลาดไม่มโน / Stepmillion</td></tr>
         <tr><td><b>ราคา</b></td><td>แจกฟรี ห้ามจำหน่าย — ส่งต่อทั้งไฟล์ได้โดยไม่ดัดแปลง</td></tr>
         <tr><td><b>วันที่ตรวจข้อมูล</b></td><td>ราคา แพ็กเกจ และขั้นตอนติดตั้ง ตรวจจากหน้าทางการเมื่อ 9–11 ธ.ค. 2026</td></tr>
@@ -61,9 +61,9 @@
       <h3>วิธีผลิตหนังสือเล่มนี้</h3>
       <ul class="clean">
         <li>คลิปตัวอย่างทุกคลิปในเล่ม <b>สร้างและ Render จริง</b> ด้วย Claude Code + Remotion ภาพประกอบคลิปทั้งหมดเป็นเฟรมที่ดึงจากไฟล์ MP4 จริง</li>
-        <li>ภาพหน้าจอทุกภาพถ่ายจากหน้าเว็บหรือโปรแกรมจริง ไม่มีการสร้างภาพหน้าจอจำลอง จุดใดที่ยังไม่มีภาพจริงจะแสดงเป็นกรอบประสีแดงไว้ชัดเจน</li>
+        <li>ภาพหน้าจอทุกภาพถ่ายจากหน้าเว็บหรือโปรแกรมจริง ภาพที่เป็น <b>แผนผังตำแหน่งปุ่ม</b> จะเขียนกำกับว่าไม่ใช่ภาพหน้าจอ จุดใดที่ยังไม่มีภาพจริงจะแสดงเป็นกรอบประสีแดงพร้อมรหัสภาพ</li>
         <li>เนื้อหา โค้ด และการจัดหน้า จัดทำโดยใช้ Claude เป็นผู้ช่วย และตรวจทานโดยผู้จัดทำ</li>
-        <li>ทดสอบ Render บน Linux ด้วย Node.js 22 และ Remotion 4.0.549 — ขั้นตอนบน macOS / Windows อ้างอิงจากเอกสารทางการ</li>
+        <li>คลิปทั้งหมด Render ด้วยคำสั่ง Remotion บน Linux (Node.js 22, Remotion 4.0.549) โค้ดเขียนด้วย Claude Code — <b>ขั้นตอนในแอป Claude Desktop บน Windows / macOS เขียนตามเอกสารทางการ ผู้จัดทำยังไม่ได้ทดสอบบนเครื่องทั้งสองระบบ</b> หน้าตาและผลลัพธ์ของคุณอาจต่างในรายละเอียด</li>
       </ul>
 
       <h3>ข้อควรทราบ</h3>
@@ -83,21 +83,26 @@
 <section class="page" id="toc">
   {{H:<b>AI Motion Graphic</b> · คู่มือสร้างคลิปเคลื่อนไหวด้วย Claude|สารบัญ}}
   <div class="kicker"><span class="dot"></span>สารบัญ</div>
-  <h1 style="margin-bottom:5mm">ในเล่มนี้</h1>
+  <h1 style="margin-bottom:2mm;font-size:22pt">ในเล่มนี้ <span style="font-size:8.5pt;font-weight:400;font-family:var(--body);color:var(--ink-soft)">กดที่หัวข้อเพื่อข้ามไปหน้านั้นได้</span></h1>
+
   <div class="toc">
-    <div class="toc-row"><span class="n">00</span><div><b>ก่อนเริ่ม</b><small>เหมาะกับใคร · ต้องมีอะไรบ้าง · ไฟล์ประกอบ · สัญลักษณ์ในเล่ม</small></div><span class="pg" data-ref="before"></span></div>
-    <div class="toc-row"><span class="n">01</span><div><b>รู้จัก AI Motion Graphic และตัวอย่างการใช้งาน</b><small>Motion Graphic คืออะไร · ทำไมสั่ง Claude แล้วได้คลิปที่ "แก้ด้วยคำพูดได้" · แกลเลอรีผลงานจริง 11 คลิป</small></div><span class="pg" data-ref="ch1"></span></div>
-    <div class="toc-row"><span class="n">02</span><div><b>สมัคร Claude และเลือกเครื่องมือที่เหมาะสม</b><small>แพ็กเกจและราคาจากหน้าทางการ · 3 เส้นทางทำ Motion Graphic · ใบอนุญาต Remotion · ดาวน์โหลดแอป</small></div><span class="pg" data-ref="ch2"></span></div>
-    <div class="toc-row"><span class="n">03</span><div><b>ติดตั้งและเตรียมระบบ ทีละขั้นตอน</b><small>เช็กสเปกเครื่อง · Node.js · Claude Desktop แท็บ Code · สร้างโปรเจกต์ Remotion + Agent Skills · ทัวร์ Remotion Studio</small></div><span class="pg" data-ref="ch3"></span></div>
-    <div class="toc-row"><span class="n">04</span><div><b>หลักการเขียน Prompt พร้อมตัวอย่าง</b><small>สูตร 6 ช่อง · Prompt กว้าง vs ชัด (เทียบผลจริง) · สูตรสั่งแก้ 4 ส่วน · เรื่องเฉพาะภาษาไทย</small></div><span class="pg" data-ref="ch4"></span></div>
-    <div class="toc-row hl"><span class="n">05</span><div><b>Workshop 1 — Text Animation</b><small>
+    <a href="#before"><div class="toc-row"><span class="n">00</span><div><b>ก่อนเริ่ม</b><small>เหมาะกับใคร · ต้องมีอะไรบ้าง · Quick Start: เส้นทางสู่คลิปแรก · วิธีใช้ชุดไฟล์ประกอบ</small></div><span class="pg" data-ref="before"></span></div></a>
+    <a href="#ch1"><div class="toc-row"><span class="n">01</span><div><b>รู้จัก AI Motion Graphic และตัวอย่างการใช้งาน</b><small>Motion Graphic คืออะไร · ทำไมสั่ง Claude แล้วได้คลิปที่ "แก้ด้วยคำพูดได้" · แกลเลอรีผลงานจริง 18 คลิป</small></div><span class="pg" data-ref="ch1"></span></div></a>
+    <a href="#ch2"><div class="toc-row"><span class="n">02</span><div><b>สมัคร Claude และเลือกเครื่องมือที่เหมาะสม</b><small>แพ็กเกจและราคาจากหน้าทางการ · 3 เส้นทางทำ Motion Graphic · ใบอนุญาต Remotion · ดาวน์โหลดแอป</small></div><span class="pg" data-ref="ch2"></span></div></a>
+    <a href="#ch3"><div class="toc-row"><span class="n">03</span><div><b>ติดตั้งและเตรียมระบบ ทีละขั้นตอน</b><small>เช็กเครื่อง · Node.js · Claude Desktop แท็บ Code · ให้ Claude ติดตั้ง Remotion + Agent Skills · คลิปทดสอบแรก</small></div><span class="pg" data-ref="ch3"></span></div></a>
+    <a href="#ch4"><div class="toc-row"><span class="n">04</span><div><b>หลักการเขียน Prompt พร้อมตัวอย่าง</b><small>Prompt กว้าง vs ชัด (เทียบผลจริง) · สูตร 6 ช่อง · ภาพคำบอกการเคลื่อนไหว · ส่วนที่ต้องเปลี่ยน vs ส่วนที่คัดลอกได้</small></div><span class="pg" data-ref="ch4"></span></div></a>
+    <a href="#ch5"><div class="toc-row hl"><span class="n">05</span><div><b>Workshop 1 — Text Animation</b><small>
       <i>1</i> โจทย์ธุรกิจจริง: คลิปโปรโมต E-book แจกฟรี<br>
       <i>2</i> Storyboard → Prompt → ดูผลใน Studio<br>
-      <i>3</i> สั่งแก้ 2 รอบจากปัญหาที่เจอจริง → Render MP4</small></div><span class="pg" data-ref="ch5"></span></div>
-    <div class="toc-row"><span class="n">06</span><div><b>แก้ไขผลงาน แก้ Error และ Export MP4</b><small>หน้าจอ Error จริงและวิธีบอก Claude · ตัวเลือก Render ที่ทดสอบแล้ว · ขนาดคลิปสำหรับแต่ละแพลตฟอร์ม</small></div><span class="pg" data-ref="ch6"></span></div>
-    <div class="toc-row"><span class="n">07</span><div><b>ประยุกต์ใช้กับธุรกิจ คอนเทนต์ และการสร้างรายได้</b><small>ตาราง Use case ตามประเภทธุรกิจ · แนวทางต่อยอด · สิ่งที่ต้องระวัง</small></div><span class="pg" data-ref="ch7"></span></div>
-    <div class="toc-row"><span class="n">08</span><div><b>Bonus: 10 Prompt พร้อมใช้งาน</b><small>ทุก Prompt ทดสอบ Render จริงแล้ว เปลี่ยนแค่ข้อความในวงเล็บ</small></div><span class="pg" data-ref="ch8"></span></div>
-    <div class="toc-row"><span class="n">★</span><div><b>แบบสอบถามสั้น 2 นาที</b><small>บอกเราว่าอยากใช้ Motion Graphic ทำอะไร ติดตรงไหน อยากได้อะไรเพิ่ม</small></div><span class="pg" data-ref="survey"></span></div>
+      <i>3</i> สั่งแก้ 2 รอบจากปัญหาที่เจอจริง → Render MP4</small></div><span class="pg" data-ref="ch5"></span></div></a>
+    <a href="#ws2-brief"><div class="toc-row hl"><span class="n">05</span><div><b>Workshop 2 — โฆษณาสินค้าจากรูปจริง</b><small>
+      <i>1</i> เตรียมรูปสินค้า → Storyboard → Prompt<br>
+      <i>2</i> แก้ 3 จุดที่เจอจริง → ใส่เพลง → Render → เปลี่ยนสินค้าด้วยเทมเพลตเดิม</small></div><span class="pg" data-ref="ws2-brief"></span></div></a>
+    <a href="#ch6"><div class="toc-row"><span class="n">06</span><div><b>แก้ไขผลงาน แก้ Error และ Export MP4</b><small>หน้าจอ Error จริง · ตารางแก้ 10 ปัญหาที่มือใหม่เจอ · กด Render และหาไฟล์ MP4 · ขนาดคลิปแต่ละแพลตฟอร์ม</small></div><span class="pg" data-ref="ch6"></span></div></a>
+    <a href="#ch7"><div class="toc-row"><span class="n">07</span><div><b>ประยุกต์ใช้กับธุรกิจและคอนเทนต์</b><small>5 ปัญหาที่ใช้แก้ได้ · อะไรทดสอบแล้ว อะไรยังเป็นสมมติฐาน · สิ่งที่ต้องระวัง · แผน 7 วัน</small></div><span class="pg" data-ref="ch7"></span></div></a>
+    <a href="#ch8"><div class="toc-row"><span class="n">08</span><div><b>Bonus: 10 Prompt พร้อมใช้งาน</b><small>ทุก Prompt ทดสอบ Render จริงแล้ว เปลี่ยนแค่ข้อความในวงเล็บ</small></div><span class="pg" data-ref="ch8"></span></div></a>
+    <a href="#appx"><div class="toc-row"><span class="n">A</span><div><b>ภาคเสริม: คำสั่ง Terminal สำหรับคนที่ถนัด</b><small>ทางเลือกของทุกขั้นที่ในเล่มให้ Claude ทำแทน · ตัวเลือก Render</small></div><span class="pg" data-ref="appx"></span></div></a>
+    <a href="#survey"><div class="toc-row"><span class="n">★</span><div><b>แบบสอบถามสั้น 3 นาที</b><small>ทำสำเร็จไหม ติดตรงไหน อยากทำคลิปแบบไหน และอยากได้อะไรต่อ</small></div><span class="pg" data-ref="survey"></span></div></a>
   </div>
   {{F:การตลาดไม่มโน × Stepmillion}}
 </section>
@@ -129,7 +134,7 @@
   <h3>ต้องมีอะไรบ้าง</h3>
   <table>
     <tr><th style="width:30%">รายการ</th><th>รายละเอียด</th><th style="width:22%">ค่าใช้จ่าย</th></tr>
-    <tr><td><b>คอมพิวเตอร์</b></td><td>Windows 10 ขึ้นไป หรือ Mac ที่ใช้ macOS 15 ขึ้นไป · RAM 4 GB ขึ้นไป (ดูบทที่ 3)</td><td>—</td></tr>
+    <tr><td><b>คอมพิวเตอร์</b></td><td>Windows 10 ขึ้นไป หรือ Mac ที่ใช้ macOS 15 ขึ้นไป · RAM 4 GB ขึ้นไป (วิธีเช็กอยู่บทที่ 3)</td><td>—</td></tr>
     <tr><td><b>บัญชี Claude แบบ Pro ขึ้นไป</b></td><td>ใช้ Claude Code ซึ่งแพ็กเกจฟรีไม่มี (ดูบทที่ 2)</td><td>Pro $20/เดือน*</td></tr>
     <tr><td><b>Remotion + Node.js</b></td><td>โปรแกรมแปลงโค้ดเป็นวิดีโอ ติดตั้งตามบทที่ 3</td><td>ฟรี**</td></tr>
   </table>
@@ -137,20 +142,103 @@
 
   <div class="cols mt">
     <div>
-      <h3 style="margin-top:0">ชุดไฟล์ประกอบ</h3>
-      <p class="small">มากับ E-book เล่มนี้ในไฟล์ <code>ai-motion-graphic-files.zip</code></p>
-<pre class="code">02-prompts/    Prompt ทุกตัวในเล่ม (คัดลอกได้)
-03-source/     โค้ดโปรเจกต์ Remotion ทุกคลิป
-04-templates/  แม่แบบ Prompt และ Storyboard
-06-video/      ไฟล์ MP4 ตัวอย่าง 11 คลิป</pre>
+      <h3 style="margin-top:0">อ่านเล่มนี้อย่างไร</h3>
+      <ul class="clean small">
+        <li><b>หน้าถัดไป</b> คือ Quick Start ภาพรวมทุกขั้นจนได้คลิปแรก</li>
+        <li><b>ทุกขั้น</b> บอก 5 อย่าง: ทำอะไร · เปิดโปรแกรมไหน · กดหรือพิมพ์ตรงไหน · สำเร็จแล้วเห็นอะไร · ไม่สำเร็จแก้อย่างไร</li>
+        <li><b>ข้อความสีน้ำเงินขีดเส้นใต้</b> เช่น <a class="lk" href="https://claude.com/download">claude.com/download</a> กดเพื่อเปิดเว็บได้ทันที</li>
+        <li>ชุดไฟล์ประกอบและวิธีใช้อยู่หน้า <span class="pg" data-ref="files"></span></li>
+      </ul>
     </div>
     <div>
       <h3 style="margin-top:0">สัญลักษณ์ในเล่ม</h3>
-      <div class="prompt" style="margin:0 0 2mm"><div class="bar"><span><b>PROMPT</b> · คัดลอกไปวางได้</span><span>ชื่อไฟล์</span></div></div>
+      <div class="prompt" style="margin:0 0 2mm"><div class="bar"><span><b>PROMPT</b> · คัดลอกไปวางในแท็บ Code</span><span>ชื่อไฟล์</span></div></div>
       <div class="callout tip" style="margin:0 0 2mm;padding:2mm 4mm"><span class="t" style="display:inline">เคล็ดลับ</span> — ทำให้ง่ายขึ้นหรือดีขึ้น</div>
       <div class="callout warn" style="margin:0 0 2mm;padding:2mm 4mm"><span class="t" style="display:inline">ระวัง</span> — จุดที่มือใหม่พลาดบ่อย</div>
-      <div class="todo" style="padding:1.6mm;font-size:7.6pt">กรอบประสีแดง = ภาพหน้าจอที่จะเพิ่มในฉบับอัปเดต</div>
+      <div class="todo" style="padding:1.6mm;font-size:7.6pt">กรอบประสีแดง = รอภาพหน้าจอจริงจากแอปที่เข้าสู่ระบบแล้ว</div>
     </div>
   </div>
   {{F:ก่อนเริ่ม}}
+</section>
+
+<!-- ============================ QUICK START ============================ -->
+<section class="page" id="quick">
+  {{H:<b>AI Motion Graphic</b> · คู่มือสร้างคลิปเคลื่อนไหวด้วย Claude|Quick Start}}
+  <div class="kicker"><span class="dot"></span>Quick Start</div>
+  <h1 style="font-size:22pt">เส้นทางเดียว จากศูนย์ถึงคลิปแรก</h1>
+  <p style="margin:1mm 0 3mm">ทั้งเล่มเดินตามเส้นทางนี้เส้นทางเดียว ทำเรียงจากซ้ายไปขวา ขั้นที่ 1–5 ทำ <b>ครั้งเดียว</b> ขั้นที่ 6–8 คือสิ่งที่ทำซ้ำทุกคลิป</p>
+  <div class="qs">
+    <div><span class="n">1</span><b>สมัคร Claude แพ็กเกจ Pro</b><small>เปิดเบราว์เซอร์ → claude.ai<br>ค่าใช้จ่าย: $20/เดือน + ภาษี</small><em>✓ เข้าสู่ระบบได้ เห็นชื่อแพ็กเกจ Pro</em><small>บทที่ 2 · หน้า <span class="pg" data-ref="ch2-signup"></span></small></div>
+    <div><span class="n">2</span><b>ติดตั้งแอป Claude Desktop</b><small>ดาวน์โหลดจาก claude.com/download<br>ค่าใช้จ่าย: ฟรี</small><em>✓ เปิดแอปแล้วเห็นแท็บ Code</em><small>บทที่ 2 · หน้า <span class="pg" data-ref="ch2-signup"></span></small></div>
+    <div><span class="n">3</span><b>ติดตั้ง Node.js</b><small>ดาวน์โหลดจาก nodejs.org<br>ค่าใช้จ่าย: ฟรี</small><em>✓ ตัวติดตั้งขึ้นว่าเสร็จ</em><small>บทที่ 3 · หน้า <span class="pg" data-ref="ch3-node"></span></small></div>
+    <div><span class="n">4</span><b>เปิดแท็บ Code แล้วเลือกโฟลเดอร์งาน</b><small>ในแอป Claude Desktop<br>สร้างโฟลเดอร์ชื่อ motion</small><em>✓ เห็นชื่อโฟลเดอร์ใต้ช่องพิมพ์</em><small>บทที่ 3 · หน้า <span class="pg" data-ref="ch3-desktop"></span></small></div>
+    <div><span class="n">5</span><b>ให้ Claude ติดตั้ง Remotion และ Skills</b><small>วาง Prompt ภาษาไทย 1 ครั้ง<br>ค่าใช้จ่าย: ฟรี*</small><em>✓ มีโฟลเดอร์ my-video เกิดขึ้น</em><small>บทที่ 3 · หน้า <span class="pg" data-ref="ch3-project"></span></small></div>
+    <div><span class="n">6</span><b>สั่งทำคลิปทดสอบ</b><small>วาง Prompt "สวัสดี"<br>ในแท็บ Code เหมือนเดิม</small><em>✓ Claude สรุปว่าสร้างไฟล์แล้ว</em><small>บทที่ 3 · หน้า <span class="pg" data-ref="ch3-studio"></span></small></div>
+    <div><span class="n">7</span><b>ดูตัวอย่าง (Preview)</b><small>ให้ Claude เปิด Remotion Studio<br>ดูในเบราว์เซอร์</small><em>✓ เห็นคลิปเล่นได้</em><small>บทที่ 3 · หน้า <span class="pg" data-ref="ch3-studio"></span></small></div>
+    <div class="end"><span class="n">8</span><b>Render เป็น MP4</b><small>พิมพ์บอก Claude ให้ Render<br>หรือกดปุ่ม Render ใน Studio</small><em>✓ ได้ไฟล์ .mp4 ในโฟลเดอร์ out</em><small>บทที่ 6 · หน้า <span class="pg" data-ref="ch6-export"></span></small></div>
+  </div>
+  <p class="small" style="margin:1.5mm 0 0">* Remotion ฟรีสำหรับบุคคลและบริษัทไม่เกิน 3 คน (ดูบทที่ 2) · จากนั้นไปต่อที่ Workshop 1 (หน้า <span class="pg" data-ref="ch5"></span>) และ Workshop 2 (หน้า <span class="pg" data-ref="ws2-brief"></span>)</p>
+
+  <h3>เครื่องมือ 6 ชื่อที่จะเจอ — ใครทำหน้าที่อะไร</h3>
+  <table class="tight">
+    <tr><th style="width:17%">ชื่อ</th><th>คืออะไร (เปรียบเทียบ)</th><th style="width:25%">ต้องเปิดเองไหม</th><th style="width:21%">ใช้ตอนไหน</th></tr>
+    <tr><td><b>Claude</b></td><td>ผู้ช่วย AI ที่คุยด้วยภาษาไทย — แชตธรรมดาตอบเป็นข้อความ</td><td>เปิดแอป Claude Desktop</td><td>ถามเมื่อสงสัยหรือติดปัญหา</td></tr>
+    <tr class="pick"><td><b>Claude Code</b></td><td>Claude ในโหมด "ลงมือทำ" สร้างและแก้ไฟล์บนเครื่องคุณ — เหมือนจ้างช่างมาทำที่บ้าน</td><td><b>กดแท็บ Code ในแอปเดียวกัน</b></td><td>ทุกครั้งที่สั่งทำ สั่งแก้ หรือ Render คลิป</td></tr>
+    <tr><td><b>Node.js</b></td><td>เครื่องยนต์ที่ทำให้ Remotion ทำงานได้ — เหมือนไฟฟ้าในบ้าน</td><td class="no">ไม่ต้องเปิด ทำงานเบื้องหลัง</td><td>ติดตั้งครั้งเดียว</td></tr>
+    <tr><td><b>Remotion</b></td><td>โปรแกรมที่แปลงโค้ดที่ Claude เขียนให้เป็นวิดีโอ — เหมือนโรงพิมพ์</td><td class="no">ไม่ต้องเปิด Claude เรียกใช้ให้</td><td>ทุกครั้งที่ Preview และ Render</td></tr>
+    <tr><td><b>Remotion Studio</b></td><td>หน้าดูตัวอย่างคลิป เปิดในเบราว์เซอร์ มีปุ่มเล่นและปุ่ม Render</td><td>บอก Claude ว่า "เปิด Studio ให้ดู"</td><td>ตอนตรวจคลิปก่อน Render</td></tr>
+    <tr><td><b>Agent Skills</b></td><td>คู่มือการใช้ Remotion ที่ทีม Remotion เขียนให้ AI อ่าน — เหมือนตำราที่ช่างพกมา</td><td class="no">ไม่ต้องเปิด Claude อ่านเอง</td><td>ติดตั้งครั้งเดียวต่อโปรเจกต์</td></tr>
+  </table>
+  <div class="callout tip" style="margin-bottom:0"><span class="t">สรุปสั้นที่สุด</span>ระหว่างทำงานคุณเปิดแค่ <b>2 หน้าต่าง</b>: แอป Claude Desktop (แท็บ Code) ไว้พิมพ์สั่ง และเบราว์เซอร์ไว้ดูคลิปใน Remotion Studio — ที่เหลือทำงานอยู่เบื้องหลัง</div>
+  {{F:Quick Start}}
+</section>
+
+<!-- ============================ ชุดไฟล์ประกอบ ============================ -->
+<section class="page" id="files">
+  {{H:<b>AI Motion Graphic</b> · คู่มือสร้างคลิปเคลื่อนไหวด้วย Claude|ชุดไฟล์ประกอบ}}
+  <div class="kicker"><span class="dot"></span>ชุดไฟล์ประกอบ</div>
+  <h1 style="font-size:22pt">วิธีใช้ชุดไฟล์ประกอบ</h1>
+  <p style="margin:1mm 0 2mm">ไฟล์ <code>ai-motion-graphic-files.zip</code> มี Prompt โค้ดโปรเจกต์ และคลิป MP4 ทุกคลิปในเล่ม — <b>ไม่มีไฟล์นี้ก็ทำตามเล่มได้</b> แต่มีแล้วคัดลอก Prompt ง่ายขึ้นและเปิดดูคลิปจริงได้</p>
+  <div class="cols-6040">
+    <div>
+      <ol class="steps">
+        <li><b>ดาวน์โหลดไฟล์ ZIP</b><br>กดลิงก์หรือสแกน QR ด้านขวา ไฟล์จะไปอยู่ในโฟลเดอร์ <b>Downloads</b></li>
+        <li><b>แตกไฟล์ (Unzip)</b> แล้วลากโฟลเดอร์ที่ได้ไปไว้ใน Documents
+          <ul class="sub"><li><b>Windows:</b> เปิด File Explorer → Downloads → คลิกขวาที่ไฟล์ → <b>Extract All…</b> → กด Extract</li><li><b>Mac:</b> เปิด Finder → Downloads → ดับเบิลคลิกที่ไฟล์ จะได้โฟลเดอร์ชื่อเดียวกัน</li></ul></li>
+        <li><b>เปิดดูคลิปตัวอย่าง</b><br>เข้าโฟลเดอร์ <code>06-video</code> → ดับเบิลคลิกไฟล์ <code>.mp4</code> ไฟล์ไหนก็ได้ คลิปจะเล่นในโปรแกรมดูวิดีโอของเครื่อง</li>
+        <li><b>คัดลอก Prompt</b><br>เข้าโฟลเดอร์ <code>02-prompts</code> → ดับเบิลคลิกไฟล์ <code>.md</code> (ถ้าเครื่องถามว่าเปิดด้วยอะไร เลือก Notepad หรือ TextEdit) → ลากคลุมข้อความ → คัดลอก → วางในแท็บ Code</li>
+        <li><b>เปิดโปรเจกต์ตัวอย่างด้วย Claude Code</b><br>ในแท็บ Code เลือกโฟลเดอร์ เช่น <code>03-source/ws01-text-animation</code> (วิธีเลือกโฟลเดอร์อยู่หน้า <span class="pg" data-ref="ch3-desktop"></span>) แล้ววาง Prompt นี้:</li>
+      </ol>
+      <div class="prompt" style="margin-top:1mm"><div class="bar"><span><b>PROMPT</b> · เปิดโปรเจกต์ตัวอย่าง</span><span>คัดลอกได้</span></div>
+<pre>โฟลเดอร์นี้เป็นโปรเจกต์ Remotion ที่ทำเสร็จแล้ว
+ช่วยรัน npm install แล้วเปิด Remotion Studio ให้ดู บอกด้วยว่าต้องกดอะไรต่อ</pre></div>
+    </div>
+    <div>
+      {{QR:files_zip|ดาวน์โหลดชุดไฟล์ประกอบ|ไฟล์ ZIP ประมาณ 30 MB}}
+<pre class="tree" style="margin-top:2mm;font-size:7.2pt;line-height:1.45;padding:3mm 4mm"><b>ai-motion-graphic-files/</b>
+├─ <b>02-prompts/</b>      <i>Prompt ทุกตัวในเล่ม</i>
+│  ├─ ws01-text-animation/
+│  ├─ ws02-product-ad/
+│  ├─ bonus/          <i>p01 … p10</i>
+│  └─ ch03/ ch04/ ch07/
+├─ <b>03-source/</b>       <i>โปรเจกต์ Remotion</i>
+│  ├─ ws01-text-animation/
+│  ├─ ws02-product-ad/
+│  ├─ bonus-prompts/
+│  └─ showcase/
+├─ <b>04-templates/</b>    <i>แม่แบบเปล่า</i>
+│  ├─ prompt-template.md
+│  └─ storyboard-template.md
+└─ <b>06-video/</b>        <i>คลิป MP4 ตัวอย่าง</i>
+   ├─ ws01-… ws02-….mp4
+   ├─ bonus/
+   └─ showcase/</pre>
+      <p class="small" style="margin-top:1mm">โครงสร้างจริงของไฟล์ ZIP ฉบับนี้</p>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:2mm;font-size:8.6pt">
+    <div class="callout" style="margin:0"><span class="t">ไฟล์ MP4 ที่ Render เองจะไปอยู่ไหน</span>อยู่ในโฟลเดอร์ <code>out</code> <b>ข้างในโฟลเดอร์โปรเจกต์</b> ของคุณ เช่น <code>Documents/motion/my-video/out/hello.mp4</code> (หาไม่เจอดูหน้า <span class="pg" data-ref="ch6-fix"></span>)</div>
+    <div class="callout warn" style="margin:0"><span class="t">ทำไมโปรเจกต์ตัวอย่างเปิดครั้งแรกช้า</span>ชุดไฟล์ไม่ได้รวมโฟลเดอร์ <code>node_modules</code> (ขนาดหลายร้อย MB) Claude จะดาวน์โหลดให้ครั้งแรก ต้องใช้อินเทอร์เน็ต</div>
+  </div>
+  {{F:ชุดไฟล์ประกอบ}}
 </section>

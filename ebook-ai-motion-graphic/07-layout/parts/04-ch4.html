@@ -52,9 +52,9 @@
     <tr><td>5</td><td><b>กติกา</b></td><td>สิ่งที่ต้องทำและห้ามทำ</td><td>"เว้นขอบบน-ล่าง 200px"</td></tr>
     <tr><td>6</td><td><b>สิ่งที่ต้องส่งมอบ</b></td><td>อยากให้สรุปหรือทำอะไรต่อ</td><td>"บอกคำสั่ง Render ให้ด้วย"</td></tr>
   </table>
-  <p class="small" style="margin:1mm 0 0">แม่แบบเปล่าอยู่ที่ <code>04-templates/prompt-template.md</code> และแม่แบบ Storyboard ที่ <code>04-templates/storyboard-template.md</code></p>
+  <p class="small" style="margin:.5mm 0 0">แม่แบบเปล่า: <code>04-templates/prompt-template.md</code> และ <code>storyboard-template.md</code></p>
 
-  <div class="cols" style="margin-top:4mm">
+  <div class="cols" style="margin-top:2.5mm">
     <div>
       <div class="kicker"><span class="dot"></span>4.3</div>
       <h3 style="margin-top:0">คำบอกการเคลื่อนไหวที่ใช้บ่อย</h3>
@@ -85,5 +85,52 @@
   </div>
 
   <div class="callout tip"><span class="t">4.5 สูตรสั่งแก้ 4 ส่วน (ใช้จริงใน Workshop 1)</span><b>ช่วงเวลา</b> ("วินาทีที่ 0–2") + <b>สิ่งที่เห็น</b> ("กว้างจนเกือบชนขอบจอ") + <b>สิ่งที่อยากได้</b> ("แยกเป็น 2 บรรทัด") + <b>ห้ามเปลี่ยน</b> ("ห้ามเปลี่ยนฉากอื่น")</div>
+  {{F:บทที่ 4 · หลักการเขียน Prompt}}
+</section>
+
+<section class="page" id="ch4-motion">
+  {{H:<b>บทที่ 4</b> · หลักการเขียน Prompt|ภาพการเคลื่อนไหว}}
+  <div class="kicker"><span class="dot"></span>4.6</div>
+  <h2>เห็นภาพก่อนสั่ง: 5 การเคลื่อนไหวพื้นฐาน</h2>
+  <p style="margin:0 0 1mm">แต่ละแถวคือ 4 เฟรมเรียงตามเวลาจากคลิปที่ Render จริง ใช้คำในคอลัมน์ขวาพิมพ์ใน Prompt ได้เลย</p>
+  <div class="strip" style="grid-template-columns:23mm 86mm 1fr"><b>Spring<br><span class="small">เด้งเข้า</span></b><img src="../05-assets/motion-terms/spring.png" alt=""><span>"เด้งเข้า" — ขยายเกินขนาดจริงนิดหนึ่งแล้วเด้งกลับ ให้ความรู้สึกสดใส ใช้กับป้ายราคา คำสำคัญ</span></div>
+  <div class="strip" style="grid-template-columns:23mm 86mm 1fr"><b>Fade<br><span class="small">จางเข้า</span></b><img src="../05-assets/motion-terms/fade.png" alt=""><span>"ค่อย ๆ จางเข้า / จางออก" — นุ่ม สุภาพ ใช้กับข้อความรองและการเปลี่ยนฉาก</span></div>
+  <div class="strip" style="grid-template-columns:23mm 86mm 1fr"><b>Slide<br><span class="small">เลื่อนเข้า</span></b><img src="../05-assets/motion-terms/slide.png" alt=""><span>"เลื่อนเข้าจากซ้าย / ขึ้นจากด้านล่าง" — บอกทิศทางเสมอ ใช้กับรายการและการ์ด</span></div>
+  <div class="strip" style="grid-template-columns:23mm 86mm 1fr"><b>Typewriter<br><span class="small">พิมพ์ดีด</span></b><img src="../05-assets/motion-terms/typewriter.png" alt=""><span>"พิมพ์ทีละตัวอักษรแบบพิมพ์ดีด" — ภาษาไทยให้เติม "ใช้ Intl.Segmenter" กันสระลอย</span></div>
+  <div class="strip" style="grid-template-columns:23mm 86mm 1fr"><b>ทีละฉาก<br><span class="small">Stagger</span></b><img src="../05-assets/motion-terms/stagger.png" alt=""><span>"ขึ้นทีละบรรทัด ห่างกัน 0.3 วินาที" — ของหลายชิ้นเข้ามาเหลื่อมเวลา ไม่มาพร้อมกัน</span></div>
+
+  <div class="cols mt">
+    <div>
+      <div class="kicker"><span class="dot"></span>4.7</div>
+      <h3 style="margin-top:0">Prompt มี 2 ส่วน: เปลี่ยน กับ คัดลอก</h3>
+      <div class="two"><span><i style="background:#FFF0B8"></i>ส่วนที่คุณต้องเปลี่ยนเป็นของตัวเอง</span><span><i style="background:#c9cfdb"></i>ส่วนเทคนิค คัดลอกได้เลย</span></div>
+      <div class="prompt" style="margin-top:1mm"><div class="bar"><span><b>PROMPT</b> · ตัวอย่างแยกส่วน</span><span>bonus/p01-promotion.md (ย่อ)</span></div>
+<pre>ทำคลิป<span class="chg">ประกาศโปรโมชัน</span> <span class="tech">แนวตั้ง 1080x1920</span>
+ยาว <span class="chg">6</span> วินาที <span class="tech">ชื่อ Composition: Promo</span>
+- สีพื้น <span class="chg">#1B2A4E</span> สีเน้น <span class="chg">#FFC20E</span>
+- ข้อความหลัก "<span class="chg">ลด 20% ทั้งร้าน</span>" เด้งเข้า
+- ข้อความรอง "<span class="chg">ถึงสิ้นเดือนนี้</span>" จางเข้า
+<span class="tech">- ใช้ฟอนต์ Prompt ผ่าน @fontsource/prompt
+- เว้นขอบบน-ล่าง 200px (safe area)
+- คุมแอนิเมชันด้วยเลขเฟรม ห้ามใช้ CSS animation
+- แยกข้อความและสีไว้ในไฟล์ brand.ts</span></pre></div>
+      
+    </div>
+    <div>
+      <div class="kicker"><span class="dot"></span>4.8</div>
+      <h3 style="margin-top:0">ใช้ภาพ Reference กำหนดสไตล์</h3>
+      <p>ถ้าอธิบายสไตล์เป็นคำพูดยาก ให้แนบภาพตัวอย่างที่ชอบ เช่น โพสต์เก่าของแบรนด์คุณ หรือภาพหน้าจอคลิปที่อยากได้แนวเดียวกัน</p>
+      <ol class="steps">
+        <li><b>แนบภาพ</b><br>ในแท็บ Code กดปุ่ม <b>+</b> ข้างช่องพิมพ์ หรือลากไฟล์ภาพมาวางในช่องพิมพ์</li>
+        <li><b>บอกว่าให้ดูอะไรจากภาพ</b></li>
+      </ol>
+      <div class="prompt" style="margin-top:1mm"><div class="bar"><span><b>PROMPT</b> · ใช้ภาพอ้างอิง</span><span>02-prompts/ch04/reference-image.md</span></div>
+<pre>ดูภาพที่แนบเป็นแนวทางสไตล์เท่านั้น
+ให้ยึด: โทนสี ความหนาของตัวอักษร และการจัดวาง
+ไม่ต้องลอกข้อความ โลโก้ หรือรูปในภาพ
+แล้วทำคลิป [บอกโจทย์ตามสูตร 6 ช่อง]</pre></div>
+      <div class="callout warn" style="font-size:8.8pt"><span class="t">ข้อควรรู้</span>การแนบไฟล์ด้วยปุ่ม + มาจากเอกสารทางการ แต่ <b>ผู้จัดทำยังไม่ได้ทดสอบ Prompt นี้กับคลิปในเล่ม</b> และห้ามลอกงานคนอื่นทั้งชิ้น</div>
+    </div>
+  </div>
   {{F:บทที่ 4 · หลักการเขียน Prompt}}
 </section>

@@ -62,3 +62,11 @@ bash 08-dist/make-zip.sh
 3. ตัดสินใจเรื่อง Google Form (ตอนนี้แบบสอบถามให้ตอบทางข้อความเพจ — ดู `00-plan/survey.md`)
 4. คัดคลิปตัวอย่างจากครีเอเตอร์อื่น: ใส่ลิงก์โพสต์ต้นฉบับ + เครดิตใน `00-plan/examples.json` (ตั้ง `confirmed: true` หลังเปิดดูจริง) ระบุ `page` เป็น id ของหน้า แล้วใส่ `<!--include:parts/_examples-<page>.html-->` ในหน้านั้น
 5. โลโก้ไม่มีพื้นหลัง: `05-assets/logo-transparent-navy.png` (พื้นขาว) และ `logo-transparent-white.png` (พื้นเข้ม)
+
+
+## เวอร์ชัน 1.1 (11 ธ.ค. 2026)
+- สรุปการแก้: `CHANGELOG.md` · แผนและสถานะรายข้อ: `REVISION_PLAN.md`
+- ภาพหน้าจอที่ต้องถ่าย: `00-plan/screenshot-shotlist.md` → วางไฟล์ `S01.png` … ที่ `05-assets/screenshots/owner/` แล้ว build ใหม่
+- ลิงก์/QR: ใส่ URL ที่ `00-plan/links.json` แล้วรัน `python3 07-layout/make-examples.py` และ build ใหม่
+- ทดสอบบน Windows/macOS: `00-plan/test-checklist.md`
+- โปรเจกต์ใหม่: `03-source/ws02-product-ad/` (Workshop 2) และ `03-source/showcase/` (คลิปตัวอย่างหลากสไตล์)

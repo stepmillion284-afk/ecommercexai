@@ -1,0 +1,236 @@
+<!-- ============================ WORKSHOP 2 ============================ -->
+<section class="page" id="ws2-brief">
+  {{H:<b>บทที่ 5</b> · Workshop 2 — โฆษณาสินค้า|โจทย์}}
+  <div class="kicker"><span class="dot"></span>Workshop 2 · ขั้นที่ 1 · โจทย์และรูปสินค้า · ระดับ: เริ่มต้น–กลาง</div>
+  <h1>โฆษณาสินค้าจากรูปจริง</h1>
+  <p class="lead">คลิป 12 วินาทีที่ใช้ <mark>รูปสินค้าของคุณเอง</mark> มีชื่อ จุดขาย ราคา ปุ่มเชิญชวน และเพลงประกอบ — แล้วเปลี่ยนสินค้าเพื่อทำคลิปที่สองจากเทมเพลตเดิม</p>
+  <div class="cols-6040 mt">
+    <div>
+      <h3 style="margin-top:0">โจทย์ธุรกิจจริง</h3>
+      <p>สินค้าที่ใช้คือ <b>E-book เล่มนี้</b> ซึ่งเป็นสินค้าดิจิทัลจริงของเพจ การตลาดไม่มโน รูปสินค้าคือภาพหน้าปก ข้อมูลทุกอย่างในคลิปเป็นของจริง (ราคา: ฟรี) — ถ้าคุณขายอาหาร เครื่องสำอาง หรือสินค้าอื่น ใช้ <b>รูปถ่ายสินค้าของคุณ</b> แทนได้ด้วยขั้นตอนเดียวกันทุกขั้น</p>
+      <table class="tight">
+        <tr><th style="width:30%">ช่องใน Brief</th><th>ของ Workshop นี้</th></tr>
+        <tr><td><b>รูปสินค้า</b></td><td>ภาพหน้าปก E-book (ไฟล์ PNG 900×1273)</td></tr>
+        <tr><td><b>Hook</b></td><td>"มีรูปสินค้า แต่ยังไม่มีคลิป?"</td></tr>
+        <tr><td><b>ชื่อ + คำอธิบาย</b></td><td>E-book AI Motion Graphic · คู่มือสร้างคลิปเคลื่อนไหวด้วย Claude</td></tr>
+        <tr><td><b>จุดขาย 3 ข้อ</b></td><td>ทำตามได้ทีละขั้น · Prompt พร้อมคัดลอก · ไฟล์ตัวอย่างครบชุด</td></tr>
+        <tr><td><b>ราคา</b></td><td>ฟรี · ดาวน์โหลดได้เลย</td></tr>
+        <tr><td><b>CTA</b></td><td>รับที่เพจ การตลาดไม่มโน</td></tr>
+      </table>
+      <div class="callout warn" style="font-size:8.8pt"><span class="t">จุดขายต้องพิสูจน์ได้</span>เขียนเฉพาะสิ่งที่เป็นจริงและตรวจสอบได้ อย่าใส่คำอ้างสรรพคุณหรือตัวเลขที่ไม่มีหลักฐาน สินค้าบางประเภท เช่น อาหาร ยา เครื่องสำอาง มีกฎหมายโฆษณาเฉพาะ</div>
+    </div>
+    <div>
+      <div class="phone"><img src="../05-assets/frames/ws02/final-t4.5.jpg" alt=""></div>
+      <figcaption><b>ภาพ 5.6</b>ผลงานที่จะได้ — เฟรมจริงวินาทีที่ 4.5 จาก <code>ws02-product-ad-final.mp4</code></figcaption>
+    </div>
+  </div>
+  <h3>เตรียมรูปสินค้า และนำเข้าโฟลเดอร์โปรเจกต์</h3>
+  <div class="cols">
+    <ol class="steps">
+      <li><b>เลือกรูป 1 รูป</b><br>ไฟล์ PNG หรือ JPG ด้านยาวอย่างน้อยราว 1,000 พิกเซล สินค้าอยู่กลางภาพ พื้นหลังเรียบหรือโปร่งใสจะเข้ากับคลิปง่ายที่สุด</li>
+      <li><b>ตั้งชื่อไฟล์เป็นภาษาอังกฤษ</b><br>เช่น <code>product.png</code> ไม่มีเว้นวรรคและไม่มีภาษาไทย</li>
+    </ol>
+    <ol class="steps" start="3">
+      <li><b>วางรูปในโฟลเดอร์ <code>public</code></b><br>เปิด <code>Documents/motion/my-video/public</code> แล้วลากไฟล์รูปไปวาง — รูป เพลง และไฟล์ที่คลิปใช้ต้องอยู่ในโฟลเดอร์นี้เท่านั้น</li>
+      <li><b>ไม่มีโฟลเดอร์ <code>public</code>?</b><br>พิมพ์บอก Claude: "สร้างโฟลเดอร์ public ในโปรเจกต์ให้หน่อย แล้วเปิดโฟลเดอร์นั้นให้ฉัน"</li>
+    </ol>
+  </div>
+  {{F:บทที่ 5 · Workshop 2}}
+</section>
+
+<section class="page" id="ws2-board">
+  {{H:<b>บทที่ 5</b> · Workshop 2 — โฆษณาสินค้า|Storyboard}}
+  <div class="kicker"><span class="dot"></span>Workshop 2 · ขั้นที่ 2 · Storyboard</div>
+  <h2>Storyboard โฆษณา 4 จังหวะ: Hook → สินค้า → จุดขาย → ราคา + CTA</h2>
+  <p>โครงนี้ใช้ได้กับสินค้าเกือบทุกชนิด เปลี่ยนแค่ข้อความและรูป — ภาพด้านล่างคือเฟรมจริงจากคลิปฉบับสุดท้าย</p>
+  <div class="cols-3" style="grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:3mm">
+    <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/final-t1.5.jpg" alt="" style="width:100%;height:auto;display:block"></div><figcaption><b>0–2.5 วิ · Hook</b>ถามปัญหาที่คนดูมี ดึงให้หยุดดู</figcaption></figure>
+    <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/final-t4.5.jpg" alt="" style="width:100%;height:auto;display:block"></div><figcaption><b>2.5–6 วิ · สินค้า</b>รูปเด้งเข้า พร้อมชื่อและคำอธิบาย 1 บรรทัด</figcaption></figure>
+    <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/final-t8.jpg" alt="" style="width:100%;height:auto;display:block"></div><figcaption><b>6–9 วิ · จุดขาย</b>3 ข้อ สั้น เข้าทีละข้อ</figcaption></figure>
+    <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/final-t11.jpg" alt="" style="width:100%;height:auto;display:block"></div><figcaption><b>9–12 วิ · ราคา + CTA</b>ป้ายราคาเด้ง บอกว่าต้องทำอะไรต่อ</figcaption></figure>
+  </div>
+  <div class="cols mt2">
+    <div>
+      <h3 style="margin-top:0">ทำไมใช้ 12 วินาที</h3>
+      <p>4 จังหวะ จังหวะละราว 3 วินาที พออ่านทันแบบปิดเสียง ถ้าจุดขายยาว ให้ตัดคำ ไม่ใช่เพิ่มเวลา</p>
+      <h3>สีต่างจากหนังสือโดยตั้งใจ</h3>
+      <p><span class="chip" style="background:#FFF4E6;color:#16302B;border:.3mm solid #e8d9c4">ครีม #FFF4E6</span> <span class="chip" style="background:#FF6B4A;color:#fff">ส้ม #FF6B4A</span> <span class="chip" style="background:#0F766E;color:#fff">เขียว #0F766E</span><br>เลือกสีจากสินค้าหรือแบรนด์ของคุณ แล้วบอกเป็นรหัส HEX</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">ไฟล์ประกอบ Workshop นี้</h3>
+      <table class="tight">
+        <tr><th style="width:46%">ที่อยู่ในชุดไฟล์</th><th>มีอะไร</th></tr>
+        <tr><td><code>02-prompts/ws02-product-ad/</code></td><td>Prompt ทั้ง 4 ตัว</td></tr>
+        <tr><td><code>03-source/ws02-product-ad/</code></td><td>โปรเจกต์ + รูป + เพลง + โค้ด v1, v2</td></tr>
+        <tr><td><code>06-video/ws02-product-ad-*.mp4</code></td><td>v1 · nomusic · final · product2</td></tr>
+      </table>
+      <div class="callout tip" style="font-size:8.8pt"><span class="t">ยังไม่มีแม่แบบ?</span>ใช้ <code>04-templates/storyboard-template.md</code> เขียน 4 ช่องนี้ของสินค้าคุณก่อน แล้วค่อยไปหน้าถัดไป</div>
+    </div>
+  </div>
+  {{F:บทที่ 5 · Workshop 2}}
+</section>
+
+<section class="page" id="ws2-prompt">
+  {{H:<b>บทที่ 5</b> · Workshop 2 — โฆษณาสินค้า|Prompt}}
+  <div class="kicker"><span class="dot"></span>Workshop 2 · ขั้นที่ 3 · Prompt</div>
+  <h2>Prompt 1 — สั่ง Claude ใช้รูปสินค้า</h2>
+  <div class="two"><span><i style="background:#FFF0B8"></i>ส่วนที่เปลี่ยนเป็นของสินค้าคุณ</span><span><i style="background:#c9cfdb"></i>ส่วนเทคนิค คัดลอกได้เลย</span></div>
+  <div class="cols-6040">
+    <div class="prompt" style="margin-top:0">
+      <div class="bar"><span><b>PROMPT 1</b> · สร้างคลิป</span><span>ws02-product-ad/prompt-01-create.md</span></div>
+<pre>สร้างคลิปโฆษณาสินค้าด้วย Remotion โดยใช้รูปสินค้าจริงที่ฉันวางไว้ที่ <span class="chg">public/product.png</span>
+
+[ขนาดและความยาว]
+- แนวตั้ง 1080x1920 · 30 fps · <span class="chg">12</span> วินาที · ชื่อ Composition: ProductAd
+
+[แบรนด์]
+- พื้นหลังสีครีม <span class="chg">#FFF4E6</span> ตัวอักษรสีเขียวเข้ม <span class="chg">#16302B</span>
+- สีเน้นส้ม <span class="chg">#FF6B4A</span> และเขียว <span class="chg">#0F766E</span>
+- ฟอนต์ Prompt (ติดตั้งผ่าน @fontsource/prompt)
+
+[ลำดับฉาก]
+1) 0–2.5 วิ  Hook <span class="chg">"มีรูปสินค้า"</span> ขึ้นบรรทัดใหม่ <span class="chg">"แต่ยังไม่มีคลิป?"</span> เด้งขึ้นทีละบรรทัด
+2) 2.5–6 วิ  รูปสินค้าเด้งเข้ากลางจอ มีเงา
+   บนรูปขึ้นชื่อ <span class="chg">"E-book AI Motion Graphic"</span>
+   ใต้รูปขึ้น <span class="chg">"คู่มือสร้างคลิปเคลื่อนไหวด้วย Claude"</span>
+3) 6–9 วิ  รูปย่อขึ้นไปด้านบน จุดขาย 3 ข้อเลื่อนเข้าทีละข้อ:
+   <span class="chg">"ทำตามได้ทีละขั้น" / "Prompt พร้อมคัดลอก" / "ไฟล์ตัวอย่างครบชุด"</span>
+4) 9–12 วิ  ป้ายราคาวงกลม <span class="chg">"ฟรี · ดาวน์โหลดได้เลย"</span> เด้งเข้า
+   ตามด้วยชื่อสินค้าและปุ่ม <span class="chg">"รับที่เพจ การตลาดไม่มโน"</span>
+
+<span class="tech">[กติกา]
+- แสดงรูปด้วย Img และ staticFile ห้ามบิดสัดส่วนรูป
+- เว้นขอบบน-ล่าง 200px (safe area)
+- คุมแอนิเมชันด้วยเลขเฟรม ห้ามใช้ CSS animation
+- แยกข้อมูลสินค้า (ชื่อไฟล์รูป ชื่อ จุดขาย ราคา CTA) และสี ไว้ในไฟล์ brand.ts
+- เสร็จแล้วเปิด Remotion Studio ให้ดู</span></pre>
+    </div>
+    <div>
+      <h3 style="margin-top:0">3 จุดที่ต่างจาก Workshop 1</h3>
+      <ul class="anat">
+        <li><span>1</span><b>บอกที่อยู่ของรูป</b>บรรทัดแรกระบุ <code>public/product.png</code> ให้ตรงกับชื่อไฟล์ที่วางไว้ทุกตัวอักษร</li>
+        <li><span>2</span><b>ห้ามบิดสัดส่วนรูป</b>ไม่อย่างนั้นสินค้าอาจถูกยืดให้เต็มกรอบ</li>
+        <li><span>3</span><b>แยกข้อมูลสินค้าไว้ใน brand.ts</b>คือสิ่งที่ทำให้เปลี่ยนสินค้าได้ในขั้นสุดท้าย</li>
+      </ul>
+      <div class="callout ok"><span class="t">ส่งแล้วควรเห็น</span>Claude สร้าง <code>brand.ts</code>, <code>ProductAd.tsx</code> แก้ <code>Root.tsx</code> แล้วเปิด Studio มีชื่อ <b>ProductAd</b> ในรายการด้านซ้าย เล่นแล้วเห็นรูปสินค้าของคุณ</div>
+      <div class="callout warn"><span class="t">รูปไม่ขึ้น?</span>เกือบทุกครั้งเกิดจาก 1) รูปไม่ได้อยู่ในโฟลเดอร์ <code>public</code> 2) ชื่อไฟล์ไม่ตรง รวมถึงนามสกุล <code>.png</code> / <code>.jpg</code> — พิมพ์ถาม Claude: "รูปสินค้าไม่แสดง ช่วยตรวจว่าไฟล์อยู่ที่ไหนและชื่อตรงไหม"</div>
+    </div>
+  </div>
+  {{F:บทที่ 5 · Workshop 2}}
+</section>
+
+<section class="page" id="ws2-fix">
+  {{H:<b>บทที่ 5</b> · Workshop 2 — โฆษณาสินค้า|ดูผลและสั่งแก้}}
+  <div class="kicker"><span class="dot"></span>Workshop 2 · ขั้นที่ 4 · ดูผลและสั่งแก้</div>
+  <h2>รอบแรกเจอ 3 จุด — แก้ได้ใน Prompt เดียว</h2>
+  <p>นี่คือผลรอบแรกจริงของ Workshop นี้ (ไฟล์ <code>ws02-product-ad-v1.mp4</code>) เล่นดูทั้งคลิปแล้วจดเป็น "วินาที + สิ่งที่เห็น"</p>
+  <div class="cols">
+    <div>
+      <div class="cols" style="gap:4mm">
+        <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/v1-t1.5.jpg" alt="" style="width:100%;height:auto;display:block"><div class="ring" style="left:22%;top:93%;width:40%;height:7%"></div><div class="pin" style="left:66%;top:88%">A</div></div><figcaption><b>ก่อนแก้ · 1.5 วิ</b>A รูปสินค้าโผล่ที่ขอบล่างก่อนถึงคิว</figcaption></figure>
+        <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/v1-t11.jpg" alt="" style="width:100%;height:auto;display:block"><div class="ring" style="left:58%;top:13%;width:34%;height:19%"></div><div class="pin" style="left:48%;top:10%">B</div><div class="ring" style="left:14%;top:60%;width:72%;height:12%"></div><div class="pin" style="left:4%;top:64%">C</div></div><figcaption><b>ก่อนแก้ · 11 วิ</b>B ป้ายราคาทับรูป · C ชื่อตก 2 บรรทัด</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <div class="cols" style="gap:4mm">
+        <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/final-t1.5.jpg" alt="" style="width:100%;height:auto;display:block"></div><figcaption><b>หลังแก้ · 1.5 วิ</b>ไม่มีรูปโผล่</figcaption></figure>
+        <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/final-t11.jpg" alt="" style="width:100%;height:auto;display:block"></div><figcaption><b>หลังแก้ · 11 วิ</b>ป้ายไม่บังหน้าปก ชื่ออยู่บรรทัดเดียว</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="cols mt">
+    <div class="prompt" style="margin:0">
+      <div class="bar"><span><b>PROMPT 2</b> · แก้ 3 จุด</span><span>prompt-02-fix.md</span></div>
+<pre>ดูคลิป ProductAd แล้วเจอ 3 จุด ช่วยแก้ และห้ามเปลี่ยนส่วนอื่น
+1) วินาทีที่ 0–2.5 เห็นขอบรูปสินค้าโผล่ที่มุมล่างของจอก่อนถึงคิว
+   → ซ่อนรูปไว้จนถึงวินาทีที่ 2.5
+2) วินาทีที่ 9–12 ป้ายราคาวงกลมทับมุมบนของรูปสินค้า
+   → ย้ายป้ายลงมาไว้ที่มุมขวาล่างของรูป ไม่บังชื่อบนหน้าปก
+3) วินาทีที่ 9–12 ชื่อสินค้าตกเป็น 2 บรรทัด
+   → ให้อยู่บรรทัดเดียวเสมอ ลดขนาดตัวอักษรได้</pre>
+    </div>
+    <div>
+      <div class="callout ok" style="margin-top:0"><span class="t">ผลรอบที่ 2 — ใช้เป็นภาพฉบับสุดท้าย</span>รูปถูกซ่อนจนถึงวินาทีที่ 2.5 · ป้ายราคาย้ายลงมาที่มุมขวาล่างของรูป · ชื่อสินค้าลดขนาดจาก 80 เป็น 68 และอยู่บรรทัดเดียว ฉากอื่นไม่เปลี่ยน</div>
+      <div class="callout"><span class="t">ทำไมแก้ 3 จุดพร้อมกันได้</span>เพราะแต่ละจุดอยู่คนละช่วงเวลาและบอกชัดว่าเห็นอะไร อยากได้อะไร ถ้าจุดที่แก้อยู่ฉากเดียวกันหรือเกี่ยวกัน ให้แก้ทีละจุดแบบ Workshop 1</div>
+      <p class="small">ก่อนส่ง Prompt 2 สำรองไฟล์ไว้ก่อนตามหน้า <span class="pg" data-ref="ws1-between"></span> — โค้ดของทั้งสองรอบอยู่ใน <code>03-source/ws02-product-ad/versions/</code></p>
+    </div>
+  </div>
+  {{F:บทที่ 5 · Workshop 2}}
+</section>
+
+<section class="page" id="ws2-audio">
+  {{H:<b>บทที่ 5</b> · Workshop 2 — โฆษณาสินค้า|เพลงประกอบ}}
+  <div class="kicker"><span class="dot"></span>Workshop 2 · ขั้นที่ 4 · เพิ่มเสียง</div>
+  <h2>เพิ่มเพลงประกอบ หรือเสียงพากย์</h2>
+  <div class="cols">
+    <div>
+      <ol class="steps">
+        <li><b>เตรียมไฟล์เสียง</b><br>ไฟล์ <code>.mp3</code> หรือ <code>.wav</code> ที่คุณมีสิทธิ์ใช้ ตั้งชื่อภาษาอังกฤษ เช่น <code>music.wav</code></li>
+        <li><b>วางในโฟลเดอร์ <code>public</code></b><br>ที่เดียวกับรูปสินค้า</li>
+        <li><b>ส่ง Prompt 3</b> ในแท็บ Code</li>
+        <li><b>ฟังใน Studio</b><br>กดเล่นแล้วเปิดเสียงเครื่อง ถ้าไม่ได้ยิน ดูว่าแท็บเบราว์เซอร์ถูกปิดเสียงอยู่หรือไม่</li>
+      </ol>
+      <div class="prompt"><div class="bar"><span><b>PROMPT 3</b> · ใส่เพลง</span><span>prompt-03-music.md</span></div>
+<pre>ฉันวางไฟล์เพลงไว้ที่ public/music.wav ยาว 12 วินาที
+ใส่เป็นเพลงประกอบคลิป ProductAd ให้เสียงค่อย ๆ ดังขึ้นตอนต้นและเบาลงตอนจบ
+และทำตัวเลือกให้ปิดเพลงได้ เผื่ออยาก Render แบบไม่มีเสียง
+ห้ามเปลี่ยนภาพและจังหวะของคลิป</pre></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">ผลที่ตรวจได้จริง</h3>
+      <table class="tight">
+        <tr><th>ไฟล์</th><th style="width:26%">ภาพ</th><th style="width:26%">เสียง</th></tr>
+        <tr><td><code>ws02-product-ad-nomusic.mp4</code></td><td>H.264 · 12.0 วิ</td><td class="no">ไม่มี</td></tr>
+        <tr class="pick"><td><code>ws02-product-ad-final.mp4</code></td><td>H.264 · 12.0 วิ</td><td class="yes">AAC</td></tr>
+      </table>
+      <p class="small">เพลงในคลิปตัวอย่างเป็นเสียงที่ผู้จัดทำสังเคราะห์ขึ้นเองด้วยโค้ด จึงแจกในชุดไฟล์ได้ (<code>public/music.wav</code>)</p>
+      <div class="callout warn"><span class="t">ลิขสิทธิ์เพลง</span>ใช้เฉพาะเพลงที่คุณมีสิทธิ์ใช้เชิงพาณิชย์ เพลงจากคลังของ TikTok หรือ Reels มักใช้ได้เฉพาะเมื่อใส่ในแอปนั้นเอง ถ้าไม่แน่ใจ ให้ Render แบบไม่มีเสียงแล้วไปเลือกเพลงในแอปตอนโพสต์</div>
+      <div class="callout"><span class="t">เสียงพากย์ (ยังไม่ได้ทดสอบในเล่มนี้)</span>หลักการเดียวกัน: อัดเสียงเป็นไฟล์ วางใน <code>public</code> แล้วสั่งว่า "ใส่ไฟล์ public/voice.mp3 เป็นเสียงพากย์ เริ่มที่วินาทีที่ 0 และลดเสียงเพลงลงครึ่งหนึ่งระหว่างที่มีเสียงพูด" — จังหวะภาพกับเสียงพูดมักต้องสั่งปรับอีก 1–2 รอบ</div>
+    </div>
+  </div>
+  {{F:บทที่ 5 · Workshop 2}}
+</section>
+
+<section class="page" id="ws2-swap">
+  {{H:<b>บทที่ 5</b> · Workshop 2 — โฆษณาสินค้า|Render และเปลี่ยนสินค้า}}
+  <div class="kicker"><span class="dot"></span>Workshop 2 · ขั้นที่ 5 · Render และทำซ้ำ</div>
+  <h2>Render แล้วเปลี่ยนสินค้า ด้วยเทมเพลตเดิม</h2>
+  <div class="cols-6040">
+    <div>
+      <p style="margin-top:0"><b>① Render คลิปแรก</b></p>
+      <div class="prompt" style="margin-top:0"><div class="bar"><span><b>PROMPT</b> · Render</span><span>คัดลอกได้</span></div>
+<pre>Render คลิป ProductAd เป็นไฟล์ out/product-ad.mp4
+เสร็จแล้วบอกตำแหน่งไฟล์ และเปิดโฟลเดอร์นั้นให้ด้วย</pre></div>
+      <p><b>② ทำคลิปสินค้าตัวที่ 2</b> — วางรูปใหม่ใน <code>public</code> (ตัวอย่างนี้คือ <code>product-2.png</code>) แล้วส่ง Prompt 4</p>
+      <div class="prompt" style="margin-top:0"><div class="bar"><span><b>PROMPT 4</b> · เปลี่ยนสินค้า</span><span>prompt-04-swap-product.md</span></div>
+<pre>ใช้ ProductAd เป็นเทมเพลต ทำคลิปสินค้าตัวที่ 2 ชื่อ Composition: ProductAd2
+รูปอยู่ที่ public/product-2.png เปลี่ยนเฉพาะข้อมูลสินค้าตามนี้:
+- Hook: "อยากเห็นตัวอย่าง" ขึ้นบรรทัดใหม่ "ก่อนลงมือทำ?"
+- ชื่อ: "ชุดไฟล์ประกอบ" · คำอธิบาย: "แถมมากับ E-book AI Motion Graphic"
+- จุดขาย: "คลิป MP4 ตัวอย่าง" / "โค้ดทุกโปรเจกต์" / "แม่แบบ Storyboard"
+- ราคา: "ฟรี" · หมายเหตุราคา: "มากับ E-book" · CTA เหมือนเดิม
+สี ฟอนต์ จังหวะ และเพลง ใช้ของเดิมทั้งหมด
+แล้ว Render เป็น out/product-ad-2.mp4</pre></div>
+      <div class="callout ok"><span class="t">สิ่งที่ได้</span>คลิปที่สองใช้เวลาเขียน Prompt สั้นกว่าคลิปแรกมาก เพราะสี ฟอนต์ จังหวะ และเพลงถูกกำหนดไว้แล้ว — ไฟล์จริง: <code>ws02-product-ad-product2.mp4</code></div>
+    </div>
+    <div>
+      <div class="cols" style="gap:4mm">
+        <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/final-t11.jpg" alt="" style="width:100%;height:auto;display:block"></div><figcaption><b>สินค้าที่ 1</b>E-book</figcaption></figure>
+        <figure style="margin:0"><div class="shot phone-s" style="position:relative"><img src="../05-assets/frames/ws02/product2-t11.jpg" alt="" style="width:100%;height:auto;display:block"></div><figcaption><b>สินค้าที่ 2</b>ชุดไฟล์ประกอบ</figcaption></figure>
+      </div>
+      <h3>เช็กลิสต์ก่อนโพสต์โฆษณา</h3>
+      <ul class="check">
+        <li>ชื่อ ราคา และเงื่อนไข ตรงกับที่ขายจริง</li>
+        <li>รูปสินค้าไม่ถูกบัง ไม่ถูกยืด ไม่แตก</li>
+        <li>ดูแบบปิดเสียงแล้วยังเข้าใจ</li>
+        <li>มีสิทธิ์ใช้รูปและเพลงทุกไฟล์</li>
+        <li>เปิดไฟล์บนมือถือของคุณก่อนโพสต์</li>
+      </ul>
+    </div>
+  </div>
+  <div class="assign mt">
+    <div class="kicker" style="color:var(--yellow)"><span class="dot"></span>การบ้าน 20 นาที</div>
+    <p style="margin:0">ถ่ายรูปสินค้าของคุณ 1 ชิ้น เขียน Brief 6 ช่องตามหน้าแรกของ Workshop นี้ แล้วใช้ Prompt 4 เปลี่ยนเป็นสินค้าของคุณ — ถ้าทำสำเร็จ คุณมีเทมเพลตโฆษณาของร้านตัวเองแล้ว 1 แบบ</p>
+  </div>
+  {{F:บทที่ 5 · Workshop 2}}
+</section>

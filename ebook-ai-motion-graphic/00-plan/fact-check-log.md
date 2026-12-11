@@ -33,3 +33,19 @@
 - Prompt ทุกตัวในเล่ม Render ผ่านบน Linux (Remotion 4.0.549) — **ยังไม่ได้ทดสอบบน macOS/Windows**
 - ภาพหน้าจอ claude.com/pricing, claude.com/download, code.claude.com/docs, nodejs.org ถ่ายจริง 11 ธ.ค. 2026
 - หมายเหตุ: โค้ดของ Prompt ในเล่มเขียนในเซสชันผลิตนี้ ไม่ได้มาจากการพิมพ์ Prompt ในแอป Claude Desktop ของผู้อ่านจริง ผลของผู้อ่านจะต่างในรายละเอียด (เล่มแจ้งไว้ในบทที่ 8)
+
+
+## ตรวจเพิ่ม 11 ธ.ค. 2026 (เวอร์ชัน 1.1)
+แหล่ง: code.claude.com/docs/en/desktop-quickstart, /desktop, /model-config
+- แท็บ Code อยู่บนสุดของแถบด้านข้าง ใช้ได้กับ Pro, Max, Ultra, Team, Enterprise · แอป Desktop มี Claude Code ในตัว
+- เริ่มเซสชัน: แถวใต้ช่องพิมพ์ → ตัวเลือกสภาพแวดล้อม → รายการบนสุดในกลุ่ม Local → ตัวเลือกโฟลเดอร์ → Open folder…
+- โหมดขออนุญาต: Manual (ถามก่อนแก้ไฟล์/รันคำสั่ง), Accept edits, Auto, Plan → "ขออนุญาตก่อนเสมอ" ไม่ถูกต้อง
+- Model: Sonnet (งานเบาขอบเขตชัด), Opus (จุดเริ่มต้นที่แนะนำสำหรับงานซับซ้อน), Haiku (งานง่าย) · Effort อยู่ในเมนู Model
+- วงแหวน usage อยู่ในแถวใต้ช่องพิมพ์ โควตาใช้ร่วมกันทุกช่องทางของ Claude Code
+- แนบไฟล์/ภาพ: ปุ่ม + ข้างช่องพิมพ์ หรือลากวาง
+- อัปเดตแอป: Claude → Check for Updates… (macOS) / Help → Check for Updates… (Windows)
+- ไม่พบเอกสารยืนยันปุ่มย้อนกลับที่คืนได้ทุกอย่าง → เล่มแนะนำให้สำรองโฟลเดอร์
+- ลิงก์ที่ตอบ HTTP 200 จากเครือข่ายผู้จัดทำ: claude.com/download, claude.com/pricing, nodejs.org/en/download, support.claude.com, code.claude.com/docs (+ /en/desktop-quickstart)
+- ตรวจไม่ได้จากเครือข่ายผู้จัดทำ: claude.ai และ claude.ai/upgrade (403 สำหรับบอต), remotion.dev/docs, remotion.dev/license, remotion.dev/showcase (ถูกบล็อก) — ต้องเปิดตรวจด้วยเบราว์เซอร์จริงก่อนเผยแพร่
+- กดปุ่ม Render ใน Remotion Studio บนเครื่องทดสอบ: ล้มเหลว (ENOTFOUND remotion.media — เครือข่ายบล็อกการดาวน์โหลดเบราว์เซอร์) ไม่ใช่ผลทดสอบผ่าน
+- วิธีเช็กเครื่อง (Windows About / About This Mac / Storage) เขียนจากความรู้ทั่วไป ไม่ได้ตรวจกับเอกสาร Microsoft / Apple และไม่ได้ทดสอบบนเครื่องจริง

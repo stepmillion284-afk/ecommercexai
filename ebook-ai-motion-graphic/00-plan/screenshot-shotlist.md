@@ -1,25 +1,42 @@
-# รายการภาพหน้าจอ
+# รายการภาพหน้าจอที่ต้องถ่าย (เวอร์ชัน 1.1)
 
-กติกา: **ห้ามสร้างภาพหน้าจอปลอม** — ใส่วงและหมายเลขในเลย์เอาต์ (`.ring`, `.pin`) ห้ามแก้ภาพต้นฉบับ
-วิธีถ่าย: หน้าต่าง ~1440×900, ซูม 100%, โหมดสว่าง, ปิดข้อมูลส่วนตัว (อีเมล ชื่อบัญชี บัตร) วางที่ `05-assets/screenshots/`
+กติกา: **ห้ามสร้างภาพหน้าจอปลอม** ภาพทุกภาพต้องถ่ายจากเครื่องจริงที่เข้าสู่ระบบ Claude แล้ว
 
-## ยังขาด — ต้องถ่ายจากเครื่องผู้จัดทำ (ต้องใช้ Claude Desktop ที่เข้าสู่ระบบแล้ว)
-| หน้า | ภาพ | จุดที่ต้องชี้ | ชื่อไฟล์ |
+## วิธีส่งภาพ
+1. ถ่ายที่หน้าต่างกว้างราว 1440×900 ซูม 100% โหมดสว่าง
+2. ปิดข้อมูลส่วนตัว: อีเมล ชื่อบัญชี เลขบัตร ที่อยู่
+3. ตั้งชื่อไฟล์ตามรหัส เช่น `S05.png` วางที่ `05-assets/screenshots/owner/`
+4. รัน `node 07-layout/build.js book.html` — กรอบแดงรหัสนั้นจะถูกแทนด้วยภาพจริงอัตโนมัติ
+   (วงและหมายเลขชี้จุดต้องเพิ่มในไฟล์ `07-layout/parts/*.html` หลังเห็นภาพจริง)
+
+## A. มีช่องรอในเล่มแล้ว (9 ภาพ — ต้องมีก่อนเผยแพร่)
+| รหัส | หน้า | ภาพ | จุดที่ต้องชี้ |
 |---|---|---|---|
-| 14 | Claude Desktop — แท็บ Code และการเลือกโฟลเดอร์ | แท็บ Code, ปุ่มเลือกโฟลเดอร์ | `claude-desktop-code-tab.png` |
-| 23 | Claude Code ขณะรับ Prompt 1 ของ WS1 และขออนุญาตแก้ไฟล์ | ช่องพิมพ์, ปุ่มอนุญาต | `claude-code-ws01-prompt1.png` |
+| S01 | 13 | หน้าสมัครบัญชีที่ claude.ai | ปุ่มสมัครด้วย Google, ช่องอีเมล |
+| S02 | 13 | หน้าเลือกแพ็กเกจ / อัปเกรด | ปุ่ม Pro, ตัวเลือกรายเดือน, ราคาที่แสดงจริง |
+| S03 | 15 | Windows: Settings → System → About | Installed RAM, Edition, Version |
+| S04 | 15 | Mac: About This Mac | Memory, macOS |
+| S05 | 18 | Claude Desktop เปิดแท็บ Code | แท็บ Code, แถวปุ่มใต้ช่องพิมพ์ (Local, โฟลเดอร์, โหมดขออนุญาต, Model) |
+| S06 | 18 | หน้าต่าง Open folder… ขณะเลือก `motion` | โฟลเดอร์ motion, ปุ่มยืนยัน |
+| S07 | 19 | กล่องขออนุญาตรันคำสั่ง (โหมด Manual) | ปุ่มอนุญาต / ปฏิเสธ, คำสั่งที่ขอ |
+| S08 | 20 | แท็บ Code หลังติดตั้ง Remotion + Skills เสร็จ | ข้อความสรุปของ Claude |
+| S09 | 29 | แท็บ Code ขณะวาง Prompt 1 ของ Workshop 1 | ช่องพิมพ์, รายการไฟล์ที่ถูกสร้าง |
 
-เสริม (ไม่บังคับ): หน้าเลือกแพ็กเกจที่แสดงราคาท้องถิ่นจริง, หน้า Node.js บน Windows/macOS แทนภาพ Linux หน้า 12
-
-## มีแล้ว (ถ่ายจริง 9–11 ธ.ค. 2026)
-| หน้า | ไฟล์ | เนื้อหา |
+## B. ภาพตาม Brief ข้อ 3.1 ที่ยังไม่มีช่องในเล่ม (เพิ่มช่องให้เมื่อได้ภาพ)
+| รหัส | ขั้นตอน | หมายเหตุ |
 |---|---|---|
-| 8 | `claude-pricing.png` | หน้าราคา claude.com/pricing |
-| 10 | `claude-download.png` | หน้า claude.com/download |
-| 10 | `claude-desktop-quickstart-doc.png` | เอกสารทางการ Claude Code on desktop |
-| 11 | `claude-code-requirements.png` | ข้อกำหนดระบบ Claude Code |
-| 12 | `nodejs-download.png` | nodejs.org/en/download (ถ่ายจาก Linux) |
-| 14, 21 | `remotion-studio-ws01.png` | Remotion Studio เปิดโปรเจกต์ WS1 |
-| 25 | `remotion-studio-error.png` | Error จริงใน Studio |
+| S10 | หน้าชำระเงินสำเร็จ / เข้าสู่ระบบแล้วเห็นแพ็กเกจ Pro | ปิดข้อมูลบัตร |
+| S11 | ตัวติดตั้ง Claude Desktop (Windows และ Mac) | |
+| S12 | ตัวติดตั้ง Node.js หน้าสุดท้ายที่ขึ้นว่าเสร็จ | |
+| S13 | เมนูเลือก Model และ Effort | |
+| S14 | Claude ขณะรันคำสั่งติดตั้ง Remotion / Skills | |
+| S15 | Remotion Studio ที่ Claude เปิดให้ (แผงพรีวิวในแอป หรือเบราว์เซอร์) | |
+| S16 | Studio ขณะ Render สำเร็จ (แถบความคืบหน้า / รายการ Render เสร็จ) | ในเครื่องผู้จัดทำกดแล้วไม่ผ่าน |
+| S17 | File Explorer / Finder เปิดโฟลเดอร์ `my-video/out` เห็นไฟล์ .mp4 | |
+| S18 | ไฟล์ MP4 เปิดเล่นในโปรแกรมดูวิดีโอ | |
+| S19 | หน้า nodejs.org/en/download จาก Windows หรือ Mac (แทนภาพที่ถ่ายจาก Linux) | ไม่บังคับ |
 
-ผลลัพธ์เทอร์มินัลจริง (ข้อความ): `05-assets/terminal/`
+## C. มีแล้ว (ถ่ายจริง 9–11 ธ.ค. 2026 อยู่ใน `05-assets/screenshots/`)
+`claude-pricing.png` · `claude-download.png` · `claude-code-requirements.png` · `nodejs-download-crop-a/b.png` · `remotion-studio-ws01.png` · `remotion-studio-error.png` · `remotion-studio-render-dialog.png`
+
+หมายเหตุ: หน้า 18 มี "แผนผังตำแหน่งปุ่ม" ที่วาดตามเอกสารทางการและเขียนกำกับว่าไม่ใช่ภาพหน้าจอ ควรลบออกเมื่อได้ S05

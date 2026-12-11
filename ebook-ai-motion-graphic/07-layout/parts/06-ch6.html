@@ -3,7 +3,7 @@
   {{H:<b>บทที่ 6</b> · แก้ไขผลงาน แก้ Error และ Export|แก้ Error}}
   <div class="kicker"><span class="dot"></span>บทที่ 6</div>
   <h1>แก้ไขผลงาน แก้ Error<br>และ Export MP4</h1>
-  <p class="lead mt">ทุกปัญหาในบทนี้ <mark>เกิดขึ้นจริงระหว่างทำหนังสือเล่มนี้</mark> — เจอแล้วไม่ต้องตกใจ วิธีแก้เกือบทั้งหมดคือ "บอก Claude ให้ชัด"</p>
+  <p class="lead mt">หน้านี้คือปัญหาด้านภาพที่ <mark>เกิดขึ้นจริงระหว่างทำหนังสือเล่มนี้</mark> หน้าถัดไปคือตารางแก้ 10 ปัญหาด้านระบบที่มือใหม่มักเจอ — วิธีแก้เกือบทั้งหมดคือ "บอก Claude ให้ชัด"</p>
 
   <h3>6.1 เมื่อจอ Studio ขึ้น Error</h3>
   <div class="cols-6040">
@@ -41,57 +41,94 @@
     <tr><td>คำไทยถูกตัดกลางคำ</td><td>Bonus 03</td><td>"ขึ้นบรรทัดใหม่หลังคำว่า … เท่านั้น"</td></tr>
     <tr><td>เนื้อหากองอยู่ครึ่งบนของจอ</td><td>Bonus 01, 04, 07</td><td>"จัดเนื้อหาทั้งหมดให้อยู่กึ่งกลางจอในแนวตั้ง"</td></tr>
     <tr><td>จอแดงหลังแก้ข้อความเอง</td><td>ภาพ 6.1</td><td>คัดลอก Error ไปวาง แล้วพิมพ์ "แก้ Error นี้"</td></tr>
-    <tr><td>พิมพ์ <code>node -v</code> แล้วไม่รู้จักคำสั่ง</td><td>หลังติดตั้ง Node.js</td><td>ปิดแล้วเปิดเทอร์มินัลใหม่ หรือรีสตาร์ตเครื่อง</td></tr>
+    <tr><td>รูปสินค้าโผล่ก่อนถึงคิว</td><td>Workshop 2 รอบแรก</td><td>"ซ่อนรูปไว้จนถึงวินาทีที่ 2.5"</td></tr>
+    <tr><td>ป้ายราคาทับรูปสินค้า</td><td>Workshop 2 รอบแรก</td><td>"ย้ายป้ายไปมุมขวาล่างของรูป ไม่บังหน้าปก"</td></tr>
   </table>
 
-  <div class="callout tip"><span class="t">หลักจำ 3 ข้อ</span>1) แก้ทีละเรื่อง แล้วดูทุกฉากใหม่ &nbsp;·&nbsp; 2) บอกเสมอว่าอะไร "ห้ามเปลี่ยน" &nbsp;·&nbsp; 3) ถ้าแก้ 2–3 รอบแล้วยังไม่ได้ ให้พิมพ์ว่า "ย้อนกลับไปเวอร์ชันก่อนหน้า แล้วลองวิธีอื่น"</div>
+  <div class="callout tip"><span class="t">หลักจำ 3 ข้อ</span>1) แก้ทีละเรื่อง แล้วดูทุกฉากใหม่ &nbsp;·&nbsp; 2) บอกเสมอว่าอะไร "ห้ามเปลี่ยน" &nbsp;·&nbsp; 3) ถ้าแก้ 2–3 รอบแล้วยังไม่ได้ ให้นำไฟล์ที่สำรองไว้กลับมาใช้ แล้วลองอธิบายใหม่ด้วยคำอื่น (วิธีสำรองอยู่หน้า <span class="pg" data-ref="ws1-between"></span>)</div>
+  {{F:บทที่ 6 · แก้ไขผลงาน แก้ Error และ Export}}
+</section>
+
+<section class="page" id="ch6-fix">
+  {{H:<b>บทที่ 6</b> · แก้ไขผลงาน แก้ Error และ Export|แก้ 10 ปัญหา}}
+  <div class="kicker"><span class="dot"></span>6.3</div>
+  <h2>ตารางแก้ 10 ปัญหาด้านระบบ</h2>
+  <p style="margin-bottom:1mm">เรียงตามลำดับที่มักเจอ ลองวิธีในคอลัมน์ "ลองเองก่อน" ถ้ายังไม่ได้ให้คัดลอกประโยคในคอลัมน์ขวาไปถาม Claude (ปัญหาที่ 1 และ 6 ถามในแชตธรรมดาหรือเว็บ ที่เหลือถามในแท็บ Code)</p>
+  <table class="tight">
+    <tr><th style="width:3%">#</th><th style="width:19%">อาการ</th><th>ลองเองก่อน</th><th style="width:31%">พิมพ์บอก Claude ว่า</th></tr>
+    <tr><td>1</td><td><b>ไม่พบแท็บ Code</b> หรือกดแล้วให้อัปเกรด / Error 403</td><td>ตรวจว่าบัญชีเป็น Pro ขึ้นไป · ออกจากระบบแล้วเข้าใหม่ด้วยบัญชีที่จ่ายเงิน · อัปเดตแอป (Windows: Help → Check for Updates · Mac: Claude → Check for Updates) · แถบข้างเป็นไอคอนให้ชี้เมาส์ดูชื่อ</td><td>"ฉันใช้แพ็กเกจ Pro แต่ไม่เห็นแท็บ Code ในแอป Desktop ต้องตรวจอะไร" (แนบภาพหน้าจอ)</td></tr>
+    <tr><td>2</td><td><b>ไม่พบโฟลเดอร์งาน</b> หรือเลือกผิดโฟลเดอร์</td><td>กดตัวเลือกโฟลเดอร์ใต้ช่องพิมพ์ → Open folder… → Documents → motion → my-video · ดูชื่อโฟลเดอร์ในแถวใต้ช่องพิมพ์ทุกครั้งก่อนสั่ง</td><td>"ตอนนี้คุณทำงานอยู่ในโฟลเดอร์ไหน มีโปรเจกต์ Remotion อยู่ในนี้ไหม"</td></tr>
+    <tr><td>3</td><td><b>ติดตั้ง Node.js ไม่สำเร็จ</b> หรือ Claude บอกว่าไม่พบ Node.js</td><td>ดาวน์โหลดตัวติดตั้ง LTS ใหม่จาก nodejs.org แล้วติดตั้งซ้ำ · ปิดแอป Claude แล้วเปิดใหม่ · รีสตาร์ตเครื่อง 1 ครั้ง · เครื่องบริษัทอาจต้องให้ผู้ดูแลติดตั้ง</td><td>"ตรวจว่าเครื่องนี้มี Node.js ไหม (node -v) ถ้าไม่พบ บอกสาเหตุที่เป็นไปได้เป็นภาษาไทย"</td></tr>
+    <tr><td>4</td><td><b>ติดตั้ง Remotion ไม่สำเร็จ</b> ค้างนานหรือขึ้น Error</td><td>ตรวจอินเทอร์เน็ต · ตรวจว่าพื้นที่ว่างพอ · macOS ต้องเวอร์ชัน 15 ขึ้นไป · ลบโฟลเดอร์ my-video ที่สร้างค้างไว้แล้วส่ง Prompt เตรียมโปรเจกต์ใหม่</td><td>"การติดตั้ง Remotion ล้มเหลว ช่วยอ่าน Error ด้านบน บอกสาเหตุ แล้วลองใหม่"</td></tr>
+    <tr><td>5</td><td><b>เปิด Studio ไม่ได้</b> หน้าเว็บขาวหรือเข้า localhost ไม่ได้</td><td>ตรวจว่าเลือกโฟลเดอร์ my-video (ไม่ใช่ motion) · ปิดแท็บเบราว์เซอร์เก่าแล้วเปิดลิงก์ใหม่ที่ Claude ให้ · เลขท้ายลิงก์อาจไม่ใช่ 3000 ให้ใช้ตามที่ Claude แจ้ง</td><td>"เปิด Remotion Studio ไม่ได้ ช่วยปิดตัวที่ค้างอยู่ เปิดใหม่ แล้วบอกลิงก์ที่ต้องเปิด"</td></tr>
+    <tr><td>6</td><td><b>Claude แจ้งว่าใช้โควตาหมด</b></td><td>ดูเวลาที่แอปแจ้งว่าใช้ได้อีกครั้ง แล้วกลับมาทำต่อ งานในโฟลเดอร์ไม่หาย · ครั้งถัดไปรวมการแก้หลายจุดไว้ใน Prompt เดียว และเริ่มเซสชันใหม่เมื่อเปลี่ยนคลิป</td><td>ถามในเว็บ <a class="lk" href="https://support.claude.com">support.claude.com</a> หรือดูวงแหวน usage ใต้ช่องพิมพ์</td></tr>
+    <tr><td>7</td><td><b>Render ไม่สำเร็จ</b></td><td>เล่นคลิปใน Studio ให้จบก่อน ถ้ามีจอแดงให้แก้ Error ก่อน · ปิดโปรแกรมหนัก ๆ · ถ้ากดปุ่ม Render ใน Studio ไม่ผ่าน ให้สั่ง Claude Render แทน</td><td>"Render คลิป [ชื่อ] ไม่ผ่าน ช่วยอ่าน Error แก้ แล้ว Render ใหม่เป็น out/[ชื่อ].mp4"</td></tr>
+    <tr><td>8</td><td><b>หาไฟล์ MP4 ไม่เจอ</b></td><td>เปิด Documents/motion/my-video/out · ถ้าไม่มีโฟลเดอร์ out แปลว่ายัง Render ไม่สำเร็จ</td><td>"ไฟล์ MP4 ที่เพิ่ง Render อยู่ที่ไหน ช่วยเปิดโฟลเดอร์ให้หน่อย"</td></tr>
+    <tr><td>9</td><td><b>รูปสินค้าหรือฟอนต์ไม่แสดง</b></td><td>รูปต้องอยู่ในโฟลเดอร์ public และชื่อไฟล์ตรงทุกตัวอักษรรวมนามสกุล · ชื่อไฟล์เป็นภาษาอังกฤษ ไม่มีเว้นวรรค</td><td>"รูป public/[ชื่อไฟล์] ไม่แสดง ช่วยตรวจ" หรือ "ตัวอักษรไทยไม่ใช่ฟอนต์ Prompt ช่วยติดตั้งผ่าน @fontsource/prompt และโหลดให้ถูก"</td></tr>
+    <tr><td>10</td><td><b>แก้งานแล้วส่วนอื่นเปลี่ยนไปด้วย</b></td><td>นำไฟล์ที่สำรองไว้กลับมา (หน้า <span class="pg" data-ref="ws1-between"></span>) · สั่งแก้ทีละจุด · ปิดท้ายทุก Prompt แก้ด้วย "ห้ามเปลี่ยนส่วนอื่น"</td><td>"การแก้ล่าสุดทำให้ [ฉากไหน] เปลี่ยน ช่วยคืนส่วนนั้นให้เหมือนก่อนแก้ และคงสิ่งที่ฉันขอแก้ไว้"</td></tr>
+  </table>
+  <div class="cols mt">
+    <div class="callout" style="margin:0;font-size:8.8pt"><span class="t">ที่มาของตารางนี้</span>ข้อ 7–10 และปัญหาด้านภาพในหน้าก่อน เจอจริงระหว่างทำเล่มนี้ · ข้อ 1–6 เรียบเรียงจากเอกสารทางการและข้อกำหนดระบบ <b>ผู้จัดทำยังไม่ได้ทดสอบบน Windows และ macOS</b> ถ้าวิธีในตารางไม่ได้ผล บอกเราผ่านแบบสอบถามท้ายเล่ม</div>
+    <div class="callout tip" style="margin:0;font-size:8.8pt"><span class="t">ถามให้ได้คำตอบเร็ว</span>บอก 3 อย่างเสมอ: 1) กำลังทำขั้นไหน 2) เห็นอะไรบนจอ (คัดลอกข้อความ Error หรือแนบภาพหน้าจอ) 3) ใช้ Windows หรือ Mac</div>
+  </div>
   {{F:บทที่ 6 · แก้ไขผลงาน แก้ Error และ Export}}
 </section>
 
 <section class="page" id="ch6-export">
   {{H:<b>บทที่ 6</b> · แก้ไขผลงาน แก้ Error และ Export|Export MP4}}
-  <div class="kicker"><span class="dot"></span>6.3</div>
-  <h2>Export MP4: คำสั่งเดียว และตัวเลือกที่ควรรู้</h2>
-  <p>คำสั่งพื้นฐานคือ <code>npx remotion render ชื่อComposition ไฟล์ปลายทาง</code> หรือกดปุ่ม Render ใน Studio หรือพิมพ์บอก Claude Code ว่า "Render คลิปนี้เป็น MP4" ก็ได้เหมือนกัน</p>
-  <div class="cmd"><span>TERMINAL</span><code>npx remotion render TextAnimation out/my-clip.mp4</code></div>
-
-  <h3>ตัวเลือกเพิ่มเติม — ทดสอบจริงกับคลิป Workshop 1 (10 วินาที)</h3>
-  <table>
-    <tr><th style="width:30%">เติมท้ายคำสั่ง</th><th>ใช้เมื่อ</th><th style="width:27%">ผลที่วัดได้จริง</th></tr>
-    <tr><td>(ไม่เติมอะไร)</td><td>ใช้งานทั่วไป คุณภาพเต็ม</td><td>1080×1920 · 0.78 MB</td></tr>
-    <tr><td><code>--crf=28</code></td><td>อยากได้ไฟล์เล็กลง (เลขยิ่งมาก ไฟล์ยิ่งเล็ก คุณภาพลดลง)</td><td>1080×1920 · 0.29 MB</td></tr>
-    <tr><td><code>--scale=0.5</code></td><td>ทำไฟล์ตัวอย่างส่งให้ลูกค้าดูเร็ว ๆ</td><td>540×960 · 0.43 MB</td></tr>
-    <tr><td><code>--frames=0-59</code></td><td>Render เฉพาะบางช่วง (เฟรม 0–59 = 2 วินาทีแรก)</td><td>ยาว 2.0 วินาที</td></tr>
-    <tr><td><code>--codec=gif</code></td><td>ต้องการไฟล์ GIF (ควรใช้คู่กับ --scale และ --frames)</td><td>ได้ไฟล์ .gif</td></tr>
-  </table>
-  <p class="small">ขนาดไฟล์ขึ้นกับเนื้อหาในคลิป ตัวเลขด้านบนเป็นผลจากคลิป Workshop 1 เท่านั้น</p>
-
-  <div class="cols mt">
+  <div class="kicker"><span class="dot"></span>6.4</div>
+  <h2>Export MP4: 2 วิธี และไฟล์ไปอยู่ที่ไหน</h2>
+  <div class="cols">
     <div>
-      <div class="kicker"><span class="dot"></span>6.4</div>
-      <h3 style="margin-top:0">เลือกขนาดคลิปให้ตรงที่โพสต์</h3>
-      <table>
-        <tr><th>สัดส่วน</th><th>ขนาด</th><th>ใช้กับ</th></tr>
-        <tr><td><b>9:16</b></td><td>1080×1920</td><td>TikTok, Reels, Shorts, Story</td></tr>
-        <tr><td><b>1:1</b></td><td>1080×1080</td><td>โพสต์ฟีด</td></tr>
-        <tr><td><b>16:9</b></td><td>1920×1080</td><td>YouTube, งานนำเสนอ, จอทีวี</td></tr>
-      </table>
-      <p class="small">ข้อกำหนดความยาวและขนาดไฟล์ของแต่ละแพลตฟอร์มเปลี่ยนบ่อย ให้ตรวจหน้าช่วยเหลือของแพลตฟอร์มก่อนโพสต์งานสำคัญ</p>
-      <div class="callout tip"><span class="t">อยากได้หลายสัดส่วนจากคลิปเดียว</span>พิมพ์ว่า "ทำ Composition เพิ่มอีกขนาด 1080x1080 ใช้เนื้อหาเดียวกัน จัดวางใหม่ให้พอดีจอ"</div>
+      <h4 style="margin-top:0">วิธีที่ 1 — สั่ง Claude (แนะนำ)</h4>
+      <div class="prompt" style="margin-top:0"><div class="bar"><span><b>PROMPT</b> · Render</span><span>คัดลอกได้</span></div>
+<pre>Render คลิป <span class="chg">TextAnimation</span> เป็นไฟล์ out/<span class="chg">my-clip</span>.mp4
+เสร็จแล้วบอกตำแหน่งไฟล์ และเปิดโฟลเดอร์นั้นให้ด้วย</pre></div>
+      <p class="small">ส่วนสีเหลืองคือชื่อ Composition (ดูจากรายการด้านซ้ายของ Studio) และชื่อไฟล์ที่อยากได้ — วิธีนี้ใช้ทำคลิปทุกคลิปในเล่ม (รันคำสั่ง render บน Linux)</p>
     </div>
     <div>
+      <h4 style="margin-top:0">วิธีที่ 2 — กดปุ่ม Render ใน Studio</h4>
+      <ol class="steps">
+        <li>กดปุ่ม <b>Render</b> มุมขวาล่างของ Studio (หมายเลข 6 ในภาพ 3.4)</li>
+        <li>ตรวจช่อง <b>Output name</b> <span class="mk">Ⓐ</span> เป็น <code>out/ชื่อไฟล์.mp4</code> แก้ชื่อได้</li>
+        <li>กดปุ่ม <b>Render video</b> <span class="mk">Ⓑ</span> แล้วรอแถบความคืบหน้า</li>
+      </ol>
+    </div>
+  </div>
+  <figure style="margin:1mm auto;width:66%">
+    <div class="shot">
+      <img src="../05-assets/screenshots/remotion-studio-render-dialog.png" alt="หน้าต่าง Render ของ Remotion Studio">
+      <div class="ring" style="left:55%;top:48.4%;width:20.4%;height:6%"></div>
+      <div class="pin" style="left:51.5%;top:51.4%">A</div>
+      <div class="ring" style="left:64.5%;top:31.2%;width:11.2%;height:6.2%"></div>
+      <div class="pin" style="left:78.5%;top:34.3%">B</div>
+    </div>
+    <figcaption><b>ภาพ 6.2</b>หน้าต่าง Render จริงของ Remotion Studio (โปรเจกต์ Workshop 1) — ในการทดสอบของผู้จัดทำ กดปุ่ม B แล้ว<b style="font-family:inherit">ไม่สำเร็จ</b> เพราะเครือข่ายของเครื่องทดสอบบล็อกการดาวน์โหลดส่วนประกอบ จึงยังยืนยันผลของวิธีที่ 2 ไม่ได้ ถ้าคุณกดแล้วไม่ผ่าน ให้ใช้วิธีที่ 1</figcaption>
+  </figure>
+  <div class="cols mt">
+    <div>
       <div class="kicker"><span class="dot"></span>6.5</div>
+      <h3 style="margin-top:0">ไฟล์อยู่ที่ไหน และตั้งชื่ออย่างไร</h3>
+      <ul class="clean small">
+        <li>ไฟล์อยู่ในโฟลเดอร์ <code>out</code> ข้างในโปรเจกต์: <code>Documents/motion/my-video/out/</code></li>
+        <li>ตั้งชื่อเป็นภาษาอังกฤษ ไม่เว้นวรรค บอกสินค้าและวันที่ เช่น <code>promo-dec-v2.mp4</code></li>
+        <li>Render ชื่อเดิมซ้ำ ไฟล์เก่าจะถูกเขียนทับ เปลี่ยนชื่อถ้าอยากเก็บทั้งสองไฟล์</li>
+        <li>ไฟล์ MP4 แก้ไม่ได้ แต่โฟลเดอร์โปรเจกต์แก้ได้ตลอด เก็บโฟลเดอร์ไว้เป็นเทมเพลต</li>
+      </ul>
+      <p class="small"><b>ขนาดคลิป:</b> 9:16 (1080×1920) สำหรับ TikTok, Reels, Shorts · 1:1 (1080×1080) โพสต์ฟีด · 16:9 (1920×1080) YouTube และจอทีวี — อยากได้หลายสัดส่วน พิมพ์ว่า "ทำ Composition เพิ่มอีกขนาด 1080x1080 ใช้เนื้อหาเดียวกัน จัดวางใหม่ให้พอดีจอ"</p>
+    </div>
+    <div>
+      <div class="kicker"><span class="dot"></span>6.6</div>
       <h3 style="margin-top:0">เช็กลิสต์ก่อนส่งงานหรือโพสต์</h3>
       <ul class="check">
         <li>ดูครบทั้งคลิปแบบปิดเสียง เข้าใจได้ไหม</li>
         <li>ไม่มีข้อความชิดขอบ โดนตัด หรือซ้อนกัน</li>
         <li>ภาษาไทย: ไม่มีสระลอย ไม่ตัดคำกลางคำ</li>
         <li>ขอบบน-ล่างเว้นไว้ ไม่โดนปุ่มของแอปบัง</li>
-        <li>สี ฟอนต์ โลโก้ ตรงแบรนด์</li>
-        <li>ราคา วันที่ เงื่อนไข ถูกต้องตามจริง</li>
-        <li>เปิดไฟล์บนมือถือจริงก่อนโพสต์</li>
+        <li>สี ฟอนต์ ราคา วันที่ เงื่อนไข ถูกต้อง</li>
+        <li>เปิดไฟล์บนมือถือของคุณก่อนโพสต์</li>
       </ul>
-      <div class="callout"><span class="t">เก็บโปรเจกต์ไว้เสมอ</span>ไฟล์ MP4 แก้ไม่ได้ แต่โฟลเดอร์โปรเจกต์แก้ได้ตลอด เก็บโฟลเดอร์ไว้เป็นเทมเพลตสำหรับคลิปถัดไป</div>
+      <div class="callout" style="font-size:8.8pt"><span class="t">อยากได้ไฟล์เล็กลง ตัดบางช่วง หรือ GIF</span>มีตัวเลือกเพิ่มเติมที่ทดสอบแล้วในภาคเสริมหน้า <span class="pg" data-ref="appx"></span> หรือพิมพ์บอก Claude เช่น "Render ใหม่ให้ไฟล์เล็กลง"</div>
     </div>
   </div>
   {{F:บทที่ 6 · แก้ไขผลงาน แก้ Error และ Export}}

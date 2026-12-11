@@ -97,3 +97,32 @@ tr.pick td{background:var(--yellow-soft)!important}
 .back .lead{color:rgba(255,255,255,.8)}
 
 .cols>*,.cols-3>*,.cols-6040>*,.cols-4060>*{min-width:0}
+
+/* ---------- Workflow bar (หัวกระดาษ) ---------- */
+.page > .road{position:absolute;top:7mm;left:var(--m-x);right:var(--m-x);font-family:var(--head)}
+.road-main{display:grid;grid-template-columns:repeat(8,1fr);gap:1mm}
+.road-main span{font-size:6.6pt;font-weight:600;color:var(--ink-faint);padding:1.3mm 0 1.1mm;border-top:.8mm solid var(--line);white-space:nowrap;overflow:hidden}
+.road-main span i{font-style:normal;font-weight:800;margin-right:1mm}
+.road-main span.done{border-top-color:var(--yellow);color:var(--ink-soft)}
+.road-main span.on{border-top-color:var(--navy);color:var(--navy);font-weight:800}
+.road-main span.on i{background:var(--navy);color:#fff;border-radius:50%;display:inline-block;width:3.4mm;height:3.4mm;line-height:3.4mm;text-align:center;font-size:6pt}
+.road-ws{display:flex;align-items:center;gap:1.6mm;margin-top:.6mm;background:var(--yellow-soft);border-radius:1.4mm;padding:1mm 2.4mm;font-size:6.8pt;color:var(--ink-faint)}
+.road-ws b{color:var(--navy);font-weight:800;margin-right:1.5mm}
+.road-ws em{font-style:normal;color:var(--ink-faint)}
+.road-ws span i{font-style:normal;font-weight:800;margin-right:.8mm}
+.road-ws span.done{color:var(--ink-soft)}
+.road-ws span.on{background:var(--navy);color:#fff;font-weight:800;border-radius:1mm;padding:.5mm 2mm}
+.page:has(> .road.has-ws){padding-top:calc(var(--m-top) + 4mm)}
+
+/* ---------- ภาพจำลองเบราว์เซอร์ (ไม่ใช่ภาพหน้าจอ) ---------- */
+.browser{border:.4mm solid var(--navy);border-radius:2.4mm;overflow:hidden;position:relative;background:#fff}
+.browser .tabs{background:#E7EAF1;padding:1.6mm 2.4mm 0;display:flex;gap:1.4mm;align-items:flex-end}
+.browser .tabs b{width:2.2mm;height:2.2mm;border-radius:50%;background:#B9C0CE;margin-bottom:1.8mm}
+.browser .tabs span{background:#fff;border-radius:1.4mm 1.4mm 0 0;font-size:7pt;padding:1mm 4mm;margin-left:2mm;font-family:var(--head)}
+.browser .addr{display:flex;gap:2mm;align-items:center;padding:1.8mm 2.4mm;border-bottom:.3mm solid var(--line)}
+.browser .addr u{text-decoration:none;color:var(--ink-faint);font-size:9pt}
+.browser .addr code{flex:1;border:.6mm solid var(--yellow);box-shadow:0 0 0 .5mm var(--navy);border-radius:4mm;padding:.8mm 3.4mm;font-size:8.6pt;background:#fff}
+.browser .body{height:16mm;display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:8pt}
+.browser .pin{position:absolute;width:6mm;height:6mm;border-radius:50%;background:var(--yellow);color:var(--navy-deep);font-family:var(--head);font-weight:800;font-size:9pt;display:flex;align-items:center;justify-content:center;right:5mm;top:5.6mm}
+.sub{font-size:9pt;color:var(--ink-soft);margin:.6mm 0 0;padding-left:4mm;list-style:disc}
+.sub li{margin:0}

@@ -34,61 +34,151 @@
     </ul>
     <ul class="check">
       <li>ติดตั้ง Claude Desktop และเข้าสู่ระบบแล้ว</li>
-      <li>รู้วิธีเปิด Terminal (Mac) หรือ PowerShell (Windows)</li>
+      <li>อ่านพื้นฐาน 4 อย่างในหน้าถัดไปแล้ว</li>
     </ul>
   </div>
-  <div class="callout tip"><span class="t">เปิดเทอร์มินัลอย่างไร</span><b>Mac:</b> กด Command + Space พิมพ์ Terminal แล้วกด Enter · <b>Windows:</b> กดปุ่ม Windows พิมพ์ PowerShell แล้วกด Enter — เราจะใช้แค่ไม่กี่คำสั่ง คัดลอกจากกล่องในเล่มไปวางได้เลย</div>
+  <div class="callout tip"><span class="t">ไม่เคยติดตั้งโปรแกรมเองเลย?</span>หน้าถัดไปอธิบายพื้นฐาน 4 อย่างที่ใช้ตลอดบทนี้: เปิดเว็บจากลิงก์ ติดตั้งไฟล์ที่ดาวน์โหลด ใช้เทอร์มินัล และวิธีถาม Claude เมื่อติด</div>
   {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
 </section>
 
-<section class="page" id="ch3-node">
-  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Node.js และ Claude Desktop}}
+<section class="page" id="ch3-basics">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|พื้นฐาน}}
   <div class="kicker"><span class="dot"></span>3.2</div>
-  <h2>ติดตั้ง Node.js</h2>
-  <p>Node.js คือโปรแกรมพื้นฐานที่ Remotion ใช้ทำงาน ติดตั้งครั้งเดียวแล้วไม่ต้องเปิดใช้เอง</p>
-  <div class="cols-4060">
-    <ol class="steps">
-      <li><b>เปิด nodejs.org/en/download</b></li>
-      <li><b>เลือกเวอร์ชันที่มีป้าย LTS</b><br>หน้าเว็บจะเลือกระบบของคุณให้อัตโนมัติ</li>
-      <li><b>ดาวน์โหลดตัวติดตั้งสำเร็จรูป</b><br>ที่บรรทัด "Or get a prebuilt Node.js for…" แล้วกดติดตั้งตามขั้นตอนจนจบ</li>
-      <li><b>ตรวจว่าติดตั้งสำเร็จ</b><br>เปิดเทอร์มินัลใหม่ แล้วพิมพ์:</li>
-    </ol>
-    <figure style="margin-top:0">
-      <div class="shot">
-        <img src="../05-assets/screenshots/nodejs-download.png" alt="หน้าดาวน์โหลด Node.js" style="max-height:78mm;object-fit:cover;object-position:top">
-        <div class="ring" style="left:11.6%;top:10.6%;width:12.6%;height:6.6%"></div>
-        <div class="pin" style="left:27%;top:14%">2</div>
-        <div class="ring" style="left:.6%;top:80.2%;width:21.5%;height:6.2%"></div>
-        <div class="pin" style="left:26%;top:83.3%">3</div>
+  <h2>พื้นฐาน 4 อย่าง ที่ใช้ตลอดบทนี้</h2>
+  <p style="margin-bottom:1mm">ถ้าคุณติดตั้งโปรแกรมเองเป็นอยู่แล้ว ข้ามหน้านี้ได้เลย</p>
+
+  <div class="cols">
+    <div>
+      <h4>① เปิดเว็บจาก "ลิงก์" ในเล่ม</h4>
+      <div class="browser">
+        <div class="tabs"><b></b><b></b><b></b><span>แท็บใหม่</span></div>
+        <div class="addr"><u>←</u><u>→</u><u>⟳</u><code>nodejs.org/en/download</code></div>
+        <div class="pin">1</div>
+        <div class="body">หน้าเว็บจะแสดงตรงนี้</div>
       </div>
-      <figcaption><b>ภาพ 3.2</b>หน้า nodejs.org/en/download ถ่ายเมื่อ 11 ธ.ค. 2026 (ถ่ายจากเครื่อง Linux จึงแสดงคำว่า Linux — เครื่องคุณจะแสดง Windows หรือ macOS)</figcaption>
-    </figure>
+      <p class="small" style="margin-top:1mm"><b>ภาพจำลอง</b> (ไม่ใช่ภาพหน้าจอ) ของเบราว์เซอร์</p>
+      <ol class="steps" style="margin-top:2mm">
+        <li><b>เปิดเบราว์เซอร์</b><br>โปรแกรมเปิดเว็บ: Chrome, Edge (Windows) หรือ Safari (Mac)</li>
+        <li><b>คลิกช่องยาวด้านบนสุด</b> (หมายเลข 1)<br>ลบข้อความเดิมออก พิมพ์ลิงก์ตามในเล่ม เช่น <code>nodejs.org/en/download</code></li>
+        <li><b>กด Enter</b><br>ข้อความในกรอบสีเทาแบบนี้ <code>claude.ai</code> คือสิ่งที่ต้องพิมพ์ตามทุกตัวอักษร</li>
+      </ol>
+    </div>
+    <div>
+      <h4>② ติดตั้งโปรแกรมที่ดาวน์โหลดมา</h4>
+      <ol class="steps">
+        <li><b>กดปุ่ม Download บนหน้าเว็บ</b><br>รอจนดาวน์โหลดเสร็จ</li>
+        <li><b>เปิดโฟลเดอร์ Downloads</b><br>Windows: เปิด File Explorer → Downloads · Mac: เปิด Finder → Downloads</li>
+        <li><b>ดับเบิลคลิกไฟล์ที่เพิ่งได้มา</b><br>แล้วกด Next / Continue / Install ตามหน้าจอจนขึ้นว่าเสร็จ ถ้าเครื่องถามรหัสผ่าน ให้ใส่รหัสเดียวกับที่ใช้เปิดเครื่อง</li>
+      </ol>
+      <div class="callout warn" style="font-size:8.8pt"><span class="t">ดาวน์โหลดจากเว็บทางการเท่านั้น</span>ในเล่มนี้มี 2 เว็บ: <code>claude.com</code> / <code>claude.ai</code> และ <code>nodejs.org</code> — เช็กชื่อเว็บในช่องด้านบนก่อนกดดาวน์โหลดทุกครั้ง</div>
+    </div>
   </div>
-  <div class="cmd"><span>TERMINAL</span><code>node -v</code></div>
-  <p class="small">ถ้าขึ้นเลขเวอร์ชัน เช่น <code>v26.15.0</code> แปลว่าพร้อม ถ้าขึ้นว่าไม่รู้จักคำสั่ง ให้ปิดแล้วเปิดเทอร์มินัลใหม่ หรือรีสตาร์ตเครื่อง 1 ครั้ง</p>
 
   <div class="rule"></div>
-  <div class="kicker"><span class="dot"></span>3.3</div>
-  <h2>เปิด Claude Code ในแอป Desktop</h2>
   <div class="cols">
-    <ol class="steps">
-      <li><b>สร้างโฟลเดอร์งาน</b><br>เช่น <code>motion</code> ไว้ใน Documents — โปรเจกต์วิดีโอทั้งหมดจะอยู่ในนี้</li>
-      <li><b>เปิด Claude Desktop → แท็บ Code</b><br>แท็บ Code อยู่ที่แถบด้านข้างของแอป</li>
-      <li><b>เลือกโฟลเดอร์ <code>motion</code></b><br>Claude Code จะทำงานเฉพาะในโฟลเดอร์ที่คุณเลือก และจะขออนุญาตก่อนแก้ไฟล์หรือรันคำสั่ง</li>
-    </ol>
     <div>
-      <div class="todo" style="height:44mm;flex-direction:column">ภาพหน้าจอ Claude Desktop — แท็บ Code และการเลือกโฟลเดอร์<br><span style="font-weight:400">จะเพิ่มในฉบับอัปเดต (ต้องถ่ายจากแอปที่เข้าสู่ระบบแล้ว)</span></div>
-      <div class="callout" style="font-size:8.6pt"><span class="t">ถนัดเทอร์มินัลมากกว่า?</span>ติดตั้ง Claude Code แบบ CLI ได้ด้วยคำสั่งทางการ — Mac: <code>curl -fsSL https://claude.ai/install.sh | bash</code> · Windows PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code> แล้วพิมพ์ <code>claude</code> ในโฟลเดอร์งาน</div>
+      <h4 style="margin-top:0">③ เทอร์มินัล: หน้าต่างสำหรับพิมพ์คำสั่ง</h4>
+      <ol class="steps">
+        <li><b>เปิด</b><br><b>Windows:</b> กดปุ่ม Windows บนคีย์บอร์ด → พิมพ์ <code>PowerShell</code> → Enter<br><b>Mac:</b> กด Command + Space → พิมพ์ <code>Terminal</code> → Enter</li>
+        <li><b>วางคำสั่ง</b><br>คัดลอกข้อความจากกล่อง <b>TERMINAL</b> ในเล่ม แล้ววางในหน้าต่างนั้น (Windows: คลิกขวา · Mac: Command + V)</li>
+        <li><b>กด Enter แล้วรอ</b><br>รอจนข้อความหยุดวิ่งและมีบรรทัดว่างให้พิมพ์ต่อ จึงทำขั้นถัดไป</li>
+      </ol>
+    </div>
+    <div>
+      <h4 style="margin-top:0">④ ติดตรงไหน ให้ถาม Claude</h4>
+      <ol class="steps">
+        <li><b>เปิดแอป Claude หรือเว็บ <code>claude.ai</code></b></li>
+        <li><b>กด New chat</b> (แชตใหม่) ที่แถบด้านข้าง</li>
+        <li><b>พิมพ์คำถามในช่องข้อความด้านล่าง แล้วกด Enter</b><br>แนบภาพหน้าจอที่ติดอยู่ไปด้วยได้ Claude จะบอกว่าต้องกดตรงไหน</li>
+      </ol>
+      <div class="prompt" style="margin-top:2mm"><div class="bar"><span><b>PROMPT</b> · ขอลิงก์และขั้นตอน</span><span>คัดลอกได้</span></div>
+<pre>ขอลิงก์ดาวน์โหลด Node.js เวอร์ชัน LTS สำหรับ [Windows / Mac]
+จากเว็บทางการ พร้อมบอกขั้นตอนติดตั้งทีละขั้น
+ฉันเป็นมือใหม่ ไม่เคยติดตั้งโปรแกรมแบบนี้</pre></div>
+      <p class="small">ใช้แชตธรรมดาได้ ไม่ต้องเข้าแท็บ Code — ก่อนกดลิงก์ที่ได้ ให้ดูว่าเป็นเว็บทางการตามข้อ ②</p>
     </div>
   </div>
   {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
 </section>
 
+<section class="page" id="ch3-node">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Node.js}}
+  <div class="kicker"><span class="dot"></span>3.3</div>
+  <h2>ติดตั้ง Node.js</h2>
+  <p>Node.js คือโปรแกรมพื้นฐานที่ Remotion ใช้ทำงานอยู่เบื้องหลัง ติดตั้งครั้งเดียว ไม่มีหน้าต่างให้เปิดใช้ และไม่ต้องสมัครสมาชิก</p>
+
+  <div class="cols mt">
+    <div>
+      <figure style="margin:0">
+        <div class="shot">
+          <img src="../05-assets/screenshots/nodejs-download-crop-a.png" alt="" style="width:100%;display:block">
+          <div class="ring" style="left:19.3%;top:47%;width:21%;height:29%"></div>
+          <div class="pin" style="left:45%;top:61%">A</div>
+        </div>
+        <figcaption><b>ภาพ 3.2</b>ส่วนบนของหน้า nodejs.org/en/download — จุด A คือเลขเวอร์ชันที่มีป้าย LTS</figcaption>
+      </figure>
+      <figure>
+        <div class="shot">
+          <img src="../05-assets/screenshots/nodejs-download-crop-b.png" alt="" style="width:100%;display:block">
+          <div class="ring" style="left:1%;top:35%;width:35.8%;height:27%"></div>
+          <div class="pin" style="left:42%;top:48%">B</div>
+        </div>
+        <figcaption><b>ภาพ 3.3</b>ส่วนล่างของหน้าเดียวกัน — จุด B คือปุ่มดาวน์โหลดตัวติดตั้ง</figcaption>
+      </figure>
+      <p class="small">ภาพทั้งสองตัดจากภาพหน้าจอจริง ถ่ายเมื่อ 11 ธ.ค. 2026 จากเครื่อง Linux จึงเขียนว่า Linux — เมื่อเปิดจากเครื่องคุณ หน้าเว็บจะเลือก Windows หรือ macOS ให้เอง และข้อความบนปุ่ม B จะต่างจากในภาพ</p>
+    </div>
+    <ol class="steps">
+      <li><b>เปิดเว็บ</b><br>เปิดเบราว์เซอร์ → คลิกช่องยาวด้านบนสุด → พิมพ์ <code>nodejs.org/en/download</code> → Enter</li>
+      <li><b>ดูจุด A — ต้องมีป้าย LTS</b><br>LTS คือรุ่นที่เสถียร ปกติหน้าเว็บเลือกไว้ให้แล้ว ไม่ต้องเปลี่ยน</li>
+      <li><b>เลื่อนลงมาที่จุด B แล้วกดปุ่มสีเขียว</b><br>อยู่ใต้บรรทัด "Or get a prebuilt Node.js® for …" ตรวจว่าบรรทัดนั้นเป็นระบบของเครื่องคุณ (Windows หรือ macOS) แล้วกดปุ่มเพื่อดาวน์โหลดตัวติดตั้ง</li>
+      <li><b>ติดตั้ง</b><br>เปิดโฟลเดอร์ Downloads → ดับเบิลคลิกไฟล์ที่ชื่อขึ้นต้นด้วย <code>node-</code> → กด Next / Continue ไปเรื่อย ๆ โดยไม่ต้องเปลี่ยนค่าใด → กด Install → รอจนขึ้นว่าเสร็จ</li>
+      <li><b>ตรวจว่าติดตั้งสำเร็จ</b><br>เปิดเทอร์มินัล<b>หน้าต่างใหม่</b> (วิธีเปิดอยู่หน้าก่อน) วางคำสั่งนี้แล้วกด Enter:
+        <div class="cmd" style="margin:1.5mm 0"><span>TERMINAL</span><code>node -v</code></div>
+        ถ้าขึ้นเลขเวอร์ชัน เช่น <code>v26.15.0</code> แปลว่าพร้อม</li>
+    </ol>
+  </div>
+  <div class="callout warn"><span class="t">ขึ้นว่าไม่รู้จักคำสั่ง node?</span>ปิดเทอร์มินัลแล้วเปิดใหม่ ถ้ายังไม่ได้ให้รีสตาร์ตเครื่อง 1 ครั้งแล้วลองอีกรอบ ถ้ายังไม่ผ่าน คัดลอกข้อความที่ขึ้นทั้งหมดไปถาม Claude</div>
+  {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
+</section>
+
+<section class="page" id="ch3-desktop">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Claude Desktop}}
+  <div class="kicker"><span class="dot"></span>3.4</div>
+  <h2>เปิด Claude Code ในแอป Desktop</h2>
+  <p>Claude Code คือโหมดที่ Claude <b>ลงมือสร้างและแก้ไฟล์บนเครื่องคุณได้</b> ต่างจากแชตธรรมดาที่ตอบเป็นข้อความอย่างเดียว เราจะใช้โหมดนี้สั่งทำคลิปทั้งเล่ม</p>
+  <div class="cols">
+    <ol class="steps">
+      <li><b>สร้างโฟลเดอร์งาน</b><br>เปิดโฟลเดอร์ <b>Documents</b> (เอกสาร) → คลิกขวาที่ว่าง → New Folder (โฟลเดอร์ใหม่) → ตั้งชื่อ <code>motion</code><br>โปรเจกต์วิดีโอทั้งหมดจะอยู่ในนี้</li>
+      <li><b>เปิดแอป Claude</b><br>แอปที่ติดตั้งไว้ในบทที่ 2 เข้าสู่ระบบให้เรียบร้อย</li>
+      <li><b>กดแท็บ Code</b><br>อยู่ที่ด้านบนของแถบด้านข้าง</li>
+      <li><b>เลือกโฟลเดอร์ <code>motion</code></b><br>แอปจะให้เลือกโฟลเดอร์ที่จะทำงาน ให้เลือก Documents → motion</li>
+      <li><b>พิมพ์สั่งในช่องข้อความ</b><br>ช่องพิมพ์อยู่ด้านล่างเหมือนแชต ทุก <b>PROMPT</b> ในเล่มนี้ให้วางที่ช่องนี้</li>
+    </ol>
+    <div>
+      <div class="todo" style="height:52mm;flex-direction:column">ภาพหน้าจอ Claude Desktop — แท็บ Code และการเลือกโฟลเดอร์<br><span style="font-weight:400">จะเพิ่มในฉบับอัปเดต (ต้องถ่ายจากแอปที่เข้าสู่ระบบแล้ว)</span></div>
+      <div class="callout ok"><span class="t">Claude จะขออนุญาตก่อนเสมอ</span>ก่อนแก้ไฟล์หรือรันคำสั่ง Claude Code จะถามก่อน ให้อ่านแล้วกดอนุญาต และ Claude ทำงานได้เฉพาะในโฟลเดอร์ที่คุณเลือกไว้</div>
+    </div>
+  </div>
+
+  <h3>แชตธรรมดา กับ แท็บ Code ต่างกันอย่างไร</h3>
+  <table>
+    <tr><th style="width:24%"></th><th>แชตธรรมดา (Chat)</th><th>แท็บ Code</th></tr>
+    <tr><td><b>ใช้ทำอะไรในเล่มนี้</b></td><td>ถามวิธีทำ ขอลิงก์ ถามเมื่อติดปัญหา</td><td>สั่งสร้างคลิป สั่งแก้ และ Render</td></tr>
+    <tr><td><b>Claude ทำอะไรได้</b></td><td>ตอบเป็นข้อความ</td><td>สร้างและแก้ไฟล์ในโฟลเดอร์ที่เลือก รันคำสั่งให้</td></tr>
+    <tr><td><b>แพ็กเกจ</b></td><td>ใช้ได้ทุกแพ็กเกจ</td><td>Pro ขึ้นไป</td></tr>
+  </table>
+  <div class="callout" style="font-size:8.8pt"><span class="t">ถนัดเทอร์มินัลมากกว่า? (ข้ามได้)</span>ติดตั้ง Claude Code แบบพิมพ์คำสั่งได้ด้วยคำสั่งทางการ — Mac: <code>curl -fsSL https://claude.ai/install.sh | bash</code> · Windows PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code> แล้วพิมพ์ <code>claude</code> ในโฟลเดอร์งาน</div>
+  {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
+</section>
+
 <section class="page" id="ch3-project">
   {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|สร้างโปรเจกต์}}
-  <div class="kicker"><span class="dot"></span>3.4</div>
+  <div class="kicker"><span class="dot"></span>3.5</div>
   <h2>สร้างโปรเจกต์ Remotion และติดตั้ง Agent Skills</h2>
-  <p>ทำในเทอร์มินัล โดยอยู่ในโฟลเดอร์ <code>motion</code> — หรือจะพิมพ์บอก Claude Code ว่า <mark>"สร้างโปรเจกต์ Remotion แบบ blank ชื่อ my-video แล้วติดตั้ง Remotion skills"</mark> ให้ทำแทนก็ได้</p>
+  <div class="cols" style="margin-bottom:3mm">
+    <div class="callout tip" style="margin:0"><span class="t">วิธี ก (ง่ายที่สุด) — ให้ Claude ทำ</span>ในแท็บ Code ที่เลือกโฟลเดอร์ <code>motion</code> ไว้ พิมพ์ในช่องข้อความว่า <mark>"สร้างโปรเจกต์ Remotion แบบ blank ชื่อ my-video แล้วติดตั้ง Remotion skills"</mark> แล้วกดอนุญาตเมื่อ Claude ขอรันคำสั่ง</div>
+    <div class="callout" style="margin:0"><span class="t">วิธี ข — พิมพ์คำสั่งเอง</span>เปิดเทอร์มินัล วางคำสั่ง <code>cd Documents/motion</code> แล้วกด Enter เพื่อเข้าโฟลเดอร์งานก่อน จากนั้นทำ 2 ขั้นด้านล่าง ผลที่ได้เหมือนกันทั้งสองวิธี</div>
+  </div>
 
   <div class="cols">
     <div>
@@ -148,7 +238,7 @@ npx remotion studio</code></div>
 
 <section class="page" id="ch3-studio">
   {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Remotion Studio}}
-  <div class="kicker"><span class="dot"></span>3.5</div>
+  <div class="kicker"><span class="dot"></span>3.6</div>
   <h2>ทัวร์หน้าจอ Remotion Studio</h2>
   <p>Studio คือหน้าดูตัวอย่างคลิปในเบราว์เซอร์ เปิดด้วยคำสั่งด้านล่างในโฟลเดอร์โปรเจกต์ แล้วคลิกลิงก์ที่ขึ้นมา (ปกติคือ <code>http://localhost:3000</code>)</p>
   <div class="cmd"><span>TERMINAL</span><code>npm run dev</code></div>
@@ -169,7 +259,7 @@ npx remotion studio</code></div>
       <div class="ring" style="left:92.2%;top:71%;width:7.4%;height:5%"></div>
       <div class="pin" style="left:90%;top:68%">6</div>
     </div>
-    <figcaption><b>ภาพ 3.3</b>หน้าจอจริงของ Remotion Studio (โปรเจกต์ Workshop 1 หยุดที่วินาทีที่ 6)</figcaption>
+    <figcaption><b>ภาพ 3.4</b>หน้าจอจริงของ Remotion Studio (โปรเจกต์ Workshop 1 หยุดที่วินาทีที่ 6)</figcaption>
   </figure>
   <ol class="legend cols" style="gap:0 7mm">
     <li><b>รายการ Composition</b> — คลิปทั้งหมดในโปรเจกต์ คลิกเพื่อเปิด</li>
@@ -183,7 +273,7 @@ npx remotion studio</code></div>
   <div class="rule"></div>
   <div class="cols">
     <div>
-      <div class="kicker"><span class="dot"></span>3.6</div>
+      <div class="kicker"><span class="dot"></span>3.7</div>
       <h3 style="margin-top:0">ทดสอบว่าระบบพร้อม</h3>
       <p>พิมพ์ใน Claude Code:</p>
       <div class="prompt"><div class="bar"><span><b>PROMPT</b> · ทดสอบระบบ</span><span>คัดลอกได้</span></div>

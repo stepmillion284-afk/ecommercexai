@@ -4,7 +4,7 @@ import {FONT, NAVY, YELLOW, WHITE, progress} from './shared';
 const TEXT = {
   title: 'ในหนังสือเล่มนี้มี',
   stats: [
-    {value: 33, unit: 'หน้า'},
+    {value: 8, unit: 'บท'},
     {value: 10, unit: 'Prompt พร้อมใช้'},
     {value: 1, unit: 'Workshop ทำจริง'},
   ],

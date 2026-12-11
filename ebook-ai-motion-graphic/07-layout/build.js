@@ -16,6 +16,25 @@ const expand = (html, dir) =>
     .replace(/\{\{H:(.*?)\|(.*?)\}\}/g, '<div class="run-head"><span>$1</span><span>$2</span></div>')
     .replace(/\{\{F:(.*?)\}\}/g, '<div class="folio"><span>$1</span><span class="num"></span></div>');
 
+// แถบ Workflow บนหัวทุกหน้า: บอกภาพรวมทั้งเล่มและตำแหน่งปัจจุบัน
+const STAGES = ['รู้จัก', 'สมัคร Claude', 'ติดตั้ง', 'เขียน Prompt', 'Workshop', 'แก้ไข & Export', 'ประยุกต์ใช้', 'Bonus'];
+const WS_STEPS = ['โจทย์', 'Storyboard', 'Prompt', 'ดูผล & สั่งแก้', 'Render MP4'];
+const WS_PAGE = {brief: 1, board: 2, prompt: 3, run: 4, rev1: 4, rev2: 4, render: 5};
+const road = (html) =>
+  html.replace(/(<section class="page" id="([^"]+)">\s*)<div class="run-head">.*?<\/div>/g, (m, open, id) => {
+    const ch = id.match(/^ch(\d)/);
+    const ws = id.match(/^ws(\d)-(\w+)/);
+    const cur = ch ? +ch[1] : ws ? 5 : 0;
+    if (!cur) return m;
+    const chips = STAGES.map((t, i) => `<span class="${i + 1 < cur ? 'done' : i + 1 === cur ? 'on' : ''}"><i>${i + 1}</i>${t}</span>`).join('');
+    let sub = '';
+    if (ws) {
+      const st = WS_PAGE[ws[2]] || 0;
+      sub = `<div class="road-ws"><b>Workshop ${ws[1]}</b>` + WS_STEPS.map((t, i) => `<span class="${i + 1 < st ? 'done' : i + 1 === st ? 'on' : ''}"><i>${i + 1}</i>${t}</span>`).join('<em>→</em>') + '</div>';
+    }
+    return `${open}<div class="road${ws ? ' has-ws' : ''}"><div class="road-main">${chips}</div>${sub}</div>`;
+  });
+
 (async () => {
   const name = process.argv[2] || 'book.html';
   const base = path.basename(name, '.html');
@@ -26,7 +45,7 @@ const expand = (html, dir) =>
 
   // รวมไฟล์ย่อยเป็นไฟล์เดียว (เก็บไว้ข้างต้นฉบับเพื่อให้ path ของรูป/CSS ถูกต้อง)
   const built = path.join(__dirname, `_${base}.built.html`);
-  fs.writeFileSync(built, expand(fs.readFileSync(path.join(__dirname, name), 'utf8'), __dirname));
+  fs.writeFileSync(built, road(expand(fs.readFileSync(path.join(__dirname, name), 'utf8'), __dirname)));
 
   const browser = await chromium.launch();
   const page = await browser.newPage({viewport: {width: 794, height: 1123}, deviceScaleFactor: 2});

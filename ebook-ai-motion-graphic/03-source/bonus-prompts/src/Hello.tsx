@@ -1,6 +1,6 @@
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 
-// Prompt ทดสอบระบบ (บทที่ 3.6)
+// Prompt ทดสอบระบบ (บทที่ 3.7)
 export const Hello: React.FC = () => {
   const f = useCurrentFrame();
   const opacity = interpolate(f, [0, 30], [0, 1], {extrapolateRight: 'clamp'});

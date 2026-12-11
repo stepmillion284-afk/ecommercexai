@@ -198,3 +198,8 @@ table.tight td,table.tight th{padding:1.1mm 2mm;font-size:8.6pt;line-height:1.4}
 .mk{color:var(--navy);font-weight:700}
 table.sv th{font-size:7.6pt;text-align:center;line-height:1.3}table.sv th:first-child{text-align:left;width:46%}table.sv td.bx{text-align:center;font-size:12pt;color:var(--navy)}
 #toc .toc-row{padding-top:2.1mm;padding-bottom:2.1mm}
+
+/* v1.1.1 — Prompt ใช้ฟอนต์ไทยอ่านง่าย ตัวใหญ่ขึ้น (เดิมเป็นฟอนต์โค้ดขนาดเล็ก) */
+.prompt pre{font-family:var(--body);font-size:10pt;line-height:1.6;color:var(--ink)}
+.bp .prompt pre{font-size:9.8pt;line-height:1.58;padding:3mm 4mm}
+.bp{margin-bottom:3mm}

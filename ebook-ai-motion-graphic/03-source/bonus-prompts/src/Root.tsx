@@ -10,6 +10,7 @@ import {LiveAnnounce} from './P08Live';
 import {Features} from './P09Features';
 import {LowerThird} from './P10LowerThird';
 import {Vague} from './Vague';
+import {RefPromo} from './RefPromo';
 import {Hello} from './Hello';
 
 const V = {width: 1080, height: 1920};
@@ -29,6 +30,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LiveAnnounce" component={LiveAnnounce} {...base} {...V} />
     <Composition id="Features" component={Features} {...base} {...V} />
     <Composition id="LowerThird" component={LowerThird} {...base} {...H} />
+    {/* พื้นหลังโปร่งใส สำหรับนำไปซ้อนบนวิดีโอจริง */}
+    <Composition id="LowerThirdAlpha" component={LowerThird} {...base} {...H} defaultProps={{transparent: true}} />
+    {/* ทดสอบการใช้ภาพอ้างอิง (บทที่ 4.8) */}
+    <Composition id="RefPromo" component={RefPromo} {...base} {...V} />
     <Composition id="Vague" component={Vague} fps={30} durationInFrames={90} {...H} />
     <Composition id="Hello" component={Hello} fps={30} durationInFrames={90} {...V} />
     {/* บทที่ 7.2 — หลายคลิปจากเทมเพลตเดียว */}

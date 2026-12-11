@@ -13,7 +13,7 @@
         <tr><td><b>Windows</b></td><td>Windows 10 (1809) ขึ้นไป</td><td>ใช้ได้</td></tr>
         <tr class="pick"><td><b>Mac</b></td><td>macOS 13 ขึ้นไป</td><td><b>macOS 15 (Sequoia) ขึ้นไป</b></td></tr>
         <tr><td><b>RAM</b></td><td>4 GB ขึ้นไป</td><td>ยิ่งมากยิ่ง Render เร็ว</td></tr>
-        <tr><td><b>Node.js</b></td><td>ไม่ต้องใช้ ถ้าใช้แอป Desktop</td><td>ต้องมี — เทมเพลตปัจจุบันรองรับเวอร์ชัน 20.19, 22.13 หรือ 24 ขึ้นไป</td></tr>
+        <tr><td><b>Node.js</b></td><td>ไม่ต้องใช้ ถ้าใช้แอป Desktop</td><td>ต้องมี — <b>ใช้รุ่น LTS จากหน้าเว็บ</b> (รองรับ 20.19+, 22.13+, 24+ · เล่มนี้ทดสอบด้วย 22)</td></tr>
         <tr><td><b>อื่น ๆ</b></td><td colspan="2">อินเทอร์เน็ต และพื้นที่ว่างสำหรับติดตั้งโปรแกรม</td></tr>
       </table>
       <div class="callout warn"><span class="t">ผู้ใช้ Mac อ่านตรงนี้</span>Mac ที่เป็น macOS 13 หรือ 14 ติดตั้ง Claude Code ได้ แต่ <b>Remotion จะรันไม่ได้</b> ให้อัปเดต macOS เป็นเวอร์ชัน 15 ขึ้นไปก่อน (เมนู Apple → System Settings → General → Software Update)</div>
@@ -166,14 +166,14 @@
     </div>
     <ol class="steps">
       <li><b>เปิดเว็บ</b><br>เปิดเบราว์เซอร์ → คลิกช่องยาวด้านบนสุด → พิมพ์ <code>nodejs.org/en/download</code> → Enter (หรือกด <a class="lk" href="https://nodejs.org/en/download">nodejs.org/en/download</a>)</li>
-      <li><b>ดูจุด A — ต้องมีป้าย LTS</b><br>LTS คือรุ่นที่เสถียร ปกติหน้าเว็บเลือกไว้ให้แล้ว ไม่ต้องเปลี่ยน</li>
+      <li><b>ดูจุด A — ต้องมีป้าย LTS</b><br>LTS คือรุ่นที่เสถียร ปกติหน้าเว็บเลือกไว้ให้แล้ว ไม่ต้องเปลี่ยน <b>มือใหม่ให้ใช้รุ่น LTS ที่หน้าเว็บเสนอ</b> อย่าเลือกรุ่นที่เขียนว่า Current</li>
       <li><b>เลื่อนลงมาที่จุด B แล้วกดปุ่มสีเขียว</b><br>อยู่ใต้บรรทัด "Or get a prebuilt Node.js® for …" ตรวจว่าบรรทัดนั้นเป็นระบบของเครื่องคุณ (Windows หรือ macOS) แล้วกดปุ่มเพื่อดาวน์โหลดตัวติดตั้ง</li>
       <li><b>ติดตั้ง</b><br>เปิดโฟลเดอร์ Downloads → ดับเบิลคลิกไฟล์ที่ชื่อขึ้นต้นด้วย <code>node-</code> → กด Next / Continue ไปเรื่อย ๆ โดยไม่ต้องเปลี่ยนค่าใด → กด Install → รอจนขึ้นว่าเสร็จ</li>
       <li><b>ปิดแอป Claude แล้วเปิดใหม่</b><br>ถ้าเปิดแอป Claude ค้างไว้ระหว่างติดตั้ง ให้ปิดแล้วเปิดใหม่ 1 ครั้ง เพื่อให้แอปมองเห็น Node.js ที่เพิ่งติดตั้ง</li>
     </ol>
   </div>
   <div class="cols">
-    <div class="callout ok" style="margin:0"><span class="t">สำเร็จแล้วควรเห็น</span>หน้าต่างตัวติดตั้งขึ้นข้อความว่าติดตั้งเสร็จ (เช่น Completed หรือ The installation was successful) — Node.js ไม่มีไอคอนให้เปิด ไม่ต้องหา การตรวจจริงจะทำในขั้นที่ 5 โดยให้ Claude เช็กให้</div>
+    <div class="callout ok" style="margin:0"><span class="t">เวอร์ชันที่ใช้ได้</span>Remotion 4.0.549 ที่ใช้ในเล่มนี้รองรับ Node.js 20.19+, 22.13+ และ 24 ขึ้นไป ผู้จัดทำทดสอบจริงด้วย <b>22.23.5 บน Linux</b> รุ่น LTS ที่หน้าเว็บเสนอวันที่ถ่ายภาพคือ 26.15.0 ซึ่งอยู่ในช่วงที่รองรับ แต่ผู้จัดทำไม่ได้ทดสอบกับรุ่นนี้ · <b>สำเร็จแล้วควรเห็น:</b> หน้าต่างตัวติดตั้งขึ้นข้อความว่าติดตั้งเสร็จ (เช่น Completed หรือ The installation was successful) — Node.js ไม่มีไอคอนให้เปิด ไม่ต้องหา การตรวจจริงจะทำในขั้นที่ 5 โดยให้ Claude เช็กให้</div>
     <div class="callout warn" style="margin:0"><span class="t">ถ้าไม่สำเร็จ</span>ดาวน์โหลดไฟล์ใหม่แล้วติดตั้งซ้ำได้ ไม่เสียหาย ถ้าเครื่องไม่ยอมให้ติดตั้ง (เครื่องบริษัทหรือไม่มีสิทธิ์ผู้ดูแล) ให้ติดต่อผู้ดูแลเครื่อง — ดูตารางแก้ปัญหาหน้า <span class="pg" data-ref="ch6-fix"></span></div>
   </div>
   {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
@@ -249,7 +249,7 @@
         <tr><td><b>Haiku</b></td><td>เร็วและประหยัด สำหรับงานง่าย</td></tr>
         <tr><td><b>Effort</b></td><td>ระดับความละเอียดในการคิด ยิ่งสูงยิ่งใช้เวลานาน</td></tr>
       </table>
-      <p class="small"><b>คำแนะนำของเล่มนี้:</b> เริ่มจาก Model และ Effort ที่แอปเลือกไว้ให้ ถ้าคลิปหลายฉากออกมาไม่ตรงซ้ำ ๆ ค่อยลองเปลี่ยนเป็น Model ที่ใหญ่ขึ้น — รายชื่อ Model ที่เห็นขึ้นกับแพ็กเกจและเปลี่ยนตามเวลา</p>
+      <div class="callout tip" style="font-size:8.6pt;margin:1.5mm 0"><span class="t">แนะนำสำหรับ Workshop แรก: Opus + Effort ค่าตั้งต้น</span><b>เหตุผล:</b> Prompt ของ Workshop มีหลายฉากและหลายกติกา ตรงกับงาน "ซับซ้อนหลายขั้น" ที่เอกสารทางการแนะนำ Opus · <b>ข้อจำกัด:</b> Model ใหญ่ใช้โควตามากกว่า ถ้าโควตาแพ็กเกจ Pro ใกล้หมดให้สลับเป็น Sonnet สำหรับการสั่งแก้จุดเล็ก · อย่าตั้ง Effort สูงสุดโดยไม่จำเป็น เพราะช้าลงและใช้โควตามากขึ้น · คำแนะนำนี้มาจากเอกสารทางการ <b>ผู้จัดทำไม่ได้ทดสอบเทียบผลระหว่าง Model</b> และรายชื่อ Model เปลี่ยนตามเวลา</div>
       <h4>โควตาการใช้งาน (Usage)</h4>
       <p class="small">ทุกแพ็กเกจมีโควตา และใช้ร่วมกันทั้งแชตและแท็บ Code ดูได้จาก <b>วงแหวน usage</b> ในแถวใต้ช่องพิมพ์ ถ้าแอปแจ้งว่าใช้ครบแล้ว ให้ดูเวลาที่แจ้งว่าใช้ได้อีกเมื่อไร งานในโฟลเดอร์ไม่หาย กลับมาทำต่อได้ (หน้า <span class="pg" data-ref="ws1-between"></span>)</p>
     </div>
@@ -274,7 +274,7 @@
   <div class="prompt"><div class="bar"><span><b>PROMPT</b> · เตรียมโปรเจกต์</span><span>02-prompts/ch03/setup-project.md</span></div>
 <pre>ฉันเป็นมือใหม่ ช่วยเตรียมโปรเจกต์ Remotion ในโฟลเดอร์นี้ให้หน่อย ทำทีละขั้นและอธิบายเป็นภาษาไทย
 1) ตรวจก่อนว่าเครื่องนี้มี Node.js หรือยัง (node -v) ถ้ายังไม่มีให้หยุดและบอกฉัน
-2) สร้างโปรเจกต์เปล่าด้วยคำสั่ง npx create-video@latest --yes --blank my-video
+2) สร้างโปรเจกต์เปล่าด้วยคำสั่ง npx create-video@4.0.549 --yes --blank my-video
 3) เข้าโฟลเดอร์ my-video แล้วติดตั้ง Agent Skills ของ Remotion ด้วยคำสั่ง npx remotion skills add
    ถ้ามีให้เลือก Agent ให้เลือก Claude Code
 4) สรุปว่าทำอะไรไปบ้าง มีอะไรไม่สำเร็จไหม และฉันต้องทำอะไรต่อ</pre></div>
@@ -305,7 +305,7 @@ Installing to: Claude Code
 <span class="p">Done!</span> Review skills before use;
 they run with full agent permissions.</pre>
       </div>
-      <p class="small">คุณไม่ต้องอ่านส่วนนี้ออก แสดงไว้ให้รู้ว่าข้อความภาษาอังกฤษที่วิ่งผ่านคือเรื่องปกติ</p>
+      <p class="small">คุณไม่ต้องอ่านส่วนนี้ออก · <b>ทำไมมีเลข 4.0.549:</b> เป็นการล็อกเวอร์ชัน Remotion ให้ตรงกับที่เล่มนี้ทดสอบ (ทดสอบซ้ำ 11 ธ.ค. 2026 ได้โปรเจกต์ที่ใช้ Remotion 4.0.549) ถ้าอยากได้รุ่นใหม่สุด เปลี่ยนเลขเป็นคำว่า latest ได้ แต่ผลอาจต่างจากเล่ม</p>
     </div>
   </div>
   <h3>ขั้นสำคัญ: เปลี่ยนโฟลเดอร์งานเป็น my-video</h3>
@@ -332,29 +332,29 @@ they run with full agent permissions.</pre>
     </div>
     <figure style="margin:0;text-align:center"><div class="shot phone-s" style="width:24mm;margin:0 auto"><img src="../05-assets/frames/bonus/ch03-hello-t2.5.jpg" alt="" style="width:100%;display:block"></div><figcaption><b>ผลจริง</b>เฟรมจาก <code>ch03-hello.mp4</code></figcaption></figure>
   </div>
-  <figure style="width:74%;margin:1mm auto">
+  <figure style="width:68%;margin:1mm auto">
     <div class="shot">
-      <img src="../05-assets/screenshots/remotion-studio-ws01.png" alt="หน้าจอ Remotion Studio">
-      <div class="ring" style="left:.5%;top:10.6%;width:19%;height:4.4%"></div>
-      <div class="pin" style="left:21.5%;top:12.8%">1</div>
-      <div class="ring" style="left:37.4%;top:7.4%;width:21.2%;height:63%"></div>
-      <div class="pin" style="left:60%;top:12%">2</div>
-      <div class="ring" style="left:46.6%;top:71%;width:6.8%;height:5%"></div>
-      <div class="pin" style="left:44.5%;top:73.5%">3</div>
-      <div class="ring" style="left:67%;top:76.6%;width:1.4%;height:23%"></div>
-      <div class="pin" style="left:70.5%;top:82%">4</div>
-      <div class="ring" style="left:76.6%;top:15.6%;width:22.6%;height:6.6%"></div>
-      <div class="pin" style="left:75%;top:23.5%">5</div>
-      <div class="ring" style="left:92.2%;top:71%;width:7.4%;height:5%"></div>
+      <img src="../05-assets/screenshots/remotion-studio-hello.png" alt="หน้าจอ Remotion Studio โปรเจกต์ my-video">
+      <div class="ring" style="left:.5%;top:13.6%;width:19%;height:3.8%"></div>
+      <div class="pin" style="left:21.5%;top:15.5%">1</div>
+      <div class="ring" style="left:36.7%;top:7%;width:22.6%;height:63.6%"></div>
+      <div class="pin" style="left:61.5%;top:12%">2</div>
+      <div class="ring" style="left:46.6%;top:71.6%;width:7%;height:4.2%"></div>
+      <div class="pin" style="left:44.5%;top:73.6%">3</div>
+      <div class="ring" style="left:72%;top:76%;width:1.4%;height:23.5%"></div>
+      <div class="pin" style="left:75%;top:86%">4</div>
+      <div class="ring" style="left:76.3%;top:14.8%;width:23%;height:6.4%"></div>
+      <div class="pin" style="left:74.5%;top:23%">5</div>
+      <div class="ring" style="left:92.3%;top:71.6%;width:7.2%;height:4.2%"></div>
       <div class="pin" style="left:90%;top:68%">6</div>
     </div>
-    <figcaption><b>ภาพ 3.4</b>หน้าจอจริงของ Remotion Studio (โปรเจกต์ Workshop 1 หยุดที่วินาทีที่ 6)</figcaption>
+    <figcaption><b>ภาพ 3.4</b>หน้าจอจริงของ Remotion Studio — โปรเจกต์ <code>my-video</code> เปิดคลิป Hello (ถ่ายบน Linux 11 ธ.ค. 2026) · <code>MyComp</code> คือคลิปเปล่าที่มากับเทมเพลต ไม่ต้องสนใจ</figcaption>
   </figure>
   <ol class="legend cols" style="gap:0 7mm;font-size:8.4pt">
     <li><b>รายการ Composition</b> — คลิปทั้งหมดในโปรเจกต์ คลิกเพื่อเปิด</li>
     <li><b>จอตัวอย่าง</b> — อัปเดตเองทุกครั้งที่ไฟล์ถูกแก้</li>
     <li><b>ปุ่มเล่น / ถอย / เดินหน้าทีละเฟรม</b> — หรือกด Spacebar</li>
-    <li><b>ไทม์ไลน์</b> — แถบสีฟ้าคือฉาก เส้นแดงคือตำแหน่งปัจจุบัน</li>
+    <li><b>ไทม์ไลน์</b> — แถบสีฟ้าคือชิ้นส่วนในคลิป เส้นแดงคือตำแหน่งปัจจุบัน</li>
     <li><b>ขนาด ความยาว fps</b> — ใช้ตรวจว่าตรงกับที่สั่ง</li>
     <li><b>ปุ่ม Render</b> — ส่งออกเป็นไฟล์วิดีโอ</li>
   </ol>

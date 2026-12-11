@@ -119,17 +119,16 @@
     <div>
       <div class="kicker"><span class="dot"></span>4.8</div>
       <h3 style="margin-top:0">ใช้ภาพ Reference กำหนดสไตล์</h3>
-      <p>ถ้าอธิบายสไตล์เป็นคำพูดยาก ให้แนบภาพตัวอย่างที่ชอบ เช่น โพสต์เก่าของแบรนด์คุณ หรือภาพหน้าจอคลิปที่อยากได้แนวเดียวกัน</p>
-      <ol class="steps">
-        <li><b>แนบภาพ</b><br>ในแท็บ Code กดปุ่ม <b>+</b> ข้างช่องพิมพ์ หรือลากไฟล์ภาพมาวางในช่องพิมพ์</li>
-        <li><b>บอกว่าให้ดูอะไรจากภาพ</b></li>
-      </ol>
-      <div class="prompt" style="margin-top:1mm"><div class="bar"><span><b>PROMPT</b> · ใช้ภาพอ้างอิง</span><span>02-prompts/ch04/reference-image.md</span></div>
-<pre>ดูภาพที่แนบเป็นแนวทางสไตล์เท่านั้น
-ให้ยึด: โทนสี ความหนาของตัวอักษร และการจัดวาง
-ไม่ต้องลอกข้อความ โลโก้ หรือรูปในภาพ
-แล้วทำคลิป [บอกโจทย์ตามสูตร 6 ช่อง]</pre></div>
-      <div class="callout warn" style="font-size:8.8pt"><span class="t">ข้อควรรู้</span>การแนบไฟล์ด้วยปุ่ม + มาจากเอกสารทางการ แต่ <b>ผู้จัดทำยังไม่ได้ทดสอบ Prompt นี้กับคลิปในเล่ม</b> และห้ามลอกงานคนอื่นทั้งชิ้น</div>
+      <p class="small" style="margin:0 0 1mm">อธิบายสไตล์เป็นคำพูดยาก ให้แนบภาพที่ชอบแทน: ในแท็บ Code กดปุ่ม <b>+</b> ข้างช่องพิมพ์ (หรือลากไฟล์ภาพมาวาง) แล้วส่ง Prompt นี้</p>
+      <div class="prompt" style="margin-top:1mm"><div class="bar"><span><b>PROMPT</b> · ใช้ภาพอ้างอิง</span><span>ch04/reference-image.md</span></div>
+<pre>ดูภาพที่แนบเป็นแนวทางสไตล์เท่านั้น ให้ยึด: โทนสี
+ความหนาของตัวอักษร และการจัดวาง ไม่ต้องลอกข้อความ
+หรือรูปในภาพ แล้วทำคลิป [บอกโจทย์ตามสูตร 6 ช่อง]</pre></div>
+      <div style="display:flex;gap:3mm;align-items:flex-start;margin-top:1.5mm">
+        <figure style="margin:0;width:15mm;flex:none"><img src="../05-assets/frames/bonus/ch04-reference-input.jpg" alt="" style="width:100%;display:block;border-radius:1.5mm"><figcaption style="margin-top:.5mm">ภาพอ้างอิง</figcaption></figure>
+        <figure style="margin:0;width:15mm;flex:none"><img src="../05-assets/frames/bonus/ch04-reference-test-t5.5.jpg" alt="" style="width:100%;display:block;border-radius:1.5mm"><figcaption style="margin-top:.5mm">ผลจริง</figcaption></figure>
+        <p class="small" style="margin:0;font-size:7.8pt;line-height:1.45"><b>ผลทดสอบจริง:</b> ใช้เฟรมจากคลิปของเล่มนี้เป็นภาพอ้างอิง กับโจทย์โปรโมชัน ได้พื้นส้ม ตัวหนาขาว คำรองดำ ตามภาพ · รอบแรกตัวเลขล้นจอ ต้องสั่งลดขนาด 1 รอบ · ทดสอบใน Claude Code บน Linux <b>ยังไม่ได้ลองปุ่ม + ในแอป Desktop</b> · ใช้เฉพาะภาพที่คุณมีสิทธิ์ ห้ามลอกงานคนอื่นทั้งชิ้น</p>
+      </div>
     </div>
   </div>
   {{F:บทที่ 4 · หลักการเขียน Prompt}}

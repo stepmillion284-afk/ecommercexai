@@ -151,6 +151,7 @@
         <li><span>5</span><b>กติกา</b>สิ่งที่ "ต้อง" และ "ห้าม" ทำ</li>
         <li><span>6</span><b>สิ่งที่ต้องส่งมอบ</b>บอกให้ Claude สรุปคำสั่งให้ด้วย</li>
       </ul>
+      <div class="callout ok" style="font-size:8.8pt"><span class="t">เจอศัพท์เทคนิค ไม่ต้องกังวล</span>คำอย่าง <code>brand.ts</code>, <code>useCurrentFrame</code>, <code>spring</code> เป็นข้อความที่เขียนถึง Claude คุณ <b>คัดลอกไปทั้งก้อนได้</b> ไม่ต้องเข้าใจ และไม่ต้องเปิดหรือแก้ไฟล์โค้ดเองตลอด Workshop นี้</div>
       <div class="callout tip"><span class="t">ทำไมต้องบอก Intl.Segmenter?</span>ภาษาไทยมีสระบน-ล่างและวรรณยุกต์ ถ้าตัดทีละ "ตัวอักษร" แบบปกติ เอฟเฟกต์พิมพ์ดีดจะโชว์ไม้เอกลอย ๆ ก่อนพยัญชนะ บรรทัดนี้ทำให้ตัดเป็น "ตัวที่มองเห็น" ถูกต้อง</div>
       <div class="callout"><span class="t">ห้าม CSS animation เพราะอะไร?</span>Remotion เรนเดอร์ทีละเฟรม แอนิเมชันต้องคำนวณจากเลขเฟรมเท่านั้น ไม่อย่างนั้นวิดีโอที่ได้จะกระตุกหรือนิ่ง</div>
     </div>
@@ -165,7 +166,7 @@
   <h2>ส่ง Prompt แล้วเปิดดูผลใน Remotion Studio</h2>
   <div class="cols">
     <ol class="steps">
-      <li><b>วาง Prompt 1 ในแท็บ Code</b> (โฟลเดอร์ <code>my-video</code>) แล้วกด Enter<br>Claude จะสร้างไฟล์ <code>brand.ts</code>, <code>TextAnimation.tsx</code> และแก้ <code>Root.tsx</code> ในโหมด Manual จะมีกล่องขออนุญาตหลายครั้ง ให้อ่านแล้วกดอนุญาต</li>
+      <li><b>วาง Prompt 1 ในแท็บ Code</b> (โฟลเดอร์ <code>my-video</code>) แล้วกด Enter<br>Claude จะสร้างไฟล์ <code>brand.ts</code>, <code>TextAnimation.tsx</code> และแก้ <code>Root.tsx</code> (ชื่อไฟล์โค้ดที่ Claude ดูแลเอง คุณไม่ต้องเปิด) ในโหมด Manual จะมีกล่องขออนุญาตหลายครั้ง ให้อ่านแล้วกดอนุญาต</li>
       <li><b>รอจน Claude สรุปว่าเสร็จ</b><br>ถ้าข้อความหยุดนิ่งและมีกล่องรออนุญาตค้างอยู่ แปลว่ารอคุณกด</li>
       <li><b>พิมพ์ต่อ: "เปิด Remotion Studio ให้ดู"</b><br>แล้วดูในแผงพรีวิวหรือเบราว์เซอร์ คลิกชื่อ <code>TextAnimation</code> (หมายเลข 1)</li>
     </ol>

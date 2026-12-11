@@ -155,7 +155,7 @@ a.lk{color:var(--navy);font-weight:600;text-decoration:underline;text-decoration
 .qrcard u{display:block;font-size:7.6pt;color:var(--ink-faint);word-break:break-all}
 .todo.qr-todo{flex-direction:column;gap:1mm;height:22mm;margin:3mm 0;font-size:8.6pt}
 .todo.qr-todo span{font-weight:400}
-.toc a{text-decoration:none;color:inherit;display:contents}
+.toc a{text-decoration:none;color:inherit;display:block}
 /* ---------- Prompt 2 ส่วน ---------- */
 .prompt pre .chg{background:#FFF0B8;border-radius:.8mm;padding:0 .6mm}
 .prompt pre .tech{color:#8A93A6}
@@ -203,3 +203,4 @@ table.sv th{font-size:7.6pt;text-align:center;line-height:1.3}table.sv th:first-
 .prompt pre{font-family:var(--body);font-size:10pt;line-height:1.6;color:var(--ink)}
 .bp .prompt pre{font-size:9.8pt;line-height:1.58;padding:3mm 4mm}
 .bp{margin-bottom:3mm}
+#survey .q{margin-bottom:2mm}#survey .q .qt{font-size:9.4pt;margin-bottom:.5mm}#survey table.sv td{padding-top:1mm;padding-bottom:1mm}

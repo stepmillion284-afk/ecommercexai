@@ -56,7 +56,7 @@
 <pre>ทำคลิปตัวเลขสถิติ สี่เหลี่ยมจัตุรัส 1080x1080 ยาว 6 วินาที ชื่อ Composition: Stats
 - หัวข้อ "[ในหนังสือเล่มนี้มี]"
 - ตัวเลข 3 ชุดเรียงแนวตั้ง นับขึ้นจาก 0 ภายใน 1.5 วินาที เริ่มห่างกัน 0.4 วินาที:
-  [8] "[บท]" / [10] "[Prompt พร้อมใช้]" / [1] "[Workshop ทำจริง]"
+  [8] "[บท]" / [10] "[Prompt พร้อมใช้]" / [2] "[Workshop ทำจริง]"
 - ตัวเลขสีเหลือง ตัวใหญ่ หน่วยสีขาวด้านขวา
 กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
     <div><img src="../05-assets/frames/bonus/p05-stats-t4.5.jpg" alt=""><div class="cap">เฟรมจริง · p05-stats.mp4</div></div>
@@ -117,6 +117,7 @@
 กติกา: Remotion · 30 fps · ฟอนต์ Prompt (@fontsource/prompt) · ใช้ spring/interpolate เท่านั้น · ข้อความทั้งหมดอยู่ในตัวแปรด้านบนไฟล์</pre></div>
     <div><img src="../05-assets/frames/bonus/p10-lower-third-t3.jpg" alt=""><div class="cap">เฟรมจริง · p10-lower-third.mp4</div></div>
   </div>
+  <div class="callout warn" style="font-size:8.6pt"><span class="t">ข้อจำกัดของ Prompt 10: พื้นหลังทึบ</span>ไฟล์ MP4 ไม่มีพื้นโปร่งใส คลิปนี้จึงวางซ้อนบนวิดีโอจริงตรง ๆ ไม่ได้ มี 2 ทาง: <b>1)</b> สั่ง Claude ว่า "เอาพื้นหลังออก แล้ว Render เป็นไฟล์ WebM แบบพื้นโปร่งใส" — ผู้จัดทำทดสอบแล้วได้ไฟล์ที่มีช่องโปร่งใสจริง (<code>06-video/bonus/p10-lower-third-alpha.webm</code> คำสั่งอยู่ภาคเสริม A) แต่<b>ไม่ใช่ทุกแอปตัดต่อที่เปิด WebM โปร่งใสได้</b> และเรายังไม่ได้ทดสอบกับแอปใด ให้ลองกับแอปของคุณก่อน <b>2)</b> เปลี่ยนพื้นหลังใน Prompt เป็นสีเขียวล้วน แล้วใช้คำสั่งลบพื้นเขียว (Chroma key) ในแอปตัดต่อ — วิธีนี้เรายังไม่ได้ทดสอบ</div>
   <div class="callout tip"><span class="t">ต่อยอดจาก Prompt เหล่านี้</span>เพิ่มบรรทัดท้าย Prompt ได้ เช่น "ใส่โลโก้จากไฟล์ public/logo.png มุมขวาบน" · "ทำอีกเวอร์ชันขนาด 1080x1080" · "เปลี่ยนสีทั้งหมดเป็น [#HEX] และ [#HEX]"</div>
   {{F:บทที่ 8 · Bonus: 10 Prompt พร้อมใช้งาน}}
 </section>
@@ -134,10 +135,10 @@
       <p class="small"><b>Windows:</b> กดปุ่ม Windows → พิมพ์ <code>PowerShell</code> → Enter &nbsp; <b>Mac:</b> Command + Space → พิมพ์ <code>Terminal</code> → Enter<br>วางคำสั่ง (Windows: คลิกขวา · Mac: Command + V) แล้วกด Enter รอจนมีบรรทัดว่างให้พิมพ์ต่อ</p>
       <h4>ตรวจ Node.js</h4>
       <div class="cmd"><span>TERMINAL</span><code>node -v</code></div>
-      <p class="small">ต้องขึ้นเลขเวอร์ชัน เทมเพลตปัจจุบันรองรับ 20.19, 22.13 หรือ 24 ขึ้นไป · ถ้าไม่รู้จักคำสั่ง ให้เปิดเทอร์มินัลหน้าต่างใหม่หรือรีสตาร์ตเครื่อง</p>
+      <p class="small">ต้องขึ้นเลขเวอร์ชัน Remotion 4.0.549 รองรับ 20.19+, 22.13+ หรือ 24 ขึ้นไป (เล่มนี้ทดสอบด้วย 22.23.5) · ถ้าไม่รู้จักคำสั่ง ให้เปิดเทอร์มินัลหน้าต่างใหม่หรือรีสตาร์ตเครื่อง</p>
       <h4>สร้างโปรเจกต์ + ติดตั้ง Agent Skills</h4>
       <div class="cmd"><span>TERMINAL</span><code>cd Documents/motion
-npx create-video@latest --yes --blank my-video
+npx create-video@4.0.549 --yes --blank my-video
 cd my-video
 npx remotion skills add</code></div>
       <h4>เปิด Studio</h4>
@@ -145,6 +146,8 @@ npx remotion skills add</code></div>
       <p class="small">แล้วเปิดลิงก์ที่ขึ้น (ปกติ <code>http://localhost:3000</code>) · โปรเจกต์ตัวอย่างในชุดไฟล์ใช้ <code>npm install</code> ตามด้วย <code>npx remotion studio</code></p>
       <h4>ติดตั้ง Claude Code แบบ CLI (แทนแอป Desktop)</h4>
       <p class="small">Mac: <code>curl -fsSL https://claude.ai/install.sh | bash</code><br>Windows PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code><br>แล้วพิมพ์ <code>claude</code> ในโฟลเดอร์โปรเจกต์ — คำสั่งจาก<a class="lk" href="https://code.claude.com/docs">เอกสารทางการ</a> เล่มนี้ไม่ได้ทดสอบบน Mac/Windows</p>
+      <h4>Render พื้นโปร่งใส (ป้ายชื่อ Bonus 10)</h4>
+      <div class="cmd"><span>TERMINAL</span><code>npx remotion render LowerThirdAlpha out/lower-third.webm --codec=vp8 --image-format=png --pixel-format=yuva420p</code></div>
     </div>
     <div>
       <h4 style="margin-top:0">Render</h4>
@@ -157,12 +160,13 @@ npx remotion skills add</code></div>
         <tr><td><code>--crf=28</code></td><td>อยากได้ไฟล์เล็กลง (เลขมาก ไฟล์เล็ก คุณภาพลด)</td><td>0.29 MB</td></tr>
         <tr><td><code>--scale=0.5</code></td><td>ไฟล์ตัวอย่างส่งให้ดูเร็ว ๆ</td><td>540×960 · 0.43 MB</td></tr>
         <tr><td><code>--frames=0-59</code></td><td>Render เฉพาะ 2 วินาทีแรก</td><td>ยาว 2.0 วินาที</td></tr>
-        <tr><td><code>--codec=gif</code></td><td>ต้องการ GIF (ใช้คู่กับ --scale และ --frames)</td><td>ได้ไฟล์ .gif</td></tr>
-      </table>
+        </table>
       <p class="small">ขนาดไฟล์ขึ้นกับเนื้อหาในคลิป ตัวเลขนี้เป็นผลจากคลิป Workshop 1 เท่านั้น</p>
+      <h4>Export เป็น GIF — คำสั่งเต็ม</h4>
+      <div class="cmd"><span>TERMINAL</span><code>npx remotion render Promo out/promo.gif --codec=gif --scale=0.4 --frames=30-119</code></div>
+      <p class="small">ทดสอบกับคลิป Bonus 01: ได้ GIF 432×768 ยาว 3 วินาที ขนาด 1.76 MB (<code>06-video/bonus/p01-promotion-preview.gif</code>) · GIF ไม่มีเสียง ควรย่อขนาดและเลือกช่วงสั้น</p>
       <h4>Render แบบปิดเพลง (Workshop 2)</h4>
-      <div class="cmd"><span>TERMINAL</span><code>npx remotion render ProductAd out/ad-nomusic.mp4 --props='{"music":false}'</code></div>
-      <p class="small">รูปแบบเครื่องหมายคำพูดนี้ใช้กับ Mac/Linux — บน Windows PowerShell อาจต้องเขียนต่างกัน ให้ถาม Claude</p>
+      <p class="small"><code style="white-space:normal;word-break:break-all">npx remotion render ProductAd out/ad-nomusic.mp4 --props='{"music":false}'</code><br>เครื่องหมายคำพูดแบบนี้ใช้กับ Mac/Linux — บน Windows PowerShell อาจต้องเขียนต่างกัน ให้ถาม Claude</p>
       <h4>เอกสารทางการ</h4>
       <ul class="clean small">
         <li>Remotion: <a class="lk" href="https://remotion.dev/docs">remotion.dev/docs</a> · ใบอนุญาต <a class="lk" href="https://remotion.dev/license">remotion.dev/license</a></li>

@@ -9,4 +9,7 @@
 แล้วทำคลิป [บอกโจทย์ตามสูตร 6 ช่อง]
 ```
 
-สถานะการทดสอบ: ยังไม่ได้ทดสอบกับคลิปในเล่ม (วิธีแนบไฟล์อ้างอิงจากเอกสารทางการของ Claude Code Desktop)
+สถานะการทดสอบ (11 ธ.ค. 2026): ทดสอบใน Claude Code บน Linux โดยใช้ภาพ `03-source/bonus-prompts/public/reference.jpg`
+(เฟรมจากคลิป kinetic ของเล่มนี้เอง) กับโจทย์โปรโมชันของ Bonus 01 → ได้ `06-video/bonus/ch04-reference-test.mp4`
+โค้ด `03-source/bonus-prompts/src/RefPromo.tsx` · รอบแรกตัวเลขล้นจอ ต้องสั่งลดขนาด 1 รอบ
+ยังไม่ได้ทดสอบการแนบภาพด้วยปุ่ม + ในแอป Claude Desktop

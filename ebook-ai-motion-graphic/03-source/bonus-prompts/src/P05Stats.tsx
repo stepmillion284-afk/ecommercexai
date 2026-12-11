@@ -6,7 +6,7 @@ const TEXT = {
   stats: [
     {value: 8, unit: 'บท'},
     {value: 10, unit: 'Prompt พร้อมใช้'},
-    {value: 1, unit: 'Workshop ทำจริง'},
+    {value: 2, unit: 'Workshop ทำจริง'},
   ],
 };
 

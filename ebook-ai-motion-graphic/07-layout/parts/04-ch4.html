@@ -44,7 +44,7 @@
   {{H:<b>บทที่ 4</b> · หลักการเขียน Prompt|สูตรและภาษาไทย}}
   <div class="kicker"><span class="dot"></span>4.2</div>
   <h2>สูตร 6 ช่อง สำหรับ Prompt สร้างคลิป</h2>
-  <p style="margin:0 0 1mm">แล้วต้องบอกอะไรบ้างถึงจะครบ เราสรุปไว้เป็น 6 ช่อง</p>
+  <p>แล้วต้องบอกอะไรบ้างถึงจะครบ เราสรุปไว้เป็น 6 ช่อง ลองนึกว่าเป็นใบสั่งงานที่ส่งให้คนทำคลิป ถ้าเขียนครบทุกช่อง Claude ก็แทบไม่ต้องเดาอะไรเอง และผลรอบแรกจะใกล้กับที่คุณคิดไว้มากขึ้น</p>
   <table>
     <tr><th style="width:5%">#</th><th style="width:22%">ช่อง</th><th>ต้องบอกอะไร</th><th style="width:34%">ตัวอย่าง</th></tr>
     <tr><td>1</td><td><b>เป้าหมาย</b></td><td>ทำคลิปแบบไหน เพื่ออะไร</td><td>"คลิป Text Animation โปรโมต E-book แจกฟรี"</td></tr>
@@ -56,11 +56,10 @@
   </table>
   <p class="small" style="margin:.5mm 0 0">แม่แบบเปล่า: <code>04-templates/prompt-template.md</code> และ <code>storyboard-template.md</code></p>
 
-  <div class="cols" style="margin-top:2.5mm">
-    <div>
-      <div class="kicker"><span class="dot"></span>4.3</div>
-      <h3 style="margin-top:0">คำบอกการเคลื่อนไหวที่ใช้บ่อย</h3>
-      <table>
+  <div class="kicker" style="margin-top:4mm"><span class="dot"></span>4.3</div>
+  <h3 style="margin-top:0">คำบอกการเคลื่อนไหวที่ใช้บ่อย</h3>
+  <p>ช่องที่มือใหม่เขียนยากที่สุดคือ "ลำดับฉาก" เพราะไม่รู้ว่าจะเรียกการเคลื่อนไหวแต่ละแบบว่าอะไร ความจริงใช้คำไทยธรรมดาได้เลย นี่คือคำที่เราใช้บ่อย</p>
+  <table>
         <tr><th>พิมพ์ว่า</th><th>จะได้</th></tr>
         <tr><td>"เด้งเข้า" / spring</td><td>ขยายเข้ามาแล้วเด้งเล็กน้อย</td></tr>
         <tr><td>"จางเข้า / จางออก"</td><td>ค่อย ๆ ปรากฏ / หายไป</td></tr>
@@ -70,23 +69,32 @@
         <tr><td>"ปาดจากซ้ายไปขวา"</td><td>แถบหรือเส้นยืดออก</td></tr>
         <tr><td>"นับขึ้นจาก 0"</td><td>ตัวเลขวิ่งถึงค่าที่กำหนด</td></tr>
       </table>
-    </div>
-    <div>
-      <div class="kicker"><span class="dot"></span>4.4</div>
-      <h3 style="margin-top:0">3 เรื่องเฉพาะภาษาไทย</h3>
+  <p>ไม่ต้องจำสูตรนี้ให้ได้ทั้งหมดตอนนี้ ใน Workshop เราจะเขียน Prompt ตามสูตรนี้ให้ดูทีละช่อง และ Prompt ในบท Bonus ทุกตัวก็เรียงตามลำดับเดียวกัน</p>
+  <div class="callout tip"><span class="t">4.5 สูตรสั่งแก้ 4 ส่วน (ใช้จริงใน Workshop 1)</span><b>ช่วงเวลา</b> ("วินาทีที่ 0–2") + <b>สิ่งที่เห็น</b> ("กว้างจนเกือบชนขอบจอ") + <b>สิ่งที่อยากได้</b> ("แยกเป็น 2 บรรทัด") + <b>ห้ามเปลี่ยน</b> ("ห้ามเปลี่ยนฉากอื่น")</div>
+  <p class="small">สูตรสั่งแก้นี้ใช้คู่กับสูตร 6 ช่อง สูตรแรกใช้ตอนสร้างคลิปครั้งแรก สูตรนี้ใช้ทุกครั้งที่ดูผลแล้วอยากปรับ</p>
+  {{F:บทที่ 4 · หลักการเขียน Prompt}}
+</section>
+<section class="page" id="ch4-thai">
+  {{H:<b>บทที่ 4</b> · หลักการเขียน Prompt|เรื่องเฉพาะภาษาไทย}}
+  <div class="kicker"><span class="dot"></span>4.4</div>
+  <h2>3 เรื่องที่ต้องบอกเพิ่ม เมื่อคลิปมีภาษาไทย</h2>
+  <p>ภาษาไทยมีสระบน สระล่าง วรรณยุกต์ และเขียนติดกันไม่เว้นวรรค โปรแกรมที่ออกแบบมาสำหรับภาษาอังกฤษจึงมักจัดการผิด ข่าวดีคือแก้ได้ด้วยการบอก Claude เพิ่ม 3 เรื่องนี้ใน Prompt ซึ่ง Prompt ทุกตัวในเล่มใส่ไว้ให้แล้ว</p>
+  <div class="cols mt2">
       <ol class="steps">
-        <li><b>บอกชื่อฟอนต์ไทยทุกครั้ง</b><br>เช่น Prompt, Kanit, Sarabun ผ่าน <code>@fontsource</code> ถ้าไม่บอก อาจได้ฟอนต์ตั้งต้นของเครื่อง</li>
+        <li><b>บอกชื่อฟอนต์ไทยทุกครั้ง</b><br>เช่น Prompt, Kanit, Sarabun ผ่าน <code>@fontsource</code> ถ้าไม่บอก อาจได้ฟอนต์ตั้งต้นของเครื่องซึ่งมักไม่สวย</li>
         <li><b>เอฟเฟกต์ทีละตัวอักษร ให้สั่งใช้ Intl.Segmenter</b><br>เพื่อไม่ให้สระบน-ล่างและวรรณยุกต์หลุดจากพยัญชนะ</li>
-        <li><b>บอกเองว่าให้ขึ้นบรรทัดตรงไหน</b><br>เพราะโปรแกรมอาจตัดคำไทยผิดที่ ดังตัวอย่างด้านล่าง</li>
+        <li><b>บอกเองว่าให้ขึ้นบรรทัดตรงไหน</b><br>เพราะโปรแกรมอาจตัดคำไทยผิดที่ ดูตัวอย่างที่เราเจอจริงด้านขวา</li>
       </ol>
-      <div class="cols" style="gap:3mm;max-width:48mm">
+    <div>
+      <div class="cols" style="gap:4mm">
         <figure style="margin:0"><div class="shot" style="position:relative"><img src="../05-assets/frames/bonus/p03-before-after-BUG-thai-wrap.jpg" alt=""><div class="ring" style="left:52%;top:39%;width:46%;height:16%"></div></div><figcaption><b>ก่อนแก้</b>"คำพูด" ถูกตัดเป็น "คำ / พูด"</figcaption></figure>
         <figure style="margin:0"><div class="shot"><img src="../05-assets/frames/bonus/p03-before-after-t4.5.jpg" alt=""></div><figcaption><b>หลังแก้</b>สั่ง: "ขึ้นบรรทัดใหม่หลังคำว่า Claude"</figcaption></figure>
       </div>
+      <p class="small">ภาพจากคลิป Bonus 03 ของเรา รอบแรกคำว่า "คำพูด" ถูกตัดขึ้นบรรทัดใหม่กลางคำ พอบอกตำแหน่งขึ้นบรรทัดเองก็หาย</p>
     </div>
   </div>
-
-  <div class="callout tip"><span class="t">4.5 สูตรสั่งแก้ 4 ส่วน (ใช้จริงใน Workshop 1)</span><b>ช่วงเวลา</b> ("วินาทีที่ 0–2") + <b>สิ่งที่เห็น</b> ("กว้างจนเกือบชนขอบจอ") + <b>สิ่งที่อยากได้</b> ("แยกเป็น 2 บรรทัด") + <b>ห้ามเปลี่ยน</b> ("ห้ามเปลี่ยนฉากอื่น")</div>
+  <div class="callout tip mt2"><span class="t">ไม่ต้องจำศัพท์เทคนิค</span>คำว่า <code>@fontsource</code> และ <code>Intl.Segmenter</code> เป็นชื่อเครื่องมือที่ Claude รู้จัก คุณแค่คัดลอกบรรทัดเหล่านี้จาก Prompt ในเล่มไปใช้ ไม่ต้องเข้าใจว่ามันทำงานอย่างไร</div>
+  <p class="mt2">หน้าถัดไปมีภาพให้เห็นว่าการเคลื่อนไหวแต่ละแบบหน้าตาเป็นอย่างไร</p>
   {{F:บทที่ 4 · หลักการเขียน Prompt}}
 </section>
 

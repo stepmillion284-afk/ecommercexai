@@ -142,11 +142,12 @@
   {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Node.js}}
   <div class="kicker"><span class="dot"></span>3.4 · ขั้นที่ 2</div>
   <h2>ติดตั้ง Node.js</h2>
-  <p>ก่อนจะเริ่มสร้างคลิปได้ มีโปรแกรมอีกตัวที่ต้องติดตั้งก่อน ชื่อว่า Node.js ถ้าไม่เคยได้ยินชื่อนี้ก็ไม่ต้องกังวล เพราะเราไม่ต้องเรียนวิธีใช้มันเลย มันเป็นแค่เครื่องมือเบื้องหลังของระบบสร้างวิดีโอ ติดตั้งครั้งเดียวจบ</p>
+  <p>ก่อนจะเริ่มสร้างคลิปได้ มีโปรแกรมอีกตัวที่ต้องติดตั้งก่อน ชื่อว่า Node.js ถ้าไม่เคยได้ยินชื่อนี้ก็ไม่ต้องกังวล เพราะเราไม่ต้องเรียนวิธีใช้มันเลย มันเป็นแค่เครื่องมือเบื้องหลังที่ทำให้ระบบสร้างวิดีโอทำงานได้ ติดตั้งครั้งเดียวจบ ไม่มีหน้าต่างให้เปิด และไม่ต้องสมัครสมาชิก หน้านี้เราจะไปดาวน์โหลดจากเว็บทางการ แล้วติดตั้งเหมือนโปรแกรมทั่วไป</p>
 
-  <div class="cols mt">
-    <div>
-      <figure style="margin:0">
+  <ol class="steps mt" style="margin-bottom:1mm">
+      <li><b>เปิดเว็บ</b><br>เปิดเบราว์เซอร์ → คลิกช่องยาวด้านบนสุด → พิมพ์ <code>nodejs.org/en/download</code> → Enter (หรือกด <a class="lk" href="https://nodejs.org/en/download">nodejs.org/en/download</a>)</li>
+  </ol>
+  <figure style="margin:0 0 3mm">
         <div class="shot">
           <img src="../05-assets/screenshots/nodejs-download-crop-a.png" alt="" style="width:100%;display:block">
           <div class="ring" style="left:19.3%;top:47%;width:21%;height:29%"></div>
@@ -154,7 +155,11 @@
         </div>
         <figcaption><b>ภาพ 3.2</b>ส่วนบนของหน้า nodejs.org/en/download — จุด A คือเลขเวอร์ชันที่มีป้าย LTS (วันที่ถ่ายคือ v26.15.0 — เลขของคุณอาจใหม่กว่า ใช้ได้)</figcaption>
       </figure>
-      <figure>
+  <ol class="steps" style="counter-reset:st 1;margin-bottom:1mm">
+      <li><b>ดูจุด A — ต้องมีป้าย LTS</b><br>LTS คือรุ่นที่เสถียรและดูแลระยะยาว ปกติหน้าเว็บเลือกไว้ให้แล้ว ไม่ต้องเปลี่ยนอะไร <b>ให้ใช้รุ่น LTS ที่หน้าเว็บเสนอ</b> อย่าเลือกรุ่นที่เขียนว่า Current</li>
+      <li><b>เลื่อนลงมาที่จุด B แล้วกดปุ่มสีเขียว</b><br>อยู่ใต้บรรทัด "Or get a prebuilt Node.js® for …" ตรวจว่าบรรทัดนั้นเป็นระบบของเครื่องคุณ (Windows หรือ macOS) แล้วกดปุ่มเพื่อดาวน์โหลดตัวติดตั้ง</li>
+  </ol>
+  <figure style="margin:0 0 2mm">
         <div class="shot">
           <img src="../05-assets/screenshots/nodejs-download-crop-b.png" alt="" style="width:100%;display:block">
           <div class="ring" style="left:1%;top:35%;width:35.8%;height:27%"></div>
@@ -162,20 +167,35 @@
         </div>
         <figcaption><b>ภาพ 3.3</b>ส่วนล่างของหน้าเดียวกัน — จุด B คือปุ่มดาวน์โหลดตัวติดตั้ง</figcaption>
       </figure>
-      <p class="small">ภาพทั้งสองตัดจากภาพหน้าจอจริง ถ่ายเมื่อ 11 ธ.ค. 2026 จากเครื่อง Linux จึงเขียนว่า Linux — เมื่อเปิดจากเครื่องคุณ หน้าเว็บจะเลือก Windows หรือ macOS ให้เอง และข้อความบนปุ่ม B จะต่างจากในภาพ</p>
-    </div>
-    <ol class="steps">
-      <li><b>เปิดเว็บ</b><br>เปิดเบราว์เซอร์ → คลิกช่องยาวด้านบนสุด → พิมพ์ <code>nodejs.org/en/download</code> → Enter (หรือกด <a class="lk" href="https://nodejs.org/en/download">nodejs.org/en/download</a>)</li>
-      <li><b>ดูจุด A — ต้องมีป้าย LTS</b><br>LTS คือรุ่นที่เสถียรและดูแลระยะยาว ปกติหน้าเว็บเลือกไว้ให้แล้ว ไม่ต้องเปลี่ยนอะไร <b>ให้ใช้รุ่น LTS ที่หน้าเว็บเสนอ</b> อย่าเลือกรุ่นที่เขียนว่า Current</li>
-      <li><b>เลื่อนลงมาที่จุด B แล้วกดปุ่มสีเขียว</b><br>อยู่ใต้บรรทัด "Or get a prebuilt Node.js® for …" ตรวจว่าบรรทัดนั้นเป็นระบบของเครื่องคุณ (Windows หรือ macOS) แล้วกดปุ่มเพื่อดาวน์โหลดตัวติดตั้ง</li>
+  <p class="small">ภาพทั้งสองตัดจากภาพหน้าจอจริง ถ่ายเมื่อ 11 ธ.ค. 2026 จากเครื่อง Linux จึงเขียนว่า Linux — เมื่อเปิดจากเครื่องคุณ หน้าเว็บจะเลือก Windows หรือ macOS ให้เอง และข้อความบนปุ่ม B จะต่างจากในภาพ</p>
+  <p>กดปุ่มแล้วไฟล์ตัวติดตั้งจะถูกดาวน์โหลดลงเครื่อง หน้าถัดไปเราจะเปิดไฟล์นั้นเพื่อติดตั้ง</p>
+  {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
+</section>
+<section class="page" id="ch3-node2">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Node.js}}
+  <div class="kicker"><span class="dot"></span>3.4 · ขั้นที่ 2 (ต่อ)</div>
+  <h2>ติดตั้งไฟล์ที่ดาวน์โหลดมา</h2>
+  <p>ตอนนี้ไฟล์ตัวติดตั้งอยู่ในเครื่องคุณแล้ว เหลือแค่เปิดไฟล์นั้นและกดตามไปจนจบ ไม่ต้องเปลี่ยนค่าอะไรระหว่างทาง</p>
+  <div class="cols mt">
+    <ol class="steps" style="counter-reset:st 3">
       <li><b>ติดตั้ง</b><br>เปิดโฟลเดอร์ Downloads → ดับเบิลคลิกไฟล์ที่ชื่อขึ้นต้นด้วย <code>node-</code> → กด Next / Continue ไปเรื่อย ๆ โดยไม่ต้องเปลี่ยนค่าใด → กด Install → รอจนขึ้นว่าเสร็จ</li>
       <li><b>ปิดแอป Claude แล้วเปิดใหม่</b><br>ถ้าเปิดแอป Claude ค้างไว้ระหว่างติดตั้ง ให้ปิดแล้วเปิดใหม่ 1 ครั้ง เพื่อให้แอปมองเห็น Node.js ที่เพิ่งติดตั้ง</li>
     </ol>
+    <div>
+      <div class="callout ok" style="margin-top:0"><span class="t">สำเร็จแล้วควรเห็น</span>หน้าต่างตัวติดตั้งขึ้นข้อความว่าติดตั้งเสร็จ (เช่น Completed หรือ The installation was successful) Node.js ไม่มีไอคอนให้เปิด เราจะให้ Claude ตรวจให้ในขั้นที่ 5</div>
+      <div class="callout warn"><span class="t">ถ้าไม่สำเร็จ</span>ไม่ต้องกลัวว่าเครื่องจะเสีย ดาวน์โหลดไฟล์ใหม่แล้วติดตั้งซ้ำได้เลย แต่ถ้าเครื่องไม่ยอมให้ติดตั้ง ซึ่งมักเกิดกับเครื่องของบริษัท ต้องขอให้ผู้ดูแลเครื่องช่วย ดูตารางแก้ปัญหาเพิ่มได้ที่หน้า <span class="pg" data-ref="ch6-fix"></span></div>
+    </div>
   </div>
-  <div class="cols">
-    <div class="callout ok" style="margin:0"><span class="t">เวอร์ชันที่ใช้ได้</span>Remotion 4.0.549 ที่ใช้ในเล่มนี้รองรับ Node.js 20.19+, 22.13+ และ 24 ขึ้นไป เราทดสอบจริงด้วย <b>22.23.5 บน Linux</b> รุ่น LTS ที่หน้าเว็บเสนอวันที่ถ่ายภาพคือ 26.15.0 ซึ่งอยู่ในช่วงที่รองรับ แต่เราไม่ได้ทดสอบกับรุ่นนี้ · <b>สำเร็จแล้วควรเห็น:</b> หน้าต่างตัวติดตั้งขึ้นข้อความว่าติดตั้งเสร็จ (เช่น Completed หรือ The installation was successful) — Node.js ไม่มีไอคอนให้เปิด เราจะให้ Claude ตรวจให้ในขั้นที่ 5</div>
-    <div class="callout warn" style="margin:0"><span class="t">ถ้าไม่สำเร็จ</span>ดาวน์โหลดไฟล์ใหม่แล้วติดตั้งซ้ำได้ ถ้าเครื่องไม่ยอมให้ติดตั้ง (มักเป็นเครื่องบริษัท) ต้องขอให้ผู้ดูแลเครื่องช่วย ดูเพิ่มที่หน้า <span class="pg" data-ref="ch6-fix"></span></div>
-  </div>
+  <h3>ต้องใช้เวอร์ชันไหน</h3>
+  <p>คำตอบสั้น ๆ คือ ใช้รุ่น LTS ที่หน้าเว็บเสนอให้ได้เลย ส่วนรายละเอียดด้านล่างนี้มีไว้เผื่อคุณมี Node.js อยู่ในเครื่องแล้วและอยากรู้ว่าต้องติดตั้งใหม่ไหม</p>
+  <div class="callout">Remotion 4.0.549 ที่ใช้ในเล่มนี้รองรับ Node.js 20.19+, 22.13+ และ 24 ขึ้นไป เราทดสอบจริงด้วย <b>22.23.5 บน Linux</b> รุ่น LTS ที่หน้าเว็บเสนอวันที่ถ่ายภาพคือ 26.15.0 ซึ่งอยู่ในช่วงที่รองรับ แต่เราไม่ได้ทดสอบกับรุ่นนี้</div>
+  <h3>เช็กก่อนไปขั้นถัดไป</h3>
+  <ul class="check">
+    <li>ดาวน์โหลดรุ่นที่มีป้าย LTS จากเว็บ nodejs.org</li>
+    <li>ติดตั้งจนหน้าต่างขึ้นว่าเสร็จ</li>
+    <li>ปิดแอป Claude แล้วเปิดใหม่ (ถ้าเปิดค้างไว้)</li>
+  </ul>
+  <p>ติดตั้งเสร็จแล้ว ต่อไปเราจะเปิดแอป Claude และบอกให้มันรู้ว่าจะทำงานในโฟลเดอร์ไหน</p>
   {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
 </section>
 
@@ -270,7 +290,7 @@
   {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|ติดตั้ง Remotion}}
   <div class="kicker"><span class="dot"></span>3.7 · ขั้นที่ 5</div>
   <h2>ให้ Claude ติดตั้ง Remotion และ Agent Skills</h2>
-  <p>ขั้นนี้คือการติดตั้ง Remotion ซึ่งเราจะให้ Claude ทำแทนด้วยข้อความภาษาไทยข้อความเดียว ให้อยู่ในแท็บ Code ที่เลือกโฟลเดอร์ <code>motion</code> ไว้แล้ว คัดลอก Prompt นี้ไปวางในช่องพิมพ์ แล้วกด Enter</p>
+  <p>ขั้นนี้คือการติดตั้ง Remotion โปรแกรมที่จะแปลงงานของเราเป็นวิดีโอ ปกติขั้นนี้ต้องพิมพ์คำสั่งเอง แต่เราจะให้ Claude ทำแทนด้วยข้อความภาษาไทยข้อความเดียว ให้อยู่ในแท็บ Code ที่เลือกโฟลเดอร์ <code>motion</code> ไว้แล้ว คัดลอก Prompt นี้ไปวางในช่องพิมพ์ แล้วกด Enter</p>
   <div class="prompt"><div class="bar"><span><b>PROMPT</b> · เตรียมโปรเจกต์</span><span>02-prompts/ch03/setup-project.md</span></div>
 <pre>ฉันเป็นมือใหม่ ช่วยเตรียมโปรเจกต์ Remotion ในโฟลเดอร์นี้ให้หน่อย ทำทีละขั้นและอธิบายเป็นภาษาไทย
 1) ตรวจก่อนว่าเครื่องนี้มี Node.js หรือยัง (node -v) ถ้ายังไม่มีให้หยุดและบอกฉัน
@@ -305,12 +325,36 @@ Installing to: Claude Code
 <span class="p">Done!</span> Review skills before use;
 they run with full agent permissions.</pre>
       </div>
-      <p class="small">ส่วนนี้ไม่ต้องอ่านออก · <b>ทำไมใน Prompt มีเลข 4.0.549:</b> เพื่อให้คุณได้ Remotion รุ่นเดียวกับที่เราทดสอบ (ทดสอบซ้ำ 11 ธ.ค. 2026) ถ้าอยากได้รุ่นใหม่สุด เปลี่ยนเลขเป็นคำว่า latest ได้ แต่ผลอาจต่างจากในเล่ม</p>
+      <p class="small">ส่วนนี้ไม่ต้องอ่านออก เราแค่อยากให้เห็นว่าเบื้องหลังเกิดอะไรขึ้น<br><b>ทำไมใน Prompt มีเลข 4.0.549:</b> เพื่อให้คุณได้ Remotion รุ่นเดียวกับที่เราทดสอบ (ทดสอบซ้ำ 11 ธ.ค. 2026) ถ้าอยากได้รุ่นใหม่สุด เปลี่ยนเลขเป็นคำว่า latest ได้ แต่ผลอาจต่างจากในเล่ม</p>
     </div>
   </div>
-  <h3>ขั้นสำคัญ: เปลี่ยนโฟลเดอร์งานเป็น my-video</h3>
-  <p>ขั้นนี้คนข้ามบ่อย ให้เริ่มเซสชันใหม่ในแท็บ Code แล้วเลือกโฟลเดอร์ <code>Documents/motion/my-video</code> ด้วยวิธีเดียวกับขั้นที่ 3 (Open folder…) จากนี้เราจะสั่งทำทุกคลิปจากโฟลเดอร์นี้ เพราะ Claude จะเห็นทั้งโปรเจกต์และ Skills</p>
-  <div class="cols">
+  {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
+</section>
+<section class="page" id="ch3-folder">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|เปลี่ยนโฟลเดอร์งาน}}
+  <div class="kicker"><span class="dot"></span>3.7 · ขั้นที่ 5 (ต่อ)</div>
+  <h2>ขั้นสำคัญ: เปลี่ยนโฟลเดอร์งานเป็น my-video</h2>
+  <p>ขั้นนี้สั้น แต่เป็นขั้นที่คนข้ามบ่อยที่สุด ตอนนี้ Claude ยังทำงานอยู่ในโฟลเดอร์ <code>motion</code> ซึ่งเป็นชั้นนอก ส่วนโปรเจกต์ที่เพิ่งสร้างอยู่ในโฟลเดอร์ <code>my-video</code> ที่ซ้อนอยู่ข้างใน เราต้องพา Claude เข้าไปทำงานในชั้นในก่อน ไม่อย่างนั้นคลิปที่สั่งทำจะไปอยู่ผิดที่</p>
+  <div class="cols mt">
+    <div>
+      <h4 style="margin-top:0">โฟลเดอร์ของเราตอนนี้</h4>
+<pre class="code">Documents/
+└─ motion/          <span class="c">← ตอนนี้ Claude อยู่ตรงนี้</span>
+   └─ my-video/     <span class="c">← ต้องย้ายมาตรงนี้</span>
+      ├─ src/
+      ├─ public/
+      ├─ node_modules/
+      └─ package.json</pre>
+      <p class="small">แผนผังนี้เขียนขึ้นเพื่ออธิบาย ไม่ใช่ภาพหน้าจอ ในเครื่องคุณอาจมีไฟล์อื่นเพิ่มอีกเล็กน้อย</p>
+    </div>
+    <ol class="steps">
+      <li><b>เริ่มเซสชันใหม่</b><br>ในแท็บ Code กดปุ่มเริ่มงานใหม่ (New session) เพื่อเปิดหน้าสั่งงานว่าง ๆ</li>
+      <li><b>เลือกโฟลเดอร์ my-video</b><br>กดตัวเลือกโฟลเดอร์ใต้ช่องพิมพ์ → <b>Open folder…</b> → Documents → <code>motion</code> → <code>my-video</code> → กดปุ่มยืนยัน เป็นวิธีเดียวกับขั้นที่ 3</li>
+      <li><b>ดูให้แน่ใจ</b><br>ชื่อโฟลเดอร์ในแถวใต้ช่องพิมพ์ต้องเปลี่ยนเป็น <code>my-video</code></li>
+    </ol>
+  </div>
+  <p>จากนี้ไปเราจะสั่งทำทุกคลิปจากโฟลเดอร์นี้ เพราะ Claude จะเห็นทั้งโปรเจกต์และ Skills ที่เพิ่งติดตั้ง ทุกครั้งที่กลับมาทำงานวันใหม่ ให้ดูชื่อโฟลเดอร์ก่อนพิมพ์สั่งเสมอ</p>
+  <div class="cols mt">
     <div class="callout ok" style="margin:0"><span class="t">สำเร็จแล้วควรเห็น</span>เปิดโฟลเดอร์ <code>Documents/motion</code> แล้วมีโฟลเดอร์ <code>my-video</code> ข้างในมี <code>src</code>, <code>package.json</code> และ <code>node_modules</code> — และ Claude สรุปว่าไม่มีขั้นไหนล้มเหลว</div>
     <div class="callout warn" style="margin:0"><span class="t">ถ้าไม่สำเร็จ</span>ถ้า Claude บอกว่าไม่พบ Node.js ให้กลับไปขั้นที่ 2 แล้วปิดเปิดแอปใหม่ ถ้าดาวน์โหลดค้างหรือขึ้น Error ให้พิมพ์ว่า "ลองอีกครั้ง และบอกสาเหตุเป็นภาษาไทย" วิธีแก้อื่นดูที่หน้า <span class="pg" data-ref="ch6-fix"></span></div>
   </div>
@@ -320,19 +364,14 @@ they run with full agent permissions.</pre>
 <section class="page" id="ch3-studio">
   {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|คลิปทดสอบแรก}}
   <div class="kicker"><span class="dot"></span>3.8 · ขั้นที่ 6</div>
-  <h2>คลิปทดสอบแรก: สร้าง → ดูตัวอย่าง → Render</h2>
-  <div class="cols-6040">
-    <div>
-      <p style="margin-top:0">ขั้นสุดท้ายของบท เราจะทำคลิป 3 วินาทีเพื่อเช็กว่าทุกอย่างทำงานครบ<br><b>① สร้างและดูตัวอย่าง</b> — วางในแท็บ Code (โฟลเดอร์ <code>my-video</code>)</p>
-      <div class="prompt" style="margin-top:0"><div class="bar"><span><b>PROMPT</b> · ทดสอบระบบ</span><span>02-prompts/ch03/hello-test.md</span></div>
+  <h2>คลิปทดสอบแรก: สร้างและดูตัวอย่าง</h2>
+  <p>มาถึงขั้นสุดท้ายของบทแล้ว เราจะทำคลิปสั้น 3 วินาทีที่มีคำว่า "สวัสดี" คำเดียว จุดประสงค์ไม่ใช่ความสวย แต่เพื่อเช็กว่าทุกอย่างที่ติดตั้งมาทำงานครบ ให้วาง Prompt นี้ในแท็บ Code (โฟลเดอร์ <code>my-video</code>)</p>
+  <div class="prompt"><div class="bar"><span><b>PROMPT</b> · ทดสอบระบบ</span><span>02-prompts/ch03/hello-test.md</span></div>
 <pre>สร้าง Composition ชื่อ Hello ขนาด 1080x1920 ยาว 3 วินาที
 พื้นหลังสีกรมท่า มีคำว่า "สวัสดี" สีขาวค่อย ๆ จางเข้ากลางจอ
 เสร็จแล้วเปิด Remotion Studio ให้ฉันดูตัวอย่าง</pre></div>
-      <p class="small">Claude จะเปิด Studio ในแผงพรีวิวของแอป หรือให้ลิงก์ (ปกติคือ <code>localhost:3000</code>) ให้กดเปิดในเบราว์เซอร์ จะเห็นหน้าจอแบบภาพ 3.4 — คลิกชื่อ <b>Hello</b> ที่หมายเลข 1 แล้วกดปุ่มเล่น</p>
-    </div>
-    <figure style="margin:0;text-align:center"><div class="shot phone-s" style="width:24mm;margin:0 auto"><img src="../05-assets/frames/bonus/ch03-hello-t2.5.jpg" alt="" style="width:100%;display:block"></div><figcaption><b>ผลจริง</b>เฟรมจาก <code>ch03-hello.mp4</code></figcaption></figure>
-  </div>
-  <figure style="width:48%;margin:1mm auto">
+  <p>เมื่อ Claude ทำเสร็จ มันจะเปิด Remotion Studio ซึ่งเป็นหน้าจอสำหรับดูคลิปก่อนทำเป็นไฟล์ อาจเปิดในแผงพรีวิวของแอป หรือให้ลิงก์มา (ปกติคือ <code>localhost:3000</code>) ให้กดเปิดในเบราว์เซอร์ คุณจะเห็นหน้าจอแบบภาพ 3.4 ให้คลิกชื่อ <b>Hello</b> ที่หมายเลข 1 แล้วกดปุ่มเล่นที่หมายเลข 3</p>
+  <figure style="width:86%;margin:2mm auto">
     <div class="shot">
       <img src="../05-assets/screenshots/remotion-studio-hello.png" alt="หน้าจอ Remotion Studio โปรเจกต์ my-video">
       <div class="ring" style="left:.5%;top:13.6%;width:19%;height:3.8%"></div>
@@ -350,7 +389,8 @@ they run with full agent permissions.</pre>
     </div>
     <figcaption><b>ภาพ 3.4</b>หน้าจอจริงของ Remotion Studio — โปรเจกต์ <code>my-video</code> เปิดคลิป Hello (ถ่ายบน Linux 11 ธ.ค. 2026) · <code>MyComp</code> คือคลิปเปล่าที่มากับเทมเพลต ไม่ต้องสนใจ</figcaption>
   </figure>
-  <ol class="legend cols" style="gap:0 7mm;font-size:8.4pt">
+  <p class="small" style="margin:0 0 1.5mm">หน้าจอนี้ดูมีปุ่มเยอะ แต่ที่เราใช้จริงมีแค่ 6 จุดนี้</p>
+  <ol class="legend cols" style="gap:0 7mm;font-size:9pt">
     <li><b>รายการ Composition</b> — คลิปทั้งหมดในโปรเจกต์ คลิกเพื่อเปิด</li>
     <li><b>จอตัวอย่าง</b> — อัปเดตเองทุกครั้งที่ไฟล์ถูกแก้</li>
     <li><b>ปุ่มเล่น / ถอย / เดินหน้าทีละเฟรม</b> — หรือกด Spacebar</li>
@@ -359,18 +399,31 @@ they run with full agent permissions.</pre>
     <li><b>ปุ่ม Render</b> — ส่งออกเป็นไฟล์วิดีโอ</li>
   </ol>
 
-  <div class="cols mt">
+  {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
+</section>
+<section class="page" id="ch3-render">
+  {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Render ไฟล์แรก}}
+  <div class="kicker"><span class="dot"></span>3.8 · ขั้นที่ 6 (ต่อ)</div>
+  <h2>Render เป็นไฟล์ MP4 ไฟล์แรก</h2>
+  <p>สิ่งที่เห็นใน Studio ยังเป็นแค่ตัวอย่างบนจอ ยังส่งให้ใครหรือโพสต์ไม่ได้ ขั้นต่อไปคือสั่งทำเป็นไฟล์วิดีโอจริง ซึ่งเรียกว่า Render ให้กลับไปที่แท็บ Code แล้วพิมพ์ต่อในเซสชันเดิม</p>
+  <div class="cols-6040 mt">
     <div>
-      <p style="margin-top:0"><b>② Render เป็นไฟล์</b> — พิมพ์ต่อในแท็บ Code</p>
       <div class="prompt" style="margin-top:0"><div class="bar"><span><b>PROMPT</b> · Render</span><span>คัดลอกได้</span></div>
 <pre>Render คลิป Hello เป็นไฟล์ out/hello.mp4
 เสร็จแล้วบอกตำแหน่งไฟล์ และเปิดโฟลเดอร์นั้นให้ด้วย</pre></div>
-      <p class="small">หรือจะกดปุ่ม Render (หมายเลข 6) เองก็ได้ มีภาพขั้นตอนที่หน้า <span class="pg" data-ref="ch6-export"></span></p>
+      <ol class="steps mt">
+        <li><b>รอ Claude ทำงาน</b><br>ถ้ามีกล่องขออนุญาตให้กดอนุญาต คลิป 3 วินาทีใช้เวลาไม่นาน</li>
+        <li><b>เปิดโฟลเดอร์ out</b><br>ไฟล์จะอยู่ที่ <code>Documents/motion/my-video/out/hello.mp4</code></li>
+        <li><b>ดับเบิลคลิกไฟล์เพื่อเปิดดู</b><br>คลิปควรเล่นได้ในโปรแกรมดูวิดีโอของเครื่อง</li>
+      </ol>
+      <p class="small">หรือจะกดปุ่ม Render (หมายเลข 6 ในภาพ 3.4) เองก็ได้ มีภาพขั้นตอนที่หน้า <span class="pg" data-ref="ch6-export"></span></p>
     </div>
-    <div>
-      <div class="callout ok" style="margin:0 0 2mm"><span class="t">ผ่าน ถ้า…</span>มีไฟล์ <code>hello.mp4</code> ในโฟลเดอร์ <code>my-video/out</code> ดับเบิลคลิกแล้วเห็นคำว่า "สวัสดี" สระและวรรณยุกต์อยู่ถูกตำแหน่ง แปลว่า <b>ระบบของคุณพร้อมทำ Workshop แล้ว</b> ส่วนที่ยากที่สุดผ่านไปแล้ว</div>
-      <div class="callout warn" style="margin:0"><span class="t">ไม่ผ่าน?</span>คัดลอกข้อความ Error ทั้งหมดไปวางในแท็บ Code แล้วพิมพ์ว่า "แก้ Error นี้" และดูวิธีแก้เพิ่มในบทที่ 6</div>
-    </div>
+    <figure style="margin:0;text-align:center"><div class="shot phone-s" style="width:30mm;margin:0 auto"><img src="../05-assets/frames/bonus/ch03-hello-t2.5.jpg" alt="" style="width:100%;display:block"></div><figcaption><b>ผลจริง</b>เฟรมจาก <code>ch03-hello.mp4</code></figcaption></figure>
   </div>
+  <div class="cols mt2">
+    <div class="callout ok" style="margin:0"><span class="t">ผ่าน ถ้า…</span>มีไฟล์ <code>hello.mp4</code> ในโฟลเดอร์ <code>my-video/out</code> ดับเบิลคลิกแล้วเห็นคำว่า "สวัสดี" สระและวรรณยุกต์อยู่ถูกตำแหน่ง แปลว่า <b>ระบบของคุณพร้อมทำ Workshop แล้ว</b> ส่วนที่ยากที่สุดผ่านไปแล้ว</div>
+    <div class="callout warn" style="margin:0"><span class="t">ไม่ผ่าน?</span>อย่าเพิ่งท้อ เรื่องนี้เกิดได้กับทุกคน คัดลอกข้อความ Error ทั้งหมดไปวางในแท็บ Code แล้วพิมพ์ว่า "แก้ Error นี้" และดูวิธีแก้เพิ่มในบทที่ 6</div>
+  </div>
+  <p class="mt2">ถ้ามาถึงตรงนี้ได้ คุณมีระบบทำคลิปครบแล้ว บทถัดไปเราจะมาดูวิธีบอก Claude ให้ได้คลิปที่ตรงใจ ซึ่งเป็นทักษะที่ใช้ทุกครั้งหลังจากนี้</p>
   {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
 </section>

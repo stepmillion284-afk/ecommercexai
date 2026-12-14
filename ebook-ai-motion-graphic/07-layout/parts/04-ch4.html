@@ -3,16 +3,17 @@
   {{H:<b>บทที่ 4</b> · หลักการเขียน Prompt|สูตร 6 ช่อง}}
   <div class="kicker"><span class="dot"></span>บทที่ 4</div>
   <h1>หลักการเขียน Prompt<br>พร้อมตัวอย่าง</h1>
-  <p class="lead mt">Claude ทำตามสิ่งที่คุณบอก และ <mark>เดาสิ่งที่คุณไม่ได้บอก</mark> — Prompt ที่ดีจึงไม่ใช่ Prompt ที่ยาว แต่คือ Prompt ที่ไม่ปล่อยให้เดาเรื่องสำคัญ</p>
+  <p class="lead mt">ลองนึกถึงตอนสั่งงานกราฟิกกับคนที่ไม่เคยรู้จักร้านเรา ถ้าบอกแค่ "ทำโปสเตอร์ให้หน่อย" เราจะได้โปสเตอร์ที่สวยแต่ไม่ใช่ของเรา Claude ก็เหมือนกัน คือทำตามสิ่งที่เราบอก และ <mark>เดาสิ่งที่เราไม่ได้บอก</mark> Prompt ที่ดีจึงไม่จำเป็นต้องยาว ขอแค่ไม่ปล่อยให้ Claude เดาเรื่องสำคัญ</p>
 
   <h3>4.1 ทดลองจริง: Prompt กว้าง กับ Prompt ชัด</h3>
+  <p class="small" style="margin:0 0 1.5mm">เราลองสั่งงานเดียวกันสองแบบ แล้วเอาผลมาวางเทียบกันให้ดู</p>
   <div class="cols">
     <div>
       <div class="prompt" style="margin-top:0"><div class="bar"><span><b>PROMPT กว้าง</b></span><span>02-prompts/ch04/vague.md</span></div>
 <pre>ทำคลิปโปรโมต E-book ให้หน่อย</pre></div>
       <figure>
         <div class="shot"><img src="../05-assets/frames/bonus/ch04-vague-t2.jpg" alt=""></div>
-        <figcaption><b>ผลจริง</b>ได้คลิปแนวนอน สีและฟอนต์ตั้งต้น ข้อความภาษาอังกฤษกลาง ๆ — ไม่ผิด แต่ไม่ใช่ของเรา</figcaption>
+        <figcaption><b>ผลจริง</b>ได้คลิปแนวนอน สีและฟอนต์ที่ Claude เลือกเอง ข้อความเป็นภาษาอังกฤษกลาง ๆ ไม่ผิดอะไร แต่ไม่ใช่ของเรา</figcaption>
       </figure>
       <table>
         <tr><th>สิ่งที่ไม่ได้บอก</th><th>Claude จึงเลือกให้</th></tr>
@@ -33,7 +34,7 @@
         <div class="shot phone-s"><img src="../05-assets/frames/ws01/v1/t1.5.jpg" alt="" style="width:100%;height:auto;display:block"></div>
         <div class="shot phone-s"><img src="../05-assets/frames/ws01/v1/t9.0.jpg" alt="" style="width:100%;height:auto;display:block"></div>
       </div>
-      <figcaption><b>ผลจริง (รอบแรก)</b>ขนาด สี ฟอนต์ ข้อความ ตรงตามสั่งตั้งแต่รอบแรก เหลือแค่ปรับรายละเอียด (ดู Workshop 1)</figcaption>
+      <figcaption><b>ผลจริง (รอบแรก)</b>ขนาด สี ฟอนต์ และข้อความตรงตามที่สั่งตั้งแต่รอบแรก เหลือแค่ปรับรายละเอียด ซึ่งเราจะทำด้วยกันใน Workshop 1</figcaption>
     </div>
   </div>
   {{F:บทที่ 4 · หลักการเขียน Prompt}}
@@ -43,6 +44,7 @@
   {{H:<b>บทที่ 4</b> · หลักการเขียน Prompt|สูตรและภาษาไทย}}
   <div class="kicker"><span class="dot"></span>4.2</div>
   <h2>สูตร 6 ช่อง สำหรับ Prompt สร้างคลิป</h2>
+  <p style="margin:0 0 1mm">แล้วต้องบอกอะไรบ้างถึงจะครบ เราสรุปไว้เป็น 6 ช่อง</p>
   <table>
     <tr><th style="width:5%">#</th><th style="width:22%">ช่อง</th><th>ต้องบอกอะไร</th><th style="width:34%">ตัวอย่าง</th></tr>
     <tr><td>1</td><td><b>เป้าหมาย</b></td><td>ทำคลิปแบบไหน เพื่ออะไร</td><td>"คลิป Text Animation โปรโมต E-book แจกฟรี"</td></tr>
@@ -73,11 +75,11 @@
       <div class="kicker"><span class="dot"></span>4.4</div>
       <h3 style="margin-top:0">3 เรื่องเฉพาะภาษาไทย</h3>
       <ol class="steps">
-        <li><b>ระบุฟอนต์ไทยเสมอ</b><br>เช่น Prompt, Kanit, Sarabun ผ่าน <code>@fontsource</code> ไม่อย่างนั้นอาจได้ฟอนต์ตั้งต้นของเครื่อง</li>
+        <li><b>บอกชื่อฟอนต์ไทยทุกครั้ง</b><br>เช่น Prompt, Kanit, Sarabun ผ่าน <code>@fontsource</code> ถ้าไม่บอก อาจได้ฟอนต์ตั้งต้นของเครื่อง</li>
         <li><b>เอฟเฟกต์ทีละตัวอักษร ให้สั่งใช้ Intl.Segmenter</b><br>เพื่อไม่ให้สระบน-ล่างและวรรณยุกต์หลุดจากพยัญชนะ</li>
-        <li><b>คุมการขึ้นบรรทัดเอง</b><br>โปรแกรมตัดคำไทยผิดที่ได้ ดูตัวอย่างจริงด้านล่าง</li>
+        <li><b>บอกเองว่าให้ขึ้นบรรทัดตรงไหน</b><br>เพราะโปรแกรมอาจตัดคำไทยผิดที่ ดังตัวอย่างด้านล่าง</li>
       </ol>
-      <div class="cols" style="gap:3mm;max-width:66mm">
+      <div class="cols" style="gap:3mm;max-width:48mm">
         <figure style="margin:0"><div class="shot" style="position:relative"><img src="../05-assets/frames/bonus/p03-before-after-BUG-thai-wrap.jpg" alt=""><div class="ring" style="left:52%;top:39%;width:46%;height:16%"></div></div><figcaption><b>ก่อนแก้</b>"คำพูด" ถูกตัดเป็น "คำ / พูด"</figcaption></figure>
         <figure style="margin:0"><div class="shot"><img src="../05-assets/frames/bonus/p03-before-after-t4.5.jpg" alt=""></div><figcaption><b>หลังแก้</b>สั่ง: "ขึ้นบรรทัดใหม่หลังคำว่า Claude"</figcaption></figure>
       </div>
@@ -92,7 +94,7 @@
   {{H:<b>บทที่ 4</b> · หลักการเขียน Prompt|ภาพการเคลื่อนไหว}}
   <div class="kicker"><span class="dot"></span>4.6</div>
   <h2>เห็นภาพก่อนสั่ง: 5 การเคลื่อนไหวพื้นฐาน</h2>
-  <p style="margin:0 0 1mm">แต่ละแถวคือ 4 เฟรมเรียงตามเวลาจากคลิปที่ Render จริง ใช้คำในคอลัมน์ขวาพิมพ์ใน Prompt ได้เลย</p>
+  <p style="margin:0 0 1mm">บางทีเรารู้ว่าอยากให้ขยับแบบไหน แต่ไม่รู้จะเรียกว่าอะไร หน้านี้ช่วยได้ แต่ละแถวคือภาพ 4 จังหวะเรียงตามเวลาจากคลิปที่เราทำจริง ชอบแบบไหนก็นำคำในคอลัมน์ขวาไปพิมพ์ใน Prompt ได้เลย</p>
   <div class="strip" style="grid-template-columns:23mm 86mm 1fr"><b>Spring<br><span class="small">เด้งเข้า</span></b><img src="../05-assets/motion-terms/spring.png" alt=""><span>"เด้งเข้า" — ขยายเกินขนาดจริงนิดหนึ่งแล้วเด้งกลับ ให้ความรู้สึกสดใส ใช้กับป้ายราคา คำสำคัญ</span></div>
   <div class="strip" style="grid-template-columns:23mm 86mm 1fr"><b>Fade<br><span class="small">จางเข้า</span></b><img src="../05-assets/motion-terms/fade.png" alt=""><span>"ค่อย ๆ จางเข้า / จางออก" — นุ่ม สุภาพ ใช้กับข้อความรองและการเปลี่ยนฉาก</span></div>
   <div class="strip" style="grid-template-columns:23mm 86mm 1fr"><b>Slide<br><span class="small">เลื่อนเข้า</span></b><img src="../05-assets/motion-terms/slide.png" alt=""><span>"เลื่อนเข้าจากซ้าย / ขึ้นจากด้านล่าง" — บอกทิศทางเสมอ ใช้กับรายการและการ์ด</span></div>
@@ -119,7 +121,7 @@
     <div>
       <div class="kicker"><span class="dot"></span>4.8</div>
       <h3 style="margin-top:0">ใช้ภาพ Reference กำหนดสไตล์</h3>
-      <p class="small" style="margin:0 0 1mm">อธิบายสไตล์เป็นคำพูดยาก ให้แนบภาพที่ชอบแทน: ในแท็บ Code กดปุ่ม <b>+</b> ข้างช่องพิมพ์ (หรือลากไฟล์ภาพมาวาง) แล้วส่ง Prompt นี้</p>
+      <p class="small" style="margin:0 0 1mm">ถ้าอธิบายสไตล์เป็นคำพูดไม่ถูก ให้แนบภาพที่ชอบแทน ในแท็บ Code กดปุ่ม <b>+</b> ข้างช่องพิมพ์ (หรือลากไฟล์ภาพมาวาง) แล้วส่ง Prompt นี้</p>
       <div class="prompt" style="margin-top:1mm"><div class="bar"><span><b>PROMPT</b> · ใช้ภาพอ้างอิง</span><span>ch04/reference-image.md</span></div>
 <pre>ดูภาพที่แนบเป็นแนวทางสไตล์เท่านั้น ให้ยึด: โทนสี
 ความหนาของตัวอักษร และการจัดวาง ไม่ต้องลอกข้อความ
@@ -127,7 +129,7 @@
       <div style="display:flex;gap:3mm;align-items:flex-start;margin-top:1.5mm">
         <figure style="margin:0;width:15mm;flex:none"><img src="../05-assets/frames/bonus/ch04-reference-input.jpg" alt="" style="width:100%;display:block;border-radius:1.5mm"><figcaption style="margin-top:.5mm">ภาพอ้างอิง</figcaption></figure>
         <figure style="margin:0;width:15mm;flex:none"><img src="../05-assets/frames/bonus/ch04-reference-test-t5.5.jpg" alt="" style="width:100%;display:block;border-radius:1.5mm"><figcaption style="margin-top:.5mm">ผลจริง</figcaption></figure>
-        <p class="small" style="margin:0;font-size:7.8pt;line-height:1.45"><b>ผลทดสอบจริง:</b> ใช้เฟรมจากคลิปของเล่มนี้เป็นภาพอ้างอิง กับโจทย์โปรโมชัน ได้พื้นส้ม ตัวหนาขาว คำรองดำ ตามภาพ · รอบแรกตัวเลขล้นจอ ต้องสั่งลดขนาด 1 รอบ · ทดสอบใน Claude Code บน Linux <b>ยังไม่ได้ลองปุ่ม + ในแอป Desktop</b> · ใช้เฉพาะภาพที่คุณมีสิทธิ์ ห้ามลอกงานคนอื่นทั้งชิ้น</p>
+        <p class="small" style="margin:0;font-size:7.8pt;line-height:1.45"><b>ผลทดสอบจริง:</b> ใช้เฟรมจากคลิปของเล่มนี้เป็นภาพอ้างอิง กับโจทย์โปรโมชัน ได้พื้นส้ม ตัวหนาขาว คำรองดำ ตามภาพ · รอบแรกตัวเลขล้นจอ ต้องสั่งลดขนาด 1 รอบ · เราทดสอบใน Claude Code บน Linux <b>ยังไม่ได้ลองปุ่ม + ในแอป Desktop</b> · ใช้เฉพาะภาพที่คุณมีสิทธิ์ ห้ามลอกงานคนอื่นทั้งชิ้น</p>
       </div>
     </div>
   </div>

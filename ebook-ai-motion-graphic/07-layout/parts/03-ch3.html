@@ -166,26 +166,39 @@
   {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|Claude Desktop}}
   <div class="kicker"><span class="dot"></span>3.4 · ขั้นที่ 2</div>
   <h2>เปิดแท็บ Code และเลือกโฟลเดอร์งาน</h2>
-  <p>ถ้าเคยใช้ Claude มาก่อน คุณคงคุ้นกับหน้าแชตที่ถามแล้วได้คำตอบเป็นข้อความ แต่งานของเราต้องการมากกว่านั้น คือต้องให้ Claude <b>ลงมือสร้างและแก้ไฟล์บนเครื่องของคุณได้</b> โหมดที่ทำแบบนี้ได้ชื่อ Claude Code และเราจะใช้โหมดนี้สั่งทำคลิปทั้งเล่ม แอป Desktop ที่ติดตั้งไว้ในบทที่ 2 มี Claude Code มาในตัวแล้ว ไม่ต้องติดตั้งเพิ่ม</p>
+  <p>ถ้าเคยใช้ Claude มาก่อน คุณคงคุ้นกับหน้าแชตที่ถามแล้วได้คำตอบเป็นข้อความ แต่งานของเราต้องให้ Claude <b>ลงมือสร้างและแก้ไฟล์บนเครื่องของคุณได้</b> โหมดที่ทำแบบนี้ได้ชื่อ Claude Code ซึ่งมีมาในแอป Desktop แล้ว ไม่ต้องติดตั้งเพิ่ม</p>
+  <div style="display:flex;gap:5mm;align-items:flex-start;margin:2mm 0">
+    <figure style="margin:0;width:34%">
+      <div class="shot">
+        <img src="../05-assets/screenshots/owner/S05-code-button.png" alt="" style="width:100%;display:block">
+        <div class="ring" style="left:81%;top:4%;width:16%;height:20%"></div>
+        <div class="pin" style="left:58%;top:13%">1</div>
+      </div>
+      <figcaption><b>ภาพ 3.4</b>มุมซ้ายบนของแอป ปุ่ม Code คือไอคอน <code>&lt;/&gt;</code> ชี้เมาส์แล้วจะขึ้นคำว่า Code</figcaption>
+    </figure>
+    <figure style="margin:0;flex:1">
+      <div class="shot">
+        <img src="../05-assets/screenshots/owner/S05-input-row.png" alt="" style="width:100%;display:block">
+        <div class="pin" style="left:33%;top:15%">4</div>
+        <div class="ring" style="left:2%;top:56%;width:13%;height:14%"></div>
+        <div class="pin" style="left:8%;top:79%">3</div>
+        <div class="ring" style="left:16.5%;top:56%;width:15.5%;height:14%"></div>
+        <div class="pin" style="left:25%;top:79%">2</div>
+      </div>
+      <figcaption><b>ภาพ 3.5</b>ช่องพิมพ์และแถวตัวเลือกด้านล่าง ในภาพนี้โฟลเดอร์ชื่อ POS ของคุณจะเป็น <code>motion</code> ส่วนทางขวาคือ Model</figcaption>
+    </figure>
+  </div>
+  <p class="small" style="margin:0 0 2mm">ภาพหน้าจอจริงของแอปที่ตั้งภาษาไทย (17 ธ.ค. 2026) ตัดมาเฉพาะส่วนที่ใช้ ถ้าแอปของคุณเป็นภาษาอังกฤษ ข้อความจะต่าง แต่ตำแหน่งเดียวกัน</p>
   <div class="cols">
     <ol class="steps">
       <li><b>สร้างโฟลเดอร์งาน</b><br>เปิดโฟลเดอร์ <b>Documents</b> (เอกสาร) → คลิกขวาที่ว่าง → New Folder (โฟลเดอร์ใหม่) → ตั้งชื่อ <code>motion</code> เป็นตัวพิมพ์เล็กภาษาอังกฤษ</li>
-      <li><b>เปิดแอป Claude แล้วกดแท็บ Code</b> <span class="mk">①</span><br>อยู่ด้านบนของแถบด้านข้าง ถ้าแถบแสดงเป็นไอคอน ให้เลื่อนเมาส์ไปชี้เพื่อดูชื่อ</li>
-      <li><b>เลือกให้ทำงานบนเครื่องนี้</b> <span class="mk">②</span><br>ดูแถวปุ่มเล็ก ๆ ใต้ช่องพิมพ์ กดตัวเลือกสภาพแวดล้อม แล้วเลือกรายการบนสุดในกลุ่ม <b>Local</b></li>
-      <li><b>เลือกโฟลเดอร์</b> <span class="mk">③</span><br>กดตัวเลือกโฟลเดอร์ในแถวเดียวกัน → <b>Open folder…</b> → Documents → คลิก <code>motion</code> → กดปุ่มยืนยัน</li>
-      <li><b>พิมพ์สั่งในช่องข้อความ</b> <span class="mk">④</span><br>ทุกกล่อง <b>PROMPT</b> ในเล่มนี้ให้วางที่ช่องนี้ แล้วกด Enter</li>
+      <li><b>เปิดแอป Claude แล้วกดปุ่ม Code</b> <span class="mk">①</span><br>อยู่มุมบนของแถบด้านข้าง เป็นไอคอน <code>&lt;/&gt;</code> คู่กับไอคอนแชต ในเล่มนี้เราเรียกหน้านี้ว่า "แท็บ Code"</li>
+      <li><b>เลือกให้ทำงานบนเครื่องนี้</b> <span class="mk">②</span><br>ดูแถวตัวเลือกใต้ช่องพิมพ์ ต้องเขียนว่า <b>ในเครื่อง</b> (ภาษาอังกฤษ: <b>Local</b>) ถ้าเป็นอย่างอื่น ให้กดแล้วเลือกรายการนี้</li>
     </ol>
-    <div>
-      <div class="mock" style="height:50mm">
-        <div class="side"><i>Chat</i><i class="on">Code <span class="n">1</span></i><i>…</i></div>
-        <div class="main">
-          <div class="box">พิมพ์สิ่งที่อยากให้ Claude ทำ… <span class="n">4</span></div>
-          <div class="row"><i>Local <span class="n">2</span></i><i>📁 motion <span class="n">3</span></i><i>โหมดขออนุญาต</i><i style="margin-left:auto">Model ▾</i></div>
-        </div>
-      </div>
-      <p class="small" style="margin-top:1mm"><b>แผนผังตำแหน่ง (ไม่ใช่ภาพหน้าจอ)</b> วาดตามคำอธิบายในเอกสารทางการ ณ 11 ธ.ค. 2026 หน้าตาจริงและตำแหน่งอาจต่างจากนี้</p>
-      {{SHOT:S05|แอป Claude Desktop — ชี้แท็บ Code และแถวปุ่มใต้ช่องพิมพ์|24}}
-    </div>
+    <ol class="steps" style="counter-reset:st 3">
+      <li><b>เลือกโฟลเดอร์</b> <span class="mk">③</span><br>กดชื่อโฟลเดอร์ที่มีรูปแฟ้มในแถวเดียวกัน → เลือกรายการเปิดโฟลเดอร์ (ภาษาอังกฤษ: <b>Open folder…</b>) → Documents → คลิก <code>motion</code> → กดปุ่มยืนยัน</li>
+      <li><b>พิมพ์สั่งในช่องข้อความ</b> <span class="mk">④</span><br>ช่องที่เขียนว่า "อธิบายงานหรือถามคำถาม" ทุกกล่อง <b>PROMPT</b> ในเล่มนี้ให้วางที่ช่องนี้ แล้วกด Enter</li>
+    </ol>
   </div>
   <div class="cols">
     <div class="callout ok" style="margin:0"><span class="t">สำเร็จแล้วควรเห็น</span>ชื่อโฟลเดอร์ <code>motion</code> แสดงในแถวใต้ช่องพิมพ์ และพิมพ์ข้อความในช่องได้</div>
@@ -194,12 +207,11 @@
 
   <h3>แชตธรรมดา กับ แท็บ Code ต่างกันอย่างไร</h3>
   <table class="tight">
-    <tr><th style="width:24%"></th><th>แชตธรรมดา (Chat)</th><th>แท็บ Code</th></tr>
+    <tr><th style="width:24%"></th><th>แชตธรรมดา (Chat)</th><th>แท็บ Code (<a class="lk" style="color:#fff" href="https://code.claude.com/docs/en/desktop-quickstart">เอกสารทางการ</a>)</th></tr>
     <tr><td><b>ใช้ทำอะไรในเล่มนี้</b></td><td>ถามวิธีทำ ขอลิงก์ ถามเมื่อติดปัญหา</td><td>สั่งสร้างคลิป สั่งแก้ และ Render</td></tr>
     <tr><td><b>Claude ทำอะไรได้</b></td><td>ตอบเป็นข้อความ</td><td>สร้างและแก้ไฟล์ในโฟลเดอร์ที่เลือก รันคำสั่งบนเครื่อง</td></tr>
     <tr><td><b>แพ็กเกจ</b></td><td>ใช้ได้ทุกแพ็กเกจ</td><td>Pro, Max, Ultra, Team หรือ Enterprise</td></tr>
   </table>
-  <p class="small">อ้างอิง: <a class="lk" href="https://code.claude.com/docs/en/desktop-quickstart">เอกสารเริ่มต้นใช้งานแอป Desktop</a></p>
   {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
 </section>
 
@@ -210,7 +222,7 @@
   <div class="cols">
     <div>
       <h4 style="margin-top:0">① โหมดขออนุญาต (Permission mode)</h4>
-      <p class="small">เมื่อ Claude ลงมือทำงานบนเครื่องเราได้ คำถามต่อมาคือเราจะให้อิสระแค่ไหน ตัวเลือกนี้อยู่ในแถวใต้ช่องพิมพ์ ใช้กำหนดว่า Claude ต้องถามเราก่อนทำอะไรบ้าง</p>
+      <p class="small">เมื่อ Claude ลงมือทำงานบนเครื่องเราได้ คำถามต่อมาคือเราจะให้อิสระแค่ไหน โหมดขออนุญาตใช้กำหนดว่า Claude ต้องถามเราก่อนทำอะไรบ้าง เอกสารทางการระบุว่าเลือกได้ใกล้ช่องพิมพ์ แต่ในภาพ 3.5 ซึ่งถ่ายก่อนเริ่มงานยังไม่เห็นตัวเลือกนี้ ถ้าหาไม่เจอ พิมพ์ถาม Claude ว่า "ตอนนี้ใช้โหมดขออนุญาตแบบไหน และเปลี่ยนตรงไหน"</p>
       <table class="tight">
         <tr><th style="width:30%">โหมด</th><th>Claude จะ…</th></tr>
         <tr class="pick"><td><b>Manual</b><br><span class="small">แนะนำสำหรับมือใหม่</span></td><td>ถามก่อนแก้ไฟล์และก่อนรันคำสั่งทุกครั้ง</td></tr>
@@ -223,7 +235,7 @@
     </div>
     <div>
       <h4 style="margin-top:0">② Model และ Effort</h4>
-      <p class="small">Model คือ "รุ่น" ของ Claude ที่เราเลือกให้ทำงาน แต่ละรุ่นเก่งและใช้โควตาไม่เท่ากัน กดเลือกได้ทางขวาของแถวเดียวกัน ส่วนระดับ Effort อยู่ในเมนูเดียวกัน (บางรุ่นไม่มีให้เลือก)</p>
+      <p class="small">Model คือ "รุ่น" ของ Claude ที่เราเลือกให้ทำงาน แต่ละรุ่นเก่งและใช้โควตาไม่เท่ากัน กดเลือกได้ทางขวาของแถวใต้ช่องพิมพ์ (ในภาพ 3.5 เขียนว่า Opus 5.5) ส่วนระดับ Effort อยู่ในเมนูเดียวกัน แสดงเป็นคำถัดจากชื่อรุ่น เช่น "สูง" (บางรุ่นไม่มีให้เลือก)</p>
       <table class="tight">
         <tr><th style="width:26%">ตัวเลือก</th><th>เอกสารทางการอธิบายว่า</th></tr>
         <tr><td><b>Sonnet</b></td><td>เหมาะกับงานเบาที่ขอบเขตชัด</td></tr>
@@ -233,7 +245,7 @@
       </table>
       <div class="callout tip" style="font-size:8.6pt;margin:1.5mm 0"><span class="t">แนะนำสำหรับ Workshop แรก: Opus + Effort ค่าตั้งต้น</span><b>เหตุผล:</b> Prompt ของ Workshop มีหลายฉากและหลายกติกา ตรงกับงาน "ซับซ้อนหลายขั้น" ที่เอกสารทางการแนะนำ Opus · <b>ข้อจำกัด:</b> Model ใหญ่ใช้โควตามากกว่า ถ้าโควตาแพ็กเกจ Pro ใกล้หมดให้สลับเป็น Sonnet สำหรับการสั่งแก้จุดเล็ก · อย่าตั้ง Effort สูงสุดโดยไม่จำเป็น เพราะช้าลงและใช้โควตามากขึ้น · คำแนะนำนี้มาจากเอกสารทางการ <b>เราไม่ได้ทดสอบเทียบผลระหว่าง Model</b> และรายชื่อ Model เปลี่ยนตามเวลา</div>
       <h4>โควตาการใช้งาน (Usage)</h4>
-      <p class="small">ทุกแพ็กเกจมีโควตา และใช้ร่วมกันทั้งแชตและแท็บ Code ดูได้จาก <b>วงแหวน usage</b> ในแถวใต้ช่องพิมพ์ ถ้าแอปแจ้งว่าใช้ครบแล้ว ให้ดูเวลาที่แจ้งว่าใช้ได้อีกเมื่อไร งานในโฟลเดอร์ไม่หาย กลับมาทำต่อได้ (หน้า <span class="pg" data-ref="ws1-between"></span>)</p>
+      <p class="small">ทุกแพ็กเกจมีโควตา และใช้ร่วมกันทั้งแชตและแท็บ Code ดูได้จาก <b>วงแหวน usage</b> ในแอป (ตำแหน่งอาจต่างกันตามเวอร์ชัน) ถ้าแอปแจ้งว่าใช้ครบแล้ว ให้ดูเวลาที่แจ้งว่าใช้ได้อีกเมื่อไร งานในโฟลเดอร์ไม่หาย กลับมาทำต่อได้ (หน้า <span class="pg" data-ref="ws1-between"></span>)</p>
     </div>
   </div>
 
@@ -341,7 +353,7 @@ they run with full agent permissions.</pre>
       <p class="small">แผนผังนี้เขียนขึ้นเพื่ออธิบาย ไม่ใช่ภาพหน้าจอ ในเครื่องคุณอาจมีไฟล์อื่นเพิ่มอีกเล็กน้อย</p>
     </div>
     <ol class="steps">
-      <li><b>เริ่มเซสชันใหม่</b><br>ในแท็บ Code กดปุ่มเริ่มงานใหม่ (New session) เพื่อเปิดหน้าสั่งงานว่าง ๆ</li>
+      <li><b>เริ่มเซสชันใหม่</b><br>กด <b>+ สร้างใหม่</b> ที่ด้านบนของแถบข้าง (ภาษาอังกฤษ: New session) เพื่อเปิดหน้าสั่งงานว่าง ๆ</li>
       <li><b>เลือกโฟลเดอร์ my-video</b><br>กดตัวเลือกโฟลเดอร์ใต้ช่องพิมพ์ → <b>Open folder…</b> → Documents → <code>motion</code> → <code>my-video</code> → กดปุ่มยืนยัน เป็นวิธีเดียวกับขั้นที่ 2</li>
       <li><b>ดูให้แน่ใจ</b><br>ชื่อโฟลเดอร์ในแถวใต้ช่องพิมพ์ต้องเปลี่ยนเป็น <code>my-video</code></li>
     </ol>
@@ -363,7 +375,7 @@ they run with full agent permissions.</pre>
 <pre>สร้าง Composition ชื่อ Hello ขนาด 1080x1920 ยาว 3 วินาที
 พื้นหลังสีกรมท่า มีคำว่า "สวัสดี" สีขาวค่อย ๆ จางเข้ากลางจอ
 เสร็จแล้วเปิด Remotion Studio ให้ฉันดูตัวอย่าง</pre></div>
-  <p>เมื่อ Claude ทำเสร็จ มันจะเปิด Remotion Studio ซึ่งเป็นหน้าจอสำหรับดูคลิปก่อนทำเป็นไฟล์ อาจเปิดในแผงพรีวิวของแอป หรือให้ลิงก์มา (ปกติคือ <code>localhost:3000</code>) ให้กดเปิดในเบราว์เซอร์ คุณจะเห็นหน้าจอแบบภาพ 3.4 ให้คลิกชื่อ <b>Hello</b> ที่หมายเลข 1 แล้วกดปุ่มเล่นที่หมายเลข 3</p>
+  <p>เมื่อ Claude ทำเสร็จ มันจะเปิด Remotion Studio ซึ่งเป็นหน้าจอสำหรับดูคลิปก่อนทำเป็นไฟล์ อาจเปิดในแผงพรีวิวของแอป หรือให้ลิงก์มา (ปกติคือ <code>localhost:3000</code>) ให้กดเปิดในเบราว์เซอร์ คุณจะเห็นหน้าจอแบบภาพ 3.6 ให้คลิกชื่อ <b>Hello</b> ที่หมายเลข 1 แล้วกดปุ่มเล่นที่หมายเลข 3</p>
   <figure style="width:86%;margin:2mm auto">
     <div class="shot">
       <img src="../05-assets/screenshots/remotion-studio-hello.png" alt="หน้าจอ Remotion Studio โปรเจกต์ my-video">
@@ -380,7 +392,7 @@ they run with full agent permissions.</pre>
       <div class="ring" style="left:92.3%;top:71.6%;width:7.2%;height:4.2%"></div>
       <div class="pin" style="left:90%;top:68%">6</div>
     </div>
-    <figcaption><b>ภาพ 3.4</b>หน้าจอจริงของ Remotion Studio — โปรเจกต์ <code>my-video</code> เปิดคลิป Hello (ถ่ายบน Linux 11 ธ.ค. 2026) · <code>MyComp</code> คือคลิปเปล่าที่มากับเทมเพลต ไม่ต้องสนใจ</figcaption>
+    <figcaption><b>ภาพ 3.6</b>หน้าจอจริงของ Remotion Studio — โปรเจกต์ <code>my-video</code> เปิดคลิป Hello (ถ่ายบน Linux 11 ธ.ค. 2026) · <code>MyComp</code> คือคลิปเปล่าที่มากับเทมเพลต ไม่ต้องสนใจ</figcaption>
   </figure>
   <p class="small" style="margin:0 0 1.5mm">หน้าจอนี้ดูมีปุ่มเยอะ แต่ที่เราใช้จริงมีแค่ 6 จุดนี้</p>
   <ol class="legend cols" style="gap:0 7mm;font-size:9pt">
@@ -409,7 +421,7 @@ they run with full agent permissions.</pre>
         <li><b>เปิดโฟลเดอร์ out</b><br>ไฟล์จะอยู่ที่ <code>Documents/motion/my-video/out/hello.mp4</code></li>
         <li><b>ดับเบิลคลิกไฟล์เพื่อเปิดดู</b><br>คลิปควรเล่นได้ในโปรแกรมดูวิดีโอของเครื่อง</li>
       </ol>
-      <p class="small">หรือจะกดปุ่ม Render (หมายเลข 6 ในภาพ 3.4) เองก็ได้ มีภาพขั้นตอนที่หน้า <span class="pg" data-ref="ch6-export"></span></p>
+      <p class="small">หรือจะกดปุ่ม Render (หมายเลข 6 ในภาพ 3.6) เองก็ได้ มีภาพขั้นตอนที่หน้า <span class="pg" data-ref="ch6-export"></span></p>
     </div>
     <figure style="margin:0;text-align:center"><div class="shot phone-s" style="width:30mm;margin:0 auto"><img src="../05-assets/frames/bonus/ch03-hello-t2.5.jpg" alt="" style="width:100%;display:block"></div><figcaption><b>ผลจริง</b>เฟรมจาก <code>ch03-hello.mp4</code></figcaption></figure>
   </div>

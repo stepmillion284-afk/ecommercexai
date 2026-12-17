@@ -43,7 +43,7 @@ bash 08-dist/make-zip.sh
 |---|---|
 | ทุก Workshop สร้างและทดสอบจริง | WS1 ✅ Render จริง 3 เวอร์ชัน · WS2–5 ยังไม่ทำ (รอโจทย์ธุรกิจจริง ทำทีละบท) |
 | Prompt ทุกตัวในเล่มทดสอบแล้ว | ✅ WS1 3 Prompt · Bonus 10 Prompt · Prompt กว้าง (บท 4) · Prompt ทดสอบ "สวัสดี" (บท 3) · Prompt ทำหลายคลิป (บท 7) — Render ผ่านทั้งหมดบน Linux |
-| ภาพหน้าจอจริงพร้อมหมายเลขชี้ | ✅ 7 ภาพถ่ายจริง · ❌ ขาด 2 ภาพ (กล่องประสีแดงหน้า 14 และ 23 · ช่อง QR คลิปตัวอย่างหน้า 7 — ดู `00-plan/screenshot-shotlist.md`) |
+| ภาพหน้าจอจริงพร้อมหมายเลขชี้ | ✅ 7 ภาพถ่ายจริง · ❌ ขาด 2 ภาพ (S05 หน้า 18 และ S07 หน้า 19 · ช่อง QR คลิปตัวอย่างหน้า 7 — ดู `00-plan/screenshot-shotlist.md`) |
 | Storyboard + เฟรมจากวิดีโอจริง | ✅ เฟรมทั้งหมดดึงจาก MP4 จริงด้วย ffmpeg |
 | MP4 ตัวอย่าง | ✅ `06-video/` (WS1 4 ไฟล์ + bonus 15 ไฟล์) |
 | ห้ามภาพหน้าจอปลอม / ห้ามอ้างรายได้ | ✅ ช่องที่ไม่มีภาพจริงเป็นกล่องประสีแดง · บทที่ 7 ไม่มีตัวเลขรายได้ |
@@ -66,7 +66,7 @@ bash 08-dist/make-zip.sh
 
 ## เวอร์ชัน 1.2 (11 ธ.ค. 2026)
 - สรุปการแก้: `CHANGELOG.md` · แผนและสถานะรายข้อ: `REVISION_PLAN.md`
-- ภาพหน้าจอที่ต้องถ่าย: `00-plan/screenshot-shotlist.md` → วางไฟล์ `S01.png` … ที่ `05-assets/screenshots/owner/` แล้ว build ใหม่
+- ภาพหน้าจอที่ต้องถ่าย: `00-plan/screenshot-shotlist.md` → วางไฟล์ `S05.png`, `S07.png` ที่ `05-assets/screenshots/owner/` แล้ว build ใหม่
 - ลิงก์/QR: ใส่ URL ที่ `00-plan/links.json` แล้วรัน `python3 07-layout/make-examples.py` และ build ใหม่
 - ทดสอบบน Windows/macOS: `00-plan/test-checklist.md`
 - โปรเจกต์ใหม่: `03-source/ws02-product-ad/` (Workshop 2) และ `03-source/showcase/` (คลิปตัวอย่างหลากสไตล์)

@@ -218,7 +218,7 @@
 <section class="page" id="ch3-settings">
   {{H:<b>บทที่ 3</b> · ติดตั้งและเตรียมระบบ|ตั้งค่าก่อนสั่งงาน}}
   <div class="kicker"><span class="dot"></span>3.5 · ขั้นที่ 3</div>
-  <h2>ตั้งค่า 2 อย่างก่อนสั่งงาน และรู้ว่า Claude แตะอะไรได้บ้าง</h2>
+  <h2>ตั้งค่า 2 อย่างก่อนสั่งงาน</h2>
   <div class="cols">
     <div>
       <h4 style="margin-top:0">① โหมดขออนุญาต (Permission mode)</h4>
@@ -230,8 +230,7 @@
         <tr><td><b>Auto</b></td><td>ทำต่อเนื่องโดยไม่ถาม ระบบจะบล็อกเฉพาะการกระทำที่เห็นว่าเสี่ยง</td></tr>
         <tr><td><b>Plan</b></td><td>เสนอแผนให้คุณดูก่อน ยังไม่ลงมือ</td></tr>
       </table>
-      <div class="callout warn" style="font-size:8.8pt"><span class="t">Claude ไม่ได้ถามก่อน "เสมอ"</span>Claude จะถามทุกครั้งเฉพาะในโหมด Manual เท่านั้น เราแนะนำให้เริ่มจาก Manual ก่อน จะได้เห็นว่า Claude ทำอะไรบ้าง พอคุ้นแล้วค่อยเปลี่ยนเป็น Accept edits เพื่อให้กดน้อยลง</div>
-      {{SHOT:S07|กล่องขออนุญาตรันคำสั่งในแท็บ Code — ชี้ปุ่มอนุญาตและปุ่มปฏิเสธ|22}}
+      <p class="small"><b>Claude ไม่ได้ถามก่อน "เสมอ"</b> จะถามทุกครั้งเฉพาะในโหมด Manual เราแนะนำให้เริ่มจาก Manual ก่อน จะได้เห็นว่า Claude ทำอะไรบ้าง พอคุ้นแล้วค่อยเปลี่ยนเป็น Accept edits เพื่อให้กดน้อยลง</p>
     </div>
     <div>
       <h4 style="margin-top:0">② Model และ Effort</h4>
@@ -249,14 +248,18 @@
     </div>
   </div>
 
-  <h3>Claude Code และ Agent Skills เข้าถึงอะไรในเครื่องได้บ้าง</h3>
-  <table class="tight">
-    <tr><th style="width:27%">เรื่อง</th><th>ข้อเท็จจริง</th><th style="width:34%">สิ่งที่ควรทำ</th></tr>
-    <tr><td><b>ไฟล์</b></td><td>Claude อ่านและแก้ไฟล์ในโฟลเดอร์ที่คุณเลือกให้</td><td>เลือกโฟลเดอร์งานเฉพาะ (<code>motion</code>) อย่าเลือก Documents ทั้งก้อนหรือทั้งเครื่อง</td></tr>
-    <tr><td><b>คำสั่ง</b></td><td>คำสั่งที่ Claude รันทำงานบนเครื่องคุณจริง ติดตั้งโปรแกรมและใช้อินเทอร์เน็ตได้</td><td>อ่านคำสั่งในกล่องขออนุญาตก่อนกด ไม่เข้าใจให้ถามว่า "คำสั่งนี้ทำอะไร"</td></tr>
-    <tr><td><b>Agent Skills</b></td><td>เป็นชุดคำแนะนำที่ Claude อ่านแล้วทำตาม ตัวติดตั้งของ Remotion เตือนเองว่า Skills ทำงานด้วยสิทธิ์เต็มของ Agent</td><td>ติดตั้งเฉพาะ Skills จากแหล่งที่เชื่อถือ ในเล่มนี้ใช้ของ Remotion ทางการเท่านั้น</td></tr>
-    <tr><td><b>ย้อนกลับ</b></td><td>ไม่มีปุ่มย้อนที่รับประกันว่าคืนได้ทุกอย่าง</td><td>สำรองโฟลเดอร์ก่อนสั่งแก้ครั้งใหญ่ (หน้า <span class="pg" data-ref="ws1-between"></span>)</td></tr>
-  </table>
+  <div style="display:flex;gap:5mm;align-items:center;margin:2mm 0 0">
+    <figure style="margin:0;width:66%">
+      <div class="shot">
+        <img src="../05-assets/screenshots/owner/S07-permission.png" alt="" style="width:100%;display:block">
+        <div class="pin" style="left:5%;top:60%">1</div>
+        <div class="pin" style="left:77%;top:60%">2</div>
+        <div class="pin" style="left:91%;top:60%">3</div>
+      </div>
+      <figcaption><b>ภาพ 3.7</b>กล่องขออนุญาตจริง แถบสีเทาคือคำสั่งที่ Claude ขอรัน (ในภาพเบลอไว้ และเป็นคำสั่งของงานอื่น ไม่ใช่ของเล่มนี้)</figcaption>
+    </figure>
+    <div class="small" style="flex:1"><b>เมื่อกล่องนี้ขึ้นมา</b> "Allow Claude to run?" แปลว่า "อนุญาตให้ Claude รันคำสั่งนี้ไหม"<br><b>1 Deny</b> ไม่อนุญาต<br><b>2 Always allow</b> อนุญาต และครั้งต่อไปคำสั่งแบบเดียวกันจะไม่ถามอีก<br><b>3 Allow once</b> อนุญาตเฉพาะครั้งนี้<br><b>มือใหม่กดปุ่ม 3</b> ถ้าไม่แน่ใจว่าคำสั่งทำอะไร กด Deny แล้วพิมพ์ถาม Claude ได้</div>
+  </div>
   {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
 </section>
 
@@ -363,6 +366,15 @@ they run with full agent permissions.</pre>
     <div class="callout ok" style="margin:0"><span class="t">สำเร็จแล้วควรเห็น</span>เปิดโฟลเดอร์ <code>Documents/motion</code> แล้วมีโฟลเดอร์ <code>my-video</code> ข้างในมี <code>src</code>, <code>package.json</code> และ <code>node_modules</code> — และ Claude สรุปว่าไม่มีขั้นไหนล้มเหลว</div>
     <div class="callout warn" style="margin:0"><span class="t">ถ้าไม่สำเร็จ</span>ถ้า Claude บอกว่าไม่พบ Node.js ให้กลับไปขั้นที่ 1 แล้วปิดเปิดแอปใหม่ ถ้าดาวน์โหลดค้างหรือขึ้น Error ให้พิมพ์ว่า "ลองอีกครั้ง และบอกสาเหตุเป็นภาษาไทย" วิธีแก้อื่นดูที่หน้า <span class="pg" data-ref="ch6-fix"></span></div>
   </div>
+  <h3 style="margin-top:5mm">Claude Code และ Agent Skills เข้าถึงอะไรในเครื่องได้บ้าง</h3>
+  <p>เมื่อเลือกโฟลเดอร์ให้ Claude แล้ว ควรรู้ไว้ด้วยว่ามันทำอะไรในเครื่องเราได้แค่ไหน และเราควรระวังเรื่องใด</p>
+  <table class="tight">
+    <tr><th style="width:27%">เรื่อง</th><th>ข้อเท็จจริง</th><th style="width:34%">สิ่งที่ควรทำ</th></tr>
+    <tr><td><b>ไฟล์</b></td><td>Claude อ่านและแก้ไฟล์ในโฟลเดอร์ที่คุณเลือกให้</td><td>เลือกโฟลเดอร์งานเฉพาะ (<code>motion</code>) อย่าเลือก Documents ทั้งก้อนหรือทั้งเครื่อง</td></tr>
+    <tr><td><b>คำสั่ง</b></td><td>คำสั่งที่ Claude รันทำงานบนเครื่องคุณจริง ติดตั้งโปรแกรมและใช้อินเทอร์เน็ตได้</td><td>อ่านคำสั่งในกล่องขออนุญาตก่อนกด ไม่เข้าใจให้ถามว่า "คำสั่งนี้ทำอะไร"</td></tr>
+    <tr><td><b>Agent Skills</b></td><td>เป็นชุดคำแนะนำที่ Claude อ่านแล้วทำตาม ตัวติดตั้งของ Remotion เตือนเองว่า Skills ทำงานด้วยสิทธิ์เต็มของ Agent</td><td>ติดตั้งเฉพาะ Skills จากแหล่งที่เชื่อถือ ในเล่มนี้ใช้ของ Remotion ทางการเท่านั้น</td></tr>
+    <tr><td><b>ย้อนกลับ</b></td><td>ไม่มีปุ่มย้อนที่รับประกันว่าคืนได้ทุกอย่าง</td><td>สำรองโฟลเดอร์ก่อนสั่งแก้ครั้งใหญ่ (หน้า <span class="pg" data-ref="ws1-between"></span>)</td></tr>
+  </table>
   {{F:บทที่ 3 · ติดตั้งและเตรียมระบบ}}
 </section>
 
